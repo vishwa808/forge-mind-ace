@@ -1,0 +1,148 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+import { Section } from "@/components/Section";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { toast } from "sonner";
+import { LogOut, ShieldAlert } from "lucide-react";
+
+const Admin = () => {
+  const navigate = useNavigate();
+  const [state, setState] = useState<"loading" | "noauth" | "noadmin" | "ok">("loading");
+  const [contacts, setContacts] = useState<any[]>([]);
+  const [apps, setApps] = useState<any[]>([]);
+
+  useEffect(() => {
+    (async () => {
+      const { data: sess } = await supabase.auth.getSession();
+      if (!sess.session) { setState("noauth"); return; }
+      const uid = sess.session.user.id;
+      const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", uid);
+      const isAdmin = (roles ?? []).some((r: any) => r.role === "admin");
+      if (!isAdmin) { setState("noadmin"); return; }
+
+      const [{ data: c }, { data: a }] = await Promise.all([
+        supabase.from("contact_submissions").select("*").order("created_at", { ascending: false }).limit(200),
+        supabase.from("program_applications").select("*").order("created_at", { ascending: false }).limit(200),
+      ]);
+      setContacts(c ?? []);
+      setApps(a ?? []);
+      setState("ok");
+    })();
+  }, []);
+
+  const signOut = async () => {
+    await supabase.auth.signOut();
+    toast.success("Signed out");
+    navigate("/auth");
+  };
+
+  if (state === "loading") return <Section><p className="text-center text-muted-foreground">Loading…</p></Section>;
+
+  if (state === "noauth") {
+    return (
+      <Section eyebrow="Admin" title="Sign in required">
+        <div className="mx-auto max-w-md text-center">
+          <Button onClick={() => navigate("/auth")} className="cta-glow bg-primary text-primary-foreground hover:bg-primary/90">
+            Go to sign in
+          </Button>
+        </div>
+      </Section>
+    );
+  }
+
+  if (state === "noadmin") {
+    return (
+      <Section eyebrow="Admin" title="Access denied">
+        <div className="mx-auto max-w-md rounded-xl border border-destructive/40 bg-destructive/5 p-6 text-center">
+          <ShieldAlert className="mx-auto h-8 w-8 text-destructive" />
+          <p className="mt-3 text-sm text-foreground">
+            Your account does not have admin privileges. Ask a project owner to grant you the <code className="text-primary">admin</code> role in <code className="text-primary">user_roles</code>.
+          </p>
+          <Button onClick={signOut} variant="outline" className="mt-5">Sign out</Button>
+        </div>
+      </Section>
+    );
+  }
+
+  return (
+    <Section eyebrow="Admin" title="Inquiries & applications">
+      <div className="mb-6 flex justify-end">
+        <Button variant="outline" onClick={signOut}><LogOut className="mr-1 h-4 w-4" /> Sign out</Button>
+      </div>
+      <Tabs defaultValue="contacts">
+        <TabsList>
+          <TabsTrigger value="contacts">Contact ({contacts.length})</TabsTrigger>
+          <TabsTrigger value="apps">Applications ({apps.length})</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="contacts" className="mt-6">
+          <div className="overflow-x-auto rounded-xl border border-border">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>When</TableHead>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Email</TableHead>
+                  <TableHead>Type</TableHead>
+                  <TableHead>Message</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {contacts.map((c) => (
+                  <TableRow key={c.id}>
+                    <TableCell className="whitespace-nowrap text-xs text-muted-foreground">{new Date(c.created_at).toLocaleString()}</TableCell>
+                    <TableCell>{c.name}</TableCell>
+                    <TableCell><a className="text-primary hover:underline" href={`mailto:${c.email}`}>{c.email}</a></TableCell>
+                    <TableCell><span className="chip">{c.inquiry_type}</span></TableCell>
+                    <TableCell className="max-w-md whitespace-pre-line text-sm text-muted-foreground">{c.message}</TableCell>
+                  </TableRow>
+                ))}
+                {contacts.length === 0 && (
+                  <TableRow><TableCell colSpan={5} className="text-center text-muted-foreground">No submissions yet.</TableCell></TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </div>
+        </TabsContent>
+
+        <TabsContent value="apps" className="mt-6">
+          <div className="overflow-x-auto rounded-xl border border-border">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>When</TableHead>
+                  <TableHead>Program</TableHead>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Email</TableHead>
+                  <TableHead>Motivation</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {apps.map((a) => (
+                  <TableRow key={a.id}>
+                    <TableCell className="whitespace-nowrap text-xs text-muted-foreground">{new Date(a.created_at).toLocaleString()}</TableCell>
+                    <TableCell>
+                      <div className="font-medium">{a.program_name}</div>
+                      <div className="text-xs text-muted-foreground">{a.program_type}</div>
+                    </TableCell>
+                    <TableCell>{a.full_name}</TableCell>
+                    <TableCell><a className="text-primary hover:underline" href={`mailto:${a.email}`}>{a.email}</a></TableCell>
+                    <TableCell className="max-w-md whitespace-pre-line text-sm text-muted-foreground">{a.motivation}</TableCell>
+                  </TableRow>
+                ))}
+                {apps.length === 0 && (
+                  <TableRow><TableCell colSpan={5} className="text-center text-muted-foreground">No applications yet.</TableCell></TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </div>
+        </TabsContent>
+      </Tabs>
+    </Section>
+  );
+};
+
+export default Admin;

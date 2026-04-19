@@ -1,105 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* A Square Innovations — Command Center design system. All colors HSL. */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Deep Navy #001F3F = hsl(210 100% 12%) */
+    --background: 212 100% 6%;
+    --foreground: 0 0% 100%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --surface: 212 80% 9%;
+    --surface-elevated: 212 70% 12%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --card: 212 80% 9%;
+    --card-foreground: 0 0% 100%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --popover: 212 80% 9%;
+    --popover-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Electric Cyan #00D2FF = hsl(192 100% 50%) */
+    --primary: 192 100% 50%;
+    --primary-foreground: 212 100% 8%;
+    --primary-glow: 192 100% 65%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --secondary: 212 60% 16%;
+    --secondary-foreground: 0 0% 100%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --muted: 212 40% 18%;
+    --muted-foreground: 210 20% 70%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --accent: 192 100% 50%;
+    --accent-foreground: 212 100% 8%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 212 50% 20%;
+    --input: 212 50% 16%;
+    --ring: 192 100% 50%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
+    --gradient-hero: radial-gradient(ellipse at top, hsl(192 100% 50% / 0.18), transparent 60%),
+                     linear-gradient(180deg, hsl(212 100% 6%), hsl(212 100% 4%));
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-border: linear-gradient(135deg, hsl(192 100% 50% / 0.6), hsl(192 100% 50% / 0));
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    --shadow-glow: 0 0 40px hsl(192 100% 50% / 0.3);
+    --shadow-elegant: 0 20px 60px -20px hsl(192 100% 50% / 0.25);
 
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 212 100% 6%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 192 100% 50%;
+    --sidebar-primary-foreground: 212 100% 8%;
+    --sidebar-accent: 212 60% 14%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 212 50% 20%;
+    --sidebar-ring: 192 100% 50%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Site is dark by default; .dark just mirrors :root */
+    --background: 212 100% 6%;
+    --foreground: 0 0% 100%;
+    --card: 212 80% 9%;
+    --card-foreground: 0 0% 100%;
+    --popover: 212 80% 9%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 192 100% 50%;
+    --primary-foreground: 212 100% 8%;
+    --secondary: 212 60% 16%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 212 40% 18%;
+    --muted-foreground: 210 20% 70%;
+    --accent: 192 100% 50%;
+    --accent-foreground: 212 100% 8%;
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 212 50% 20%;
+    --input: 212 50% 16%;
+    --ring: 192 100% 50%;
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
+  * { @apply border-border; }
+
+  html { scroll-behavior: smooth; }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
   }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, sans-serif;
+    @apply tracking-tight;
+  }
+
+  ::selection { background: hsl(var(--primary) / 0.35); color: hsl(var(--foreground)); }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glow-card {
+    @apply relative rounded-xl border border-border bg-card/60 backdrop-blur-sm transition-all duration-300;
+  }
+  .glow-card:hover {
+    @apply border-primary/50;
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+
+  .cta-glow {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.6);
+    transition: box-shadow .3s ease, transform .2s ease;
+  }
+  .cta-glow:hover { box-shadow: 0 0 28px 0 hsl(var(--primary) / 0.55); transform: translateY(-1px); }
+
+  .story-link {
+    @apply relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-border bg-secondary/60 px-3 py-1 text-xs font-medium text-foreground/80;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in-up { animation: fade-in-up .7s ease-out both; }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+  .delay-100 { animation-delay: .1s; }
+  .delay-200 { animation-delay: .2s; }
+  .delay-300 { animation-delay: .3s; }
+  .delay-400 { animation-delay: .4s; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
