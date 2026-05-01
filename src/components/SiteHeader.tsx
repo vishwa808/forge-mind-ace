@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { UrlChip } from "./UrlChip";
+
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -55,7 +55,6 @@ export const SiteHeader = () => {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <UrlChip />
           <Button asChild className="cta-glow bg-primary text-primary-foreground hover:bg-primary/90">
             <Link to="/contact">Contact</Link>
           </Button>
@@ -90,9 +89,6 @@ export const SiteHeader = () => {
                 {l.label}
               </NavLink>
             ))}
-            <div className="mt-2 px-1">
-              <UrlChip className="max-w-full" />
-            </div>
             <Button asChild className="mt-2 bg-primary text-primary-foreground hover:bg-primary/90">
               <Link to="/contact" onClick={() => setOpen(false)}>Contact</Link>
             </Button>
