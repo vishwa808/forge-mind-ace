@@ -6,7 +6,7 @@ export const SiteFooter = () => (
   <footer className="mt-24 border-t border-border bg-surface/40">
     <div className="container-page grid gap-10 py-12 md:grid-cols-4">
       <div className="md:col-span-2">
-        <Logo />
+        <Logo size="lg" />
         <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
           A Square Innovations integrates high-end corporate IT development with advanced placement training —
           delivering seamless technological execution and top-tier talent with zero margin for error.
