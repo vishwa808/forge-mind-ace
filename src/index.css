@@ -8,81 +8,82 @@
 
 @layer base {
   :root {
-    /* Deep Navy #001F3F = hsl(210 100% 12%) */
-    --background: 212 100% 6%;
-    --foreground: 0 0% 100%;
+    /* Charcoal base #14110F with ruby + gold accents matching the logo */
+    --background: 24 10% 6%;
+    --foreground: 40 35% 96%;
 
-    --surface: 212 80% 9%;
-    --surface-elevated: 212 70% 12%;
+    --surface: 24 10% 9%;
+    --surface-elevated: 24 10% 13%;
 
-    --card: 212 80% 9%;
-    --card-foreground: 0 0% 100%;
+    --card: 24 10% 9%;
+    --card-foreground: 40 35% 96%;
 
-    --popover: 212 80% 9%;
-    --popover-foreground: 0 0% 100%;
+    --popover: 24 10% 9%;
+    --popover-foreground: 40 35% 96%;
 
-    /* Electric Cyan #00D2FF = hsl(192 100% 50%) */
-    --primary: 192 100% 50%;
-    --primary-foreground: 212 100% 8%;
-    --primary-glow: 192 100% 65%;
+    /* Antique Gold #D4A93A = hsl(43 65% 53%) */
+    --primary: 43 70% 52%;
+    --primary-foreground: 24 30% 8%;
+    --primary-glow: 45 90% 65%;
 
-    --secondary: 212 60% 16%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 24 10% 16%;
+    --secondary-foreground: 40 35% 96%;
 
-    --muted: 212 40% 18%;
-    --muted-foreground: 210 20% 70%;
+    --muted: 24 8% 18%;
+    --muted-foreground: 40 12% 70%;
 
-    --accent: 192 100% 50%;
-    --accent-foreground: 212 100% 8%;
+    /* Ruby Red #8B1A1F = hsl(357 68% 32%) */
+    --accent: 357 70% 42%;
+    --accent-foreground: 40 35% 96%;
 
-    --destructive: 0 75% 55%;
+    --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 212 50% 20%;
-    --input: 212 50% 16%;
-    --ring: 192 100% 50%;
+    --border: 24 12% 20%;
+    --input: 24 12% 16%;
+    --ring: 43 70% 52%;
 
     --radius: 0.5rem;
 
-    --gradient-hero: radial-gradient(ellipse at top, hsl(192 100% 50% / 0.18), transparent 60%),
-                     linear-gradient(180deg, hsl(212 100% 6%), hsl(212 100% 4%));
+    --gradient-hero: radial-gradient(ellipse at top, hsl(43 70% 52% / 0.18), transparent 55%),
+                     radial-gradient(ellipse at bottom right, hsl(357 70% 42% / 0.15), transparent 60%),
+                     linear-gradient(180deg, hsl(24 10% 6%), hsl(24 12% 4%));
     --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
-    --gradient-border: linear-gradient(135deg, hsl(192 100% 50% / 0.6), hsl(192 100% 50% / 0));
+    --gradient-border: linear-gradient(135deg, hsl(43 70% 52% / 0.6), hsl(357 70% 42% / 0));
 
-    --shadow-glow: 0 0 40px hsl(192 100% 50% / 0.3);
-    --shadow-elegant: 0 20px 60px -20px hsl(192 100% 50% / 0.25);
+    --shadow-glow: 0 0 40px hsl(43 80% 55% / 0.3);
+    --shadow-elegant: 0 20px 60px -20px hsl(357 70% 42% / 0.35);
 
-    --sidebar-background: 212 100% 6%;
-    --sidebar-foreground: 0 0% 100%;
-    --sidebar-primary: 192 100% 50%;
-    --sidebar-primary-foreground: 212 100% 8%;
-    --sidebar-accent: 212 60% 14%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 212 50% 20%;
-    --sidebar-ring: 192 100% 50%;
+    --sidebar-background: 24 10% 6%;
+    --sidebar-foreground: 40 35% 96%;
+    --sidebar-primary: 43 70% 52%;
+    --sidebar-primary-foreground: 24 30% 8%;
+    --sidebar-accent: 24 10% 14%;
+    --sidebar-accent-foreground: 40 35% 96%;
+    --sidebar-border: 24 12% 20%;
+    --sidebar-ring: 43 70% 52%;
   }
 
   .dark {
-    /* Site is dark by default; .dark just mirrors :root */
-    --background: 212 100% 6%;
-    --foreground: 0 0% 100%;
-    --card: 212 80% 9%;
-    --card-foreground: 0 0% 100%;
-    --popover: 212 80% 9%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 192 100% 50%;
-    --primary-foreground: 212 100% 8%;
-    --secondary: 212 60% 16%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 212 40% 18%;
-    --muted-foreground: 210 20% 70%;
-    --accent: 192 100% 50%;
-    --accent-foreground: 212 100% 8%;
-    --destructive: 0 75% 55%;
+    --background: 24 10% 6%;
+    --foreground: 40 35% 96%;
+    --card: 24 10% 9%;
+    --card-foreground: 40 35% 96%;
+    --popover: 24 10% 9%;
+    --popover-foreground: 40 35% 96%;
+    --primary: 43 70% 52%;
+    --primary-foreground: 24 30% 8%;
+    --secondary: 24 10% 16%;
+    --secondary-foreground: 40 35% 96%;
+    --muted: 24 8% 18%;
+    --muted-foreground: 40 12% 70%;
+    --accent: 357 70% 42%;
+    --accent-foreground: 40 35% 96%;
+    --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 212 50% 20%;
-    --input: 212 50% 16%;
-    --ring: 192 100% 50%;
+    --border: 24 12% 20%;
+    --input: 24 12% 16%;
+    --ring: 43 70% 52%;
   }
 }
 
