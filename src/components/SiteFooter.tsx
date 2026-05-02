@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Github, Linkedin } from "lucide-react";
+import { Github, Linkedin, Instagram, Twitter } from "lucide-react";
 import { Logo } from "./Logo";
 
 export const SiteFooter = () => (
@@ -29,13 +29,47 @@ export const SiteFooter = () => (
       <div>
         <h3 className="mb-3 text-sm font-semibold text-foreground">Connect</h3>
         <ul className="space-y-2 text-sm text-muted-foreground">
-          <li className="flex items-center gap-2">
-            <Linkedin className="h-4 w-4 text-primary" /> LinkedIn — coming soon
+          <li>
+            <a
+              href="https://www.linkedin.com/company/a-square-innovations"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:text-foreground"
+            >
+              <Linkedin className="h-4 w-4 text-primary" /> LinkedIn
+            </a>
           </li>
-          <li className="flex items-center gap-2">
-            <Github className="h-4 w-4 text-primary" /> GitHub — coming soon
+          <li>
+            <a
+              href="https://github.com/a-square-innovations"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:text-foreground"
+            >
+              <Github className="h-4 w-4 text-primary" /> GitHub
+            </a>
           </li>
-          <li className="text-xs text-muted-foreground/80">Chennai, Tamil Nadu, India</li>
+          <li>
+            <a
+              href="https://www.instagram.com/asquareinnovations"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:text-foreground"
+            >
+              <Instagram className="h-4 w-4 text-primary" /> Instagram
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://x.com/asquareinnov"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:text-foreground"
+            >
+              <Twitter className="h-4 w-4 text-primary" /> X (Twitter)
+            </a>
+          </li>
+          <li className="pt-1 text-xs text-muted-foreground/80">Chennai, Tamil Nadu, India</li>
         </ul>
       </div>
     </div>
