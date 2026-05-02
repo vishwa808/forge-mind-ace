@@ -226,7 +226,7 @@
     background: radial-gradient(circle,
       hsl(var(--fx-hue, 43) 90% 60% / 0.9) 0%,
       hsl(var(--fx-hue, 43) 90% 60% / 0) 70%);
-    animation: fx-trail-fade 0.7s ease-out forwards;
+    animation: fx-trail-fade var(--fx-trail-lifetime, 700ms) ease-out forwards;
     mix-blend-mode: screen;
   }
 
