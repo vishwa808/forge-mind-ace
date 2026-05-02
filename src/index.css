@@ -164,3 +164,129 @@
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
 }
+
+/* ============================================================
+   Site-wide Interaction FX
+   - Custom cursor (dot + ring)
+   - Comet trail on move / drag
+   - Click ripples
+   - Hover lift utility
+   - Scroll reveal
+   ============================================================ */
+@layer utilities {
+  .fx-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+
+  /* Hide on coarse pointers (mobile/tablet) */
+  @media (pointer: coarse) {
+    .fx-dot, .fx-ring { display: none; }
+  }
+
+  .fx-dot {
+    position: absolute;
+    top: 0; left: 0;
+    width: 8px; height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 9999px;
+    background: hsl(var(--primary));
+    box-shadow: 0 0 14px hsl(var(--primary) / 0.9), 0 0 32px hsl(var(--primary-glow) / 0.6);
+    transition: opacity .25s ease, width .2s ease, height .2s ease;
+    will-change: transform;
+    mix-blend-mode: screen;
+  }
+
+  .fx-ring {
+    position: absolute;
+    top: 0; left: 0;
+    width: 38px; height: 38px;
+    margin: -19px 0 0 -19px;
+    border-radius: 9999px;
+    border: 1px solid hsl(var(--primary) / 0.55);
+    box-shadow: inset 0 0 18px hsl(var(--primary) / 0.18);
+    transition: opacity .25s ease, width .25s ease, height .25s ease, border-color .2s ease, transform .05s linear;
+    will-change: transform;
+  }
+  .fx-ring.fx-ring-active {
+    width: 60px; height: 60px;
+    margin: -30px 0 0 -30px;
+    border-color: hsl(var(--accent) / 0.8);
+    box-shadow: inset 0 0 26px hsl(var(--accent) / 0.35), 0 0 22px hsl(var(--primary) / 0.35);
+  }
+
+  .fx-trail {
+    position: absolute;
+    width: 10px; height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 9999px;
+    background: radial-gradient(circle,
+      hsl(var(--fx-hue, 43) 90% 60% / 0.9) 0%,
+      hsl(var(--fx-hue, 43) 90% 60% / 0) 70%);
+    animation: fx-trail-fade 0.7s ease-out forwards;
+    mix-blend-mode: screen;
+  }
+
+  .fx-ripple {
+    position: absolute;
+    width: 14px; height: 14px;
+    margin: -7px 0 0 -7px;
+    border-radius: 9999px;
+    border: 2px solid hsl(var(--primary) / 0.7);
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.4);
+    animation: fx-ripple 0.7s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .fx-ripple-lg {
+    border-color: hsl(var(--accent) / 0.85);
+    box-shadow: 0 0 32px hsl(var(--accent) / 0.45);
+    animation-duration: 0.9s;
+    animation-name: fx-ripple-lg;
+  }
+
+  /* Reveal on scroll */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);
+    will-change: opacity, transform;
+  }
+  [data-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Hover micro-interaction (manual opt-in) */
+  .hover-lift {
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px -12px hsl(var(--primary) / 0.45);
+  }
+}
+
+@keyframes fx-trail-fade {
+  0%   { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0;   transform: scale(0.2); }
+}
+@keyframes fx-ripple {
+  0%   { width: 14px; height: 14px; margin: -7px 0 0 -7px; opacity: 0.9; }
+  100% { width: 160px; height: 160px; margin: -80px 0 0 -80px; opacity: 0; }
+}
+@keyframes fx-ripple-lg {
+  0%   { width: 14px; height: 14px; margin: -7px 0 0 -7px; opacity: 1; border-width: 2px; }
+  100% { width: 260px; height: 260px; margin: -130px 0 0 -130px; opacity: 0; border-width: 1px; }
+}
+
+/* Hide custom cursor inside form fields so the native caret is visible */
+input, textarea, select { cursor: text; }
+button, a, [role="button"] { cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-layer, .fx-dot, .fx-ring, .fx-trail, .fx-ripple { display: none !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
