@@ -1,7 +1,8 @@
 import { Section } from "@/components/Section";
 import { values } from "@/lib/content";
 import { site } from "@/lib/site";
-import { Target, Eye, User } from "lucide-react";
+import { Target, Eye } from "lucide-react";
+import founderImg from "@/assets/founder-vishwa.jpeg";
 
 const About = () => (
   <>
@@ -49,8 +50,15 @@ const About = () => (
     <Section eyebrow="Leadership" title="The mind behind the machine.">
       <article className="mx-auto max-w-3xl glow-card p-8">
         <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
-          <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border border-primary/40 bg-surface-elevated">
-            <User className="h-12 w-12 text-primary" />
+          <div className="h-32 w-32 shrink-0 overflow-hidden rounded-full border-2 border-primary/40 bg-surface-elevated">
+            <img
+              src={founderImg}
+              alt={`${site.founder.name}, ${site.founder.title}`}
+              width={128}
+              height={128}
+              className="h-full w-full object-cover object-top"
+              loading="lazy"
+            />
           </div>
           <div>
             <h3 className="text-2xl font-bold">{site.founder.name}</h3>
