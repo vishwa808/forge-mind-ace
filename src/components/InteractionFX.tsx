@@ -1,21 +1,24 @@
 import { useEffect, useRef } from "react";
+import { useFXSettings } from "./fx/FXSettingsContext";
 
 /**
- * Site-wide interaction FX:
- * - Glowing cursor follower with comet trail (mouse move)
- * - Gold click ripples (click / tap)
- * - Magnetic drag glow trail (pointer drag)
- * Disabled automatically for users with prefers-reduced-motion.
+ * Site-wide interaction FX (cursor dot + ring, trail, ripples).
+ * All intensities driven by FXSettingsContext via a live ref so updates
+ * apply instantly without re-binding global listeners.
  */
 export const InteractionFX = () => {
+  const { settings } = useFXSettings();
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
 
+  // Live ref so the listeners always read the latest settings.
+  const settingsRef = useRef(settings);
+  useEffect(() => { settingsRef.current = settings; }, [settings]);
+
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
-    // Skip on coarse pointer (touch) — we still keep tap ripples
     const fine = window.matchMedia("(pointer: fine)").matches;
 
     const dot = dotRef.current!;
@@ -30,32 +33,36 @@ export const InteractionFX = () => {
     let lastTrailAt = 0;
 
     const spawnTrail = (x: number, y: number, hue = 43) => {
+      const s = settingsRef.current;
+      if (!s.enabled) return;
       const el = document.createElement("span");
       el.className = "fx-trail";
       el.style.left = `${x}px`;
       el.style.top = `${y}px`;
       el.style.setProperty("--fx-hue", String(hue));
       layer.appendChild(el);
-      window.setTimeout(() => el.remove(), 700);
+      window.setTimeout(() => el.remove(), s.trailLifetimeMs + 50);
     };
 
     const spawnRipple = (x: number, y: number, big = false) => {
+      const s = settingsRef.current;
+      if (!s.enabled) return;
       const el = document.createElement("span");
       el.className = big ? "fx-ripple fx-ripple-lg" : "fx-ripple";
       el.style.left = `${x}px`;
       el.style.top = `${y}px`;
       layer.appendChild(el);
-      window.setTimeout(() => el.remove(), 800);
+      window.setTimeout(() => el.remove(), 950);
     };
 
     const onMove = (e: PointerEvent) => {
       mx = e.clientX;
       my = e.clientY;
-      if (fine) {
-        dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-      }
+      const s = settingsRef.current;
+      if (!s.enabled) return;
+      if (fine) dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
       const now = performance.now();
-      const interval = dragging ? 18 : 55;
+      const interval = dragging ? s.trailDragIntervalMs : s.trailIntervalMs;
       if (now - lastTrailAt > interval) {
         lastTrailAt = now;
         spawnTrail(mx, my, dragging ? 357 : 43);
@@ -72,18 +79,11 @@ export const InteractionFX = () => {
       dragging = false;
       ring.classList.remove("fx-ring-active");
     };
-    const onLeave = () => {
-      dot.style.opacity = "0";
-      ring.style.opacity = "0";
-    };
-    const onEnter = () => {
-      dot.style.opacity = "";
-      ring.style.opacity = "";
-    };
+    const onLeave = () => { dot.style.opacity = "0"; ring.style.opacity = "0"; };
+    const onEnter = () => { dot.style.opacity = ""; ring.style.opacity = ""; };
 
     let raf = 0;
     const tick = () => {
-      // smooth ring follow
       rx += (mx - rx) * 0.18;
       ry += (my - ry) * 0.18;
       ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
@@ -109,6 +109,7 @@ export const InteractionFX = () => {
     };
   }, []);
 
+  if (!settings.enabled) return null;
   return (
     <div ref={layerRef} className="fx-layer" aria-hidden>
       <div ref={ringRef} className="fx-ring" />
