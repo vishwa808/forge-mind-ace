@@ -4,6 +4,7 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { InteractionFX } from "./InteractionFX";
 import { FXSettingsProvider } from "./fx/FXSettingsContext";
+import { ThemeProvider } from "./theme/ThemeContext";
 
 import { useScrollReveal } from "@/hooks/use-reveal";
 
@@ -26,7 +27,9 @@ const LayoutInner = () => {
 };
 
 export const Layout = () => (
-  <FXSettingsProvider>
-    <LayoutInner />
-  </FXSettingsProvider>
+  <ThemeProvider>
+    <FXSettingsProvider>
+      <LayoutInner />
+    </FXSettingsProvider>
+  </ThemeProvider>
 );

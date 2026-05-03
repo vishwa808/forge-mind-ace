@@ -37,6 +37,7 @@ export const HeroBackground = () => {
     let raf = 0;
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
+      const hue = getComputedStyle(document.documentElement).getPropertyValue("--fx-hue").trim() || "158";
 
       for (const p of particles) {
         if (!reduce) {
@@ -47,7 +48,7 @@ export const HeroBackground = () => {
         }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = "hsla(158, 65%, 55%, 0.85)";
+        ctx.fillStyle = `hsla(${hue}, 65%, 55%, 0.85)`;
         ctx.fill();
       }
 
@@ -59,7 +60,7 @@ export const HeroBackground = () => {
           const d = Math.hypot(dx, dy);
           if (d < maxDist) {
             const alpha = 1 - d / maxDist;
-            ctx.strokeStyle = `hsla(158, 60%, 50%, ${alpha * 0.25})`;
+            ctx.strokeStyle = `hsla(${hue}, 60%, 50%, ${alpha * 0.25})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
