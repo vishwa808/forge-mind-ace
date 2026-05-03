@@ -4,7 +4,7 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { InteractionFX } from "./InteractionFX";
 import { FXSettingsProvider } from "./fx/FXSettingsContext";
-import { FXControlPanel } from "./fx/FXControlPanel";
+
 import { useScrollReveal } from "@/hooks/use-reveal";
 
 const LayoutInner = () => {
