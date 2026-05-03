@@ -59,7 +59,7 @@ export const HeroBackground = () => {
           const d = Math.hypot(dx, dy);
           if (d < maxDist) {
             const alpha = 1 - d / maxDist;
-            ctx.strokeStyle = `hsla(43, 80%, 55%, ${alpha * 0.25})`;
+            ctx.strokeStyle = `hsla(158, 60%, 50%, ${alpha * 0.25})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
