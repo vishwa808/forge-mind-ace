@@ -224,8 +224,8 @@
     margin: -5px 0 0 -5px;
     border-radius: 9999px;
     background: radial-gradient(circle,
-      hsl(var(--fx-hue, 43) 90% 60% / 0.9) 0%,
-      hsl(var(--fx-hue, 43) 90% 60% / 0) 70%);
+      hsl(var(--fx-hue, 158) 70% 55% / 0.9) 0%,
+      hsl(var(--fx-hue, 158) 70% 55% / 0) 70%);
     animation: fx-trail-fade var(--fx-trail-lifetime, 700ms) ease-out forwards;
     mix-blend-mode: screen;
   }
