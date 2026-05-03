@@ -47,7 +47,7 @@ export const HeroBackground = () => {
         }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = "hsla(43, 80%, 60%, 0.85)";
+        ctx.fillStyle = "hsla(158, 65%, 55%, 0.85)";
         ctx.fill();
       }
 
