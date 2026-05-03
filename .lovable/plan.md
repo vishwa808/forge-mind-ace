@@ -1,44 +1,62 @@
+## Quick review of the site
 
-# A Square Innovations — Corporate Website
+Strengths: clean structure (Home/Services/Academy/About/Careers/Blog/Contact), consistent design tokens via HSL CSS variables, nice command-center hero with particle field, scroll-reveal + interaction FX with a user-tunable control panel, footer with WhatsApp/Gmail/Instagram/X.
 
-A dark-themed, high-tech "command center" website with subtle motion, built around the brand: Deep Navy (#001F3F), Electric Cyan (#00D2FF), white. Geometric sans (Poppins/Montserrat). Tagline: *Forge the Mind. Rule the Machine.*
+Suggestions (light-touch, separate from the recolor):
+- Add real WhatsApp number + Gmail address (currently placeholders).
+- Add SEO meta/OG tags per route and a favicon matching the new palette.
+- Add testimonials / client logos strip on Home for trust.
+- Tone down FX defaults slightly on first load so first-time visitors aren't overwhelmed (the panel still lets power users crank it up).
+- Compress founder image (`founder-vishwa.jpeg`) for faster LCP.
 
-## Pages & structure
+I can do any of these in a follow-up — this plan focuses on your main ask: the recolor.
 
-1. **Home (The Nexus)** — animated hero (particle/grid command-center bg), tagline, dual CTAs (Hire Us / Join Academy), service pillars, **Ambassador Program highlight card**, featured projects, vision strip, contact CTA.
-2. **About Us** — story, vision, mission, core values (4 animated cards), founder bio (Vishwa M).
-3. **Services** — Enterprise Tech Architecture, Strategic Innovation, Ecosystem Development. Each with sub-services + tech stack chips.
-4. **Academy** — Internships, Courses, **A Square Ambassador Program (dedicated section)**. Each program card has an **Apply** button → opens a per-program application form (saved to DB).
-5. **Careers / Placement** — placement philosophy, partner companies (mock/coming soon), open roles list (DB-driven, empty state ok).
-6. **Blog / Insights** — article list page + article detail (DB-driven, simple admin via Supabase for now).
-7. **Contact Us** — full form (Name, Email, Phone, Inquiry Type [Corporate/Student], Message) → saves to DB, sends email notification, plus WhatsApp deep-link button. Office info hidden until provided.
+## New theme: Midnight Emerald (Balanced Premium)
 
-Global: sticky dark nav with cyan accent underline, mobile hamburger, footer with social (LinkedIn, GitHub), legal, scroll-to-top.
+A deep emerald base with champagne-ivory text and a subtle platinum/teal accent. Reads as luxury without overlapping your brother's black-and-gold site.
 
-## Backend (Lovable Cloud)
+Palette (HSL):
+- Background base: `158 38% 6%`  (near-black emerald)
+- Surface: `158 32% 9%`
+- Surface elevated: `158 28% 13%`
+- Foreground / text: `40 30% 94%` (champagne ivory)
+- Primary (emerald): `158 60% 42%` with glow `158 70% 58%`
+- Accent (warm champagne): `38 55% 70%`
+- Muted: `158 12% 20%` / muted-foreground `150 10% 72%`
+- Border: `158 20% 18%`
 
-- Tables: `contact_submissions`, `program_applications` (with program_type), `blog_posts`, `careers_open_roles`.
-- RLS: public insert on submission/application tables; public read on published blog posts and active roles.
-- Admin viewer page (`/admin`) gated by user role (`admin` in `user_roles` table) to view submissions, applications, and manage blog posts / roles.
-- Edge function `send-inquiry-notification` to email each new contact submission and application to your official email (Lovable Email infra; you'll set domain after approval).
-- WhatsApp deep link generated from your number (hidden until you provide it).
+Gradients:
+- Hero: emerald radial top + champagne radial bottom-right over deep emerald base.
+- Primary: emerald → emerald-glow.
+- Border accent: emerald → champagne fade.
 
-## Design system
+Shadows:
+- Glow: emerald at 30% opacity.
+- Elegant: champagne at 25% opacity.
 
-- HSL tokens in `index.css`: deep navy bg, cyan primary, soft navy surfaces, white text, muted gray.
-- Components: hero with animated grid + floating particles (CSS/Canvas, lightweight), gradient borders on cards, hover glow on CTAs, cyan underline link animation, fade-in/slide-up on scroll for sections.
-- Cards for services, projects (3 portfolio items provided), academy programs, ambassador feature.
-- Fully responsive, mobile-first, accessible (semantic HTML, focus rings, alt text).
+## Files to change
 
-## Content handling
+1. `src/index.css`
+   - Replace all `--background/--surface/--card/--popover/--primary/--secondary/--muted/--accent/--border/--input/--ring` HSL values (both `:root` and `.dark`) with the palette above.
+   - Update `--gradient-hero`, `--gradient-primary`, `--gradient-border`, `--shadow-glow`, `--shadow-elegant`.
+   - Update sidebar tokens to match.
+   - Update `::selection` (already uses `--primary`, no change needed).
+   - Tweak FX trail default hue variable: change `--fx-hue, 43` fallback to `158` so cursor comets glow emerald.
 
-- Office address, phone, WhatsApp, email, Maps link, domain → fields **left hidden** until you supply values; placeholder-free UI.
-- Founder bio + 3 portfolio items + services + values → seeded from your brief.
+2. `src/components/HeroBackground.tsx`
+   - Replace hard-coded `hsla(43, 80%, 60%, ...)` and `hsla(43, 80%, 55%, ...)` with emerald hues (`158, 60%, 55%`) for particles + connecting lines.
 
-## Out of scope (v1)
+3. Quick scan + fix any other hard-coded gold/ruby HSLs:
+   - Search for `hsl(43`, `hsl(357`, `hsla(43`, `hsla(357` across `src/**` and update those literals to emerald / champagne equivalents (most styling already uses tokens, so this should be a small list).
 
-- Student portal with login/dashboard (we'll do static + apply forms only).
-- Real testimonials (kept as "Strategic Partners — coming soon").
-- Hosting setup (recommendation: deploy via Lovable + custom domain when ready).
+4. Optional polish:
+   - Update favicon tint (if a colored SVG exists in `public/`).
+   - Verify `Logo.tsx` still reads well on the new background; if it uses gold fill, switch to champagne ivory.
 
-After approval I'll scaffold the design system, build the pages, set up Cloud (DB, RLS, admin role, email function), and wire the apply/contact flows.
+No component structure, layout, or copy changes. No new dependencies. The interaction FX, control panel, animations, and footer all keep working — they automatically pick up the new tokens.
+
+## Acceptance check
+- Whole site shifts from black/gold to deep emerald with champagne accents.
+- Buttons, chips, hero glow, cursor trail, ripples, hover lifts all use the new palette.
+- Contrast remains AA on body text and CTAs.
+- No broken visuals on Home, Services, Academy, About, Careers, Blog, Contact, Auth, Admin.

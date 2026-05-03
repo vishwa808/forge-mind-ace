@@ -4,86 +4,86 @@
 @tailwind components;
 @tailwind utilities;
 
-/* A Square Innovations — Command Center design system. All colors HSL. */
+/* A Square Innovations — Midnight Emerald design system. All colors HSL. */
 
 @layer base {
   :root {
-    /* Charcoal base #14110F with ruby + gold accents matching the logo */
-    --background: 24 10% 6%;
-    --foreground: 40 35% 96%;
+    /* Deep emerald base with champagne ivory text */
+    --background: 158 38% 6%;
+    --foreground: 40 30% 94%;
 
-    --surface: 24 10% 9%;
-    --surface-elevated: 24 10% 13%;
+    --surface: 158 32% 9%;
+    --surface-elevated: 158 28% 13%;
 
-    --card: 24 10% 9%;
-    --card-foreground: 40 35% 96%;
+    --card: 158 32% 9%;
+    --card-foreground: 40 30% 94%;
 
-    --popover: 24 10% 9%;
-    --popover-foreground: 40 35% 96%;
+    --popover: 158 32% 9%;
+    --popover-foreground: 40 30% 94%;
 
-    /* Antique Gold #D4A93A = hsl(43 65% 53%) */
-    --primary: 43 70% 52%;
-    --primary-foreground: 24 30% 8%;
-    --primary-glow: 45 90% 65%;
+    /* Emerald primary */
+    --primary: 158 60% 42%;
+    --primary-foreground: 158 40% 8%;
+    --primary-glow: 158 70% 58%;
 
-    --secondary: 24 10% 16%;
-    --secondary-foreground: 40 35% 96%;
+    --secondary: 158 22% 16%;
+    --secondary-foreground: 40 30% 94%;
 
-    --muted: 24 8% 18%;
-    --muted-foreground: 40 12% 70%;
+    --muted: 158 12% 20%;
+    --muted-foreground: 150 10% 72%;
 
-    /* Ruby Red #8B1A1F = hsl(357 68% 32%) */
-    --accent: 357 70% 42%;
-    --accent-foreground: 40 35% 96%;
+    /* Champagne accent */
+    --accent: 38 55% 70%;
+    --accent-foreground: 158 40% 10%;
 
     --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 24 12% 20%;
-    --input: 24 12% 16%;
-    --ring: 43 70% 52%;
+    --border: 158 20% 18%;
+    --input: 158 22% 16%;
+    --ring: 158 60% 42%;
 
     --radius: 0.5rem;
 
-    --gradient-hero: radial-gradient(ellipse at top, hsl(43 70% 52% / 0.18), transparent 55%),
-                     radial-gradient(ellipse at bottom right, hsl(357 70% 42% / 0.15), transparent 60%),
-                     linear-gradient(180deg, hsl(24 10% 6%), hsl(24 12% 4%));
+    --gradient-hero: radial-gradient(ellipse at top, hsl(158 60% 42% / 0.20), transparent 55%),
+                     radial-gradient(ellipse at bottom right, hsl(38 55% 70% / 0.14), transparent 60%),
+                     linear-gradient(180deg, hsl(158 38% 6%), hsl(158 40% 4%));
     --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
-    --gradient-border: linear-gradient(135deg, hsl(43 70% 52% / 0.6), hsl(357 70% 42% / 0));
+    --gradient-border: linear-gradient(135deg, hsl(158 60% 42% / 0.6), hsl(38 55% 70% / 0));
 
-    --shadow-glow: 0 0 40px hsl(43 80% 55% / 0.3);
-    --shadow-elegant: 0 20px 60px -20px hsl(357 70% 42% / 0.35);
+    --shadow-glow: 0 0 40px hsl(158 70% 50% / 0.3);
+    --shadow-elegant: 0 20px 60px -20px hsl(38 55% 70% / 0.25);
 
-    --sidebar-background: 24 10% 6%;
-    --sidebar-foreground: 40 35% 96%;
-    --sidebar-primary: 43 70% 52%;
-    --sidebar-primary-foreground: 24 30% 8%;
-    --sidebar-accent: 24 10% 14%;
-    --sidebar-accent-foreground: 40 35% 96%;
-    --sidebar-border: 24 12% 20%;
-    --sidebar-ring: 43 70% 52%;
+    --sidebar-background: 158 38% 6%;
+    --sidebar-foreground: 40 30% 94%;
+    --sidebar-primary: 158 60% 42%;
+    --sidebar-primary-foreground: 158 40% 8%;
+    --sidebar-accent: 158 28% 14%;
+    --sidebar-accent-foreground: 40 30% 94%;
+    --sidebar-border: 158 20% 18%;
+    --sidebar-ring: 158 60% 42%;
   }
 
   .dark {
-    --background: 24 10% 6%;
-    --foreground: 40 35% 96%;
-    --card: 24 10% 9%;
-    --card-foreground: 40 35% 96%;
-    --popover: 24 10% 9%;
-    --popover-foreground: 40 35% 96%;
-    --primary: 43 70% 52%;
-    --primary-foreground: 24 30% 8%;
-    --secondary: 24 10% 16%;
-    --secondary-foreground: 40 35% 96%;
-    --muted: 24 8% 18%;
-    --muted-foreground: 40 12% 70%;
-    --accent: 357 70% 42%;
-    --accent-foreground: 40 35% 96%;
+    --background: 158 38% 6%;
+    --foreground: 40 30% 94%;
+    --card: 158 32% 9%;
+    --card-foreground: 40 30% 94%;
+    --popover: 158 32% 9%;
+    --popover-foreground: 40 30% 94%;
+    --primary: 158 60% 42%;
+    --primary-foreground: 158 40% 8%;
+    --secondary: 158 22% 16%;
+    --secondary-foreground: 40 30% 94%;
+    --muted: 158 12% 20%;
+    --muted-foreground: 150 10% 72%;
+    --accent: 38 55% 70%;
+    --accent-foreground: 158 40% 10%;
     --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 24 12% 20%;
-    --input: 24 12% 16%;
-    --ring: 43 70% 52%;
+    --border: 158 20% 18%;
+    --input: 158 22% 16%;
+    --ring: 158 60% 42%;
   }
 }
 
@@ -224,8 +224,8 @@
     margin: -5px 0 0 -5px;
     border-radius: 9999px;
     background: radial-gradient(circle,
-      hsl(var(--fx-hue, 43) 90% 60% / 0.9) 0%,
-      hsl(var(--fx-hue, 43) 90% 60% / 0) 70%);
+      hsl(var(--fx-hue, 158) 70% 55% / 0.9) 0%,
+      hsl(var(--fx-hue, 158) 70% 55% / 0) 70%);
     animation: fx-trail-fade var(--fx-trail-lifetime, 700ms) ease-out forwards;
     mix-blend-mode: screen;
   }
