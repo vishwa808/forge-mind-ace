@@ -15,7 +15,7 @@ const LayoutInner = () => {
   return (
     <div className="flex min-h-screen flex-col">
       <InteractionFX />
-      <FXControlPanel />
+      
       <SiteHeader />
       <main className="flex-1">
         <Outlet />
