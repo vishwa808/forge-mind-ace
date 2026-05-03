@@ -4,7 +4,7 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { InteractionFX } from "./InteractionFX";
 import { FXSettingsProvider } from "./fx/FXSettingsContext";
-import { FXControlPanel } from "./fx/FXControlPanel";
+
 import { useScrollReveal } from "@/hooks/use-reveal";
 
 const LayoutInner = () => {
@@ -15,7 +15,7 @@ const LayoutInner = () => {
   return (
     <div className="flex min-h-screen flex-col">
       <InteractionFX />
-      <FXControlPanel />
+      
       <SiteHeader />
       <main className="flex-1">
         <Outlet />
