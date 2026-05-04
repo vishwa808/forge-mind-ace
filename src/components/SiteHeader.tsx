@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { ThemeSwitcher } from "./theme/ThemeSwitcher";
 import { ModeToggle } from "./theme/ModeToggle";
 
 import { Button } from "@/components/ui/button";
