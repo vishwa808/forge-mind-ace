@@ -35,9 +35,19 @@ export const HeroBackground = () => {
     window.addEventListener("resize", onResize);
 
     let raf = 0;
+    let hue = getComputedStyle(document.documentElement).getPropertyValue("--fx-hue").trim() || "158";
+    const hueObserver = new MutationObserver(() => {
+      hue = getComputedStyle(document.documentElement).getPropertyValue("--fx-hue").trim() || "158";
+    });
+    hueObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "data-mode"] });
+
+    let visible = true;
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 });
+    io.observe(canvas);
+
     const draw = () => {
+      if (!visible) { raf = requestAnimationFrame(draw); return; }
       ctx.clearRect(0, 0, width, height);
-      const hue = getComputedStyle(document.documentElement).getPropertyValue("--fx-hue").trim() || "158";
 
       for (const p of particles) {
         if (!reduce) {
@@ -76,6 +86,8 @@ export const HeroBackground = () => {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
+      hueObserver.disconnect();
+      io.disconnect();
     };
   }, []);
 
