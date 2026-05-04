@@ -1,10 +1,13 @@
 import { createContext, useContext, useEffect, useMemo, useState, ReactNode } from "react";
 
 export type LuxuryTheme = "emerald" | "sapphire" | "plum";
+export type ColorMode = "light" | "dark";
 
+type Vars = Record<string, string>;
 type ThemeTokens = {
-  hue: number; // base hue used by canvas/FX
-  vars: Record<string, string>;
+  hue: number;
+  dark: Vars;
+  light: Vars;
 };
 
 export const THEMES: Record<LuxuryTheme, { label: string; swatch: string; tokens: ThemeTokens }> = {
@@ -13,7 +16,7 @@ export const THEMES: Record<LuxuryTheme, { label: string; swatch: string; tokens
     swatch: "158 60% 42%",
     tokens: {
       hue: 158,
-      vars: {
+      dark: {
         "--background": "158 38% 6%",
         "--foreground": "40 30% 94%",
         "--surface": "158 32% 9%",
@@ -42,6 +45,35 @@ export const THEMES: Record<LuxuryTheme, { label: string; swatch: string; tokens
         "--sidebar-accent": "158 28% 14%",
         "--sidebar-border": "158 20% 18%",
       },
+      light: {
+        "--background": "150 30% 97%",
+        "--foreground": "158 40% 10%",
+        "--surface": "150 25% 94%",
+        "--surface-elevated": "0 0% 100%",
+        "--card": "0 0% 100%",
+        "--card-foreground": "158 40% 10%",
+        "--popover": "0 0% 100%",
+        "--popover-foreground": "158 40% 10%",
+        "--primary": "158 60% 32%",
+        "--primary-foreground": "0 0% 100%",
+        "--primary-glow": "158 65% 48%",
+        "--secondary": "150 25% 92%",
+        "--secondary-foreground": "158 40% 12%",
+        "--muted": "150 20% 90%",
+        "--muted-foreground": "158 12% 38%",
+        "--accent": "38 70% 50%",
+        "--accent-foreground": "0 0% 100%",
+        "--border": "150 18% 84%",
+        "--input": "150 18% 88%",
+        "--ring": "158 60% 32%",
+        "--gradient-hero":
+          "radial-gradient(ellipse at top, hsl(158 60% 32% / 0.18), transparent 55%), radial-gradient(ellipse at bottom right, hsl(38 70% 55% / 0.18), transparent 60%), linear-gradient(180deg, hsl(150 30% 97%), hsl(150 30% 94%))",
+        "--shadow-glow": "0 0 40px hsl(158 65% 45% / 0.25)",
+        "--shadow-elegant": "0 20px 60px -20px hsl(38 70% 50% / 0.25)",
+        "--sidebar-background": "150 30% 97%",
+        "--sidebar-accent": "150 25% 92%",
+        "--sidebar-border": "150 18% 84%",
+      },
     },
   },
   sapphire: {
@@ -49,7 +81,7 @@ export const THEMES: Record<LuxuryTheme, { label: string; swatch: string; tokens
     swatch: "218 70% 52%",
     tokens: {
       hue: 218,
-      vars: {
+      dark: {
         "--background": "222 45% 7%",
         "--foreground": "210 30% 95%",
         "--surface": "222 38% 10%",
@@ -78,6 +110,35 @@ export const THEMES: Record<LuxuryTheme, { label: string; swatch: string; tokens
         "--sidebar-accent": "222 32% 15%",
         "--sidebar-border": "222 24% 20%",
       },
+      light: {
+        "--background": "210 35% 98%",
+        "--foreground": "222 50% 10%",
+        "--surface": "210 30% 95%",
+        "--surface-elevated": "0 0% 100%",
+        "--card": "0 0% 100%",
+        "--card-foreground": "222 50% 10%",
+        "--popover": "0 0% 100%",
+        "--popover-foreground": "222 50% 10%",
+        "--primary": "218 70% 45%",
+        "--primary-foreground": "0 0% 100%",
+        "--primary-glow": "210 85% 58%",
+        "--secondary": "210 30% 93%",
+        "--secondary-foreground": "222 50% 12%",
+        "--muted": "210 25% 90%",
+        "--muted-foreground": "222 14% 38%",
+        "--accent": "192 80% 42%",
+        "--accent-foreground": "0 0% 100%",
+        "--border": "210 22% 84%",
+        "--input": "210 22% 88%",
+        "--ring": "218 70% 45%",
+        "--gradient-hero":
+          "radial-gradient(ellipse at top, hsl(218 70% 45% / 0.18), transparent 55%), radial-gradient(ellipse at bottom right, hsl(192 80% 55% / 0.18), transparent 60%), linear-gradient(180deg, hsl(210 35% 98%), hsl(210 30% 94%))",
+        "--shadow-glow": "0 0 40px hsl(210 85% 50% / 0.25)",
+        "--shadow-elegant": "0 20px 60px -20px hsl(218 70% 45% / 0.25)",
+        "--sidebar-background": "210 35% 98%",
+        "--sidebar-accent": "210 30% 93%",
+        "--sidebar-border": "210 22% 84%",
+      },
     },
   },
   plum: {
@@ -85,7 +146,7 @@ export const THEMES: Record<LuxuryTheme, { label: string; swatch: string; tokens
     swatch: "290 55% 55%",
     tokens: {
       hue: 290,
-      vars: {
+      dark: {
         "--background": "285 35% 7%",
         "--foreground": "30 25% 94%",
         "--surface": "285 30% 11%",
@@ -114,19 +175,63 @@ export const THEMES: Record<LuxuryTheme, { label: string; swatch: string; tokens
         "--sidebar-accent": "285 26% 15%",
         "--sidebar-border": "285 20% 20%",
       },
+      light: {
+        "--background": "300 30% 98%",
+        "--foreground": "285 40% 12%",
+        "--surface": "300 25% 95%",
+        "--surface-elevated": "0 0% 100%",
+        "--card": "0 0% 100%",
+        "--card-foreground": "285 40% 12%",
+        "--popover": "0 0% 100%",
+        "--popover-foreground": "285 40% 12%",
+        "--primary": "290 55% 45%",
+        "--primary-foreground": "0 0% 100%",
+        "--primary-glow": "300 70% 60%",
+        "--secondary": "300 25% 93%",
+        "--secondary-foreground": "285 40% 14%",
+        "--muted": "300 20% 90%",
+        "--muted-foreground": "285 12% 40%",
+        "--accent": "32 80% 50%",
+        "--accent-foreground": "0 0% 100%",
+        "--border": "300 18% 85%",
+        "--input": "300 18% 88%",
+        "--ring": "290 55% 45%",
+        "--gradient-hero":
+          "radial-gradient(ellipse at top, hsl(290 55% 45% / 0.18), transparent 55%), radial-gradient(ellipse at bottom right, hsl(32 80% 60% / 0.18), transparent 60%), linear-gradient(180deg, hsl(300 30% 98%), hsl(300 25% 94%))",
+        "--shadow-glow": "0 0 40px hsl(300 70% 55% / 0.25)",
+        "--shadow-elegant": "0 20px 60px -20px hsl(32 80% 50% / 0.25)",
+        "--sidebar-background": "300 30% 98%",
+        "--sidebar-accent": "300 25% 93%",
+        "--sidebar-border": "300 18% 85%",
+      },
     },
   },
 };
 
 const STORAGE_KEY = "luxury-theme-v1";
+const MODE_KEY = "color-mode-v1";
 
 type Ctx = {
   theme: LuxuryTheme;
   setTheme: (t: LuxuryTheme) => void;
+  mode: ColorMode;
+  setMode: (m: ColorMode) => void;
+  toggleMode: () => void;
   hue: number;
 };
 
 const ThemeContext = createContext<Ctx | null>(null);
+
+const getInitialMode = (): ColorMode => {
+  try {
+    const v = localStorage.getItem(MODE_KEY) as ColorMode | null;
+    if (v === "light" || v === "dark") return v;
+  } catch { /* noop */ }
+  if (typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: light)").matches) {
+    return "light";
+  }
+  return "dark";
+};
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setThemeState] = useState<LuxuryTheme>(() => {
@@ -136,21 +241,50 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     } catch { /* noop */ }
     return "emerald";
   });
+  const [mode, setModeState] = useState<ColorMode>(getInitialMode);
+  const [userSetMode, setUserSetMode] = useState<boolean>(() => {
+    try { return !!localStorage.getItem(MODE_KEY); } catch { return false; }
+  });
 
+  // Apply tokens whenever theme or mode changes
   useEffect(() => {
     const root = document.documentElement;
     const tokens = THEMES[theme].tokens;
-    Object.entries(tokens.vars).forEach(([k, v]) => root.style.setProperty(k, v));
+    const vars = mode === "light" ? tokens.light : tokens.dark;
+    Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
     root.style.setProperty("--fx-hue", String(tokens.hue));
     root.dataset.luxuryTheme = theme;
+    root.dataset.mode = mode;
+    root.classList.toggle("dark", mode === "dark");
+    root.classList.toggle("light", mode === "light");
     try { localStorage.setItem(STORAGE_KEY, theme); } catch { /* noop */ }
-  }, [theme]);
+  }, [theme, mode]);
+
+  // Follow OS preference until user explicitly overrides
+  useEffect(() => {
+    if (userSetMode) return;
+    const mql = window.matchMedia("(prefers-color-scheme: light)");
+    const handler = (e: MediaQueryListEvent) => setModeState(e.matches ? "light" : "dark");
+    mql.addEventListener?.("change", handler);
+    return () => mql.removeEventListener?.("change", handler);
+  }, [userSetMode]);
+
+  const setMode = (m: ColorMode) => {
+    setModeState(m);
+    setUserSetMode(true);
+    try { localStorage.setItem(MODE_KEY, m); } catch { /* noop */ }
+  };
+
+  const toggleMode = () => setMode(mode === "dark" ? "light" : "dark");
 
   const value = useMemo<Ctx>(() => ({
     theme,
     setTheme: setThemeState,
+    mode,
+    setMode,
+    toggleMode,
     hue: THEMES[theme].tokens.hue,
-  }), [theme]);
+  }), [theme, mode]);
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };
