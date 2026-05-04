@@ -86,6 +86,8 @@ export const HeroBackground = () => {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
+      hueObserver.disconnect();
+      io.disconnect();
     };
   }, []);
 
