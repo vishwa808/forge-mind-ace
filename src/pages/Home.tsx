@@ -76,7 +76,7 @@ const Home = () => {
         <div className="grid gap-4 md:grid-cols-6 md:grid-rows-2">
           {/* Big tile */}
           <LaserCard className="md:col-span-4 md:row-span-2 min-h-[420px]">
-            <services[0].icon className="h-10 w-10 text-primary" />
+            <S0 className="h-10 w-10 text-primary" />
             <p className="mt-6 text-[11px] uppercase tracking-[0.28em] text-primary">{`01 / Pillar`}</p>
             <h3 className="mt-2 text-3xl font-semibold sm:text-4xl">{services[0].title}</h3>
             <p className="mt-4 max-w-xl text-muted-foreground">{services[0].summary}</p>
@@ -90,14 +90,14 @@ const Home = () => {
           </LaserCard>
 
           <LaserCard className="md:col-span-2 min-h-[200px]">
-            <services[1].icon className="h-8 w-8 text-primary" />
+            <S1 className="h-8 w-8 text-primary" />
             <p className="mt-4 text-[11px] uppercase tracking-[0.28em] text-primary">{`02 / Pillar`}</p>
             <h3 className="mt-1 text-xl font-semibold">{services[1].title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{services[1].summary}</p>
           </LaserCard>
 
           <LaserCard className="md:col-span-2 min-h-[200px]">
-            <services[2].icon className="h-8 w-8 text-primary" />
+            <S2 className="h-8 w-8 text-primary" />
             <p className="mt-4 text-[11px] uppercase tracking-[0.28em] text-primary">{`03 / Pillar`}</p>
             <h3 className="mt-1 text-xl font-semibold">{services[2].title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{services[2].summary}</p>
