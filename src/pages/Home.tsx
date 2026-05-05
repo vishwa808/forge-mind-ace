@@ -10,6 +10,9 @@ import { site } from "@/lib/site";
 
 const Home = () => {
   const ambassador = programs.find((p) => p.type === "ambassador") ?? programs[0];
+  const S0 = services[0].icon;
+  const S1 = services[1].icon;
+  const S2 = services[2].icon;
 
   return (
     <>
