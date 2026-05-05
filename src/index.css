@@ -145,8 +145,16 @@
     border-radius: 0;
   }
 
-  /* Laser-edge card: a 1px gold border that follows the cursor.
-     Drives --mx/--my (0..100%) from JS. */
+  /* Legacy aliases — map old utility classes to new luxury system */
+  .glow-card { @apply glass relative p-6 transition-colors duration-300; }
+  .glow-card:hover { border-color: hsl(var(--primary) / 0.6); box-shadow: var(--shadow-glow); }
+  .cta-glow { transition: box-shadow .3s ease, transform .15s ease; }
+  .cta-glow:hover { box-shadow: 0 0 28px hsl(var(--primary) / 0.5); }
+  .hover-lift { transition: transform .25s ease; }
+  .hover-lift:hover { transform: translateY(-3px); }
+  .story-link { @apply relative inline-block; }
+
+  /* Laser-edge card: a 1px gold border that follows the cursor like a laser scanner. */
   .laser-card {
     position: relative;
     border-radius: 0;
