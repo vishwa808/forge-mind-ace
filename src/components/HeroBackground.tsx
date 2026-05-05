@@ -35,9 +35,9 @@ export const HeroBackground = () => {
     window.addEventListener("resize", onResize);
 
     let raf = 0;
-    let hue = getComputedStyle(document.documentElement).getPropertyValue("--fx-hue").trim() || "158";
+    let hue = getComputedStyle(document.documentElement).getPropertyValue("--fx-hue").trim() || "46";
     const hueObserver = new MutationObserver(() => {
-      hue = getComputedStyle(document.documentElement).getPropertyValue("--fx-hue").trim() || "158";
+      hue = getComputedStyle(document.documentElement).getPropertyValue("--fx-hue").trim() || "46";
     });
     hueObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "data-mode"] });
 
