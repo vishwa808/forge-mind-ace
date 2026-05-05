@@ -1,166 +1,183 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowRight, Sparkles, Zap } from "lucide-react";
 import { HeroBackground } from "@/components/HeroBackground";
 import { Section } from "@/components/Section";
+import { LaserCard } from "@/components/fx/LaserCard";
+import { Magnetic } from "@/components/fx/Magnetic";
+import { Reveal } from "@/components/fx/Reveal";
 import { services, projects, programs, values } from "@/lib/content";
 import { site } from "@/lib/site";
 
 const Home = () => {
-  const ambassador = programs.find((p) => p.type === "ambassador")!;
+  const ambassador = programs.find((p) => p.type === "ambassador") ?? programs[0];
 
   return (
     <>
       {/* HERO */}
       <section className="relative isolate overflow-hidden">
         <HeroBackground />
-        <div className="container-page relative z-10 flex min-h-[88vh] flex-col items-center justify-center py-20 text-center">
-          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-1 text-xs font-medium text-primary">
-            <Sparkles className="h-3.5 w-3.5" /> {site.legalName} · Est. {site.established}
-          </span>
+        <div className="container-page relative z-10 flex min-h-[92vh] flex-col items-center justify-center py-20 text-center">
+          <Reveal mode="split">
+            <span className="chip mb-8">
+              <Sparkles className="mr-2 h-3 w-3" /> {site.legalName} · Est. {site.established}
+            </span>
+          </Reveal>
 
-          <h1 className="animate-fade-in-up max-w-4xl text-4xl font-bold leading-tight sm:text-6xl lg:text-7xl">
-            Forge the Mind.{" "}
-            <span className="gradient-text">Rule the Machine.</span>
-          </h1>
+          <Reveal mode="unfold">
+            <h1 className="max-w-5xl text-5xl font-semibold leading-[1.02] sm:text-7xl lg:text-[5.5rem]">
+              Forge the Mind.
+              <br />
+              <span className="gradient-text">Rule the Machine.</span>
+            </h1>
+          </Reveal>
 
-          <p className="animate-fade-in-up delay-100 mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg">
-            We integrate full-spectrum IT services with elite placement training — delivering flawless technology and
-            day-one-ready talent with zero margin for error.
-          </p>
+          <Reveal mode="rise" delay={0.3}>
+            <p className="mx-auto mt-8 max-w-2xl text-base text-muted-foreground sm:text-lg">
+              A precision-engineered operating system for elite enterprise technology and the
+              next generation of industry-ready talent. Zero margin for error.
+            </p>
+          </Reveal>
 
-          <div className="animate-fade-in-up delay-200 mt-10 flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="lg" className="cta-glow bg-primary text-primary-foreground hover:bg-primary/90">
-              <Link to="/contact">Hire Us <ArrowRight className="ml-1 h-4 w-4" /></Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="border-primary/40 text-foreground hover:bg-primary/10 hover:text-foreground">
-              <Link to="/academy">Join the Academy</Link>
-            </Button>
-          </div>
-
-          <dl className="animate-fade-in-up delay-300 mt-16 grid w-full max-w-3xl grid-cols-3 gap-6 border-t border-border pt-8 text-left">
-            <div>
-              <dt className="text-xs uppercase tracking-wider text-muted-foreground">Domains</dt>
-              <dd className="mt-1 text-2xl font-semibold text-foreground">Web · Mobile · Cloud · Cyber</dd>
+          <Reveal mode="rise" delay={0.5}>
+            <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row">
+              <Magnetic><Link to="/contact" className="cta-gold">Deploy Inquiry <ArrowRight className="h-4 w-4" /></Link></Magnetic>
+              <Magnetic><Link to="/academy" className="cta-ghost">Initialize Training</Link></Magnetic>
             </div>
-            <div>
-              <dt className="text-xs uppercase tracking-wider text-muted-foreground">Based in</dt>
-              <dd className="mt-1 text-2xl font-semibold text-foreground">Chennai, IN</dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-wider text-muted-foreground">Mission</dt>
-              <dd className="mt-1 text-2xl font-semibold text-foreground">Zero margin for error</dd>
-            </div>
-          </dl>
+          </Reveal>
+
+          <Reveal mode="rise" delay={0.7}>
+            <dl className="mt-20 grid w-full max-w-3xl grid-cols-3 gap-6 border-t border-border pt-8 text-left">
+              <div>
+                <dt className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Domains</dt>
+                <dd className="mt-2 text-sm font-medium text-foreground sm:text-base">Web · Mobile · Cloud · Cyber</dd>
+              </div>
+              <div>
+                <dt className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Based</dt>
+                <dd className="mt-2 text-sm font-medium text-foreground sm:text-base">Chennai, IN</dd>
+              </div>
+              <div>
+                <dt className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Mission</dt>
+                <dd className="mt-2 text-sm font-medium text-foreground sm:text-base">Zero margin for error</dd>
+              </div>
+            </dl>
+          </Reveal>
         </div>
       </section>
 
-      {/* SERVICE PILLARS */}
+      {/* SERVICE PILLARS — BENTO */}
       <Section
-        eyebrow="What we do"
-        title="Three pillars. One operating system for excellence."
-        description="Engineered tech, strategic innovation and an elite talent ecosystem — built to make corporations move faster and students arrive ready."
+        eyebrow="Operating Pillars"
+        title={<>Three pillars. <span className="gradient-text">One precision system.</span></>}
+        description="Engineered tech, strategic innovation and an elite talent ecosystem — built to make corporations move faster and graduates arrive ready."
       >
-        <div className="grid gap-6 md:grid-cols-3">
-          {services.map((s) => (
-            <article key={s.title} className="glow-card p-6">
-              <s.icon className="h-8 w-8 text-primary" />
-              <h3 className="mt-4 text-xl font-semibold">{s.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{s.summary}</p>
-              <ul className="mt-4 space-y-1.5 text-sm">
-                {s.items.map((i) => (
-                  <li key={i} className="flex items-start gap-2 text-foreground/80">
-                    <span className="mt-2 h-1 w-1 rounded-full bg-primary" /> {i}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+        <div className="grid gap-4 md:grid-cols-6 md:grid-rows-2">
+          {/* Big tile */}
+          <LaserCard className="md:col-span-4 md:row-span-2 min-h-[420px]">
+            <services[0].icon className="h-10 w-10 text-primary" />
+            <p className="mt-6 text-[11px] uppercase tracking-[0.28em] text-primary">{`01 / Pillar`}</p>
+            <h3 className="mt-2 text-3xl font-semibold sm:text-4xl">{services[0].title}</h3>
+            <p className="mt-4 max-w-xl text-muted-foreground">{services[0].summary}</p>
+            <ul className="mt-8 grid gap-2 sm:grid-cols-2">
+              {services[0].items.map((i) => (
+                <li key={i} className="flex items-start gap-2 text-sm text-foreground/85">
+                  <span className="mt-2 h-1 w-3 bg-primary" /> {i}
+                </li>
+              ))}
+            </ul>
+          </LaserCard>
+
+          <LaserCard className="md:col-span-2 min-h-[200px]">
+            <services[1].icon className="h-8 w-8 text-primary" />
+            <p className="mt-4 text-[11px] uppercase tracking-[0.28em] text-primary">{`02 / Pillar`}</p>
+            <h3 className="mt-1 text-xl font-semibold">{services[1].title}</h3>
+            <p className="mt-2 text-sm text-muted-foreground">{services[1].summary}</p>
+          </LaserCard>
+
+          <LaserCard className="md:col-span-2 min-h-[200px]">
+            <services[2].icon className="h-8 w-8 text-primary" />
+            <p className="mt-4 text-[11px] uppercase tracking-[0.28em] text-primary">{`03 / Pillar`}</p>
+            <h3 className="mt-1 text-xl font-semibold">{services[2].title}</h3>
+            <p className="mt-2 text-sm text-muted-foreground">{services[2].summary}</p>
+          </LaserCard>
         </div>
-        <div className="mt-8 text-center">
-          <Button asChild variant="ghost" className="text-primary hover:bg-primary/10 hover:text-primary">
-            <Link to="/services">Explore all services <ArrowRight className="ml-1 h-4 w-4" /></Link>
-          </Button>
+
+        <div className="mt-10 text-center">
+          <Magnetic><Link to="/services" className="cta-ghost">Explore All Services <ArrowRight className="h-4 w-4" /></Link></Magnetic>
         </div>
       </Section>
 
-      {/* AMBASSADOR HIGHLIGHT */}
-      <Section eyebrow="Featured Program">
-        <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-surface p-8 sm:p-12">
-          <div className="absolute inset-0 grid-bg opacity-40" aria-hidden />
-          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-3xl" aria-hidden />
-          <div className="relative grid items-center gap-10 lg:grid-cols-2">
+      {/* AMBASSADOR / FELLOWSHIP */}
+      <Section eyebrow="Featured Protocol">
+        <LaserCard className="min-h-[360px]">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
-              <span className="chip border-primary/40 text-primary">A Square Ambassador Program</span>
-              <h3 className="mt-4 text-3xl font-bold sm:text-4xl">Lead your campus. Wire it directly to industry.</h3>
-              <p className="mt-4 text-muted-foreground">
-                {ambassador.summary}
-              </p>
+              <span className="chip">A Square Fellowship</span>
+              <h3 className="mt-5 text-3xl font-semibold sm:text-4xl">Lead your campus. Wire it directly to industry.</h3>
+              <p className="mt-4 text-muted-foreground">{ambassador.summary}</p>
               <ul className="mt-6 space-y-2 text-sm text-foreground/85">
-                {ambassador.highlights.map((h) => (
-                  <li key={h} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary" /> {h}
+                {ambassador.highlights?.map((h: string) => (
+                  <li key={h} className="flex items-center gap-3">
+                    <span className="h-px w-6 bg-primary" /> {h}
                   </li>
                 ))}
               </ul>
-              <Button asChild className="cta-glow mt-8 bg-primary text-primary-foreground hover:bg-primary/90">
-                <Link to="/academy#ambassador">Apply to the program</Link>
-              </Button>
+              <Magnetic>
+                <Link to="/academy#ambassador" className="cta-gold mt-10">Initialize Training</Link>
+              </Magnetic>
             </div>
             <div className="hidden justify-center lg:flex">
-              <div className="animate-float relative flex h-64 w-64 items-center justify-center rounded-full border border-primary/40 bg-background/40">
-                <div className="absolute inset-3 rounded-full border border-primary/20" />
-                <div className="absolute inset-8 rounded-full border border-primary/10" />
-                <Sparkles className="h-20 w-20 text-primary" />
+              <div className="animate-float relative flex h-72 w-72 items-center justify-center border border-primary/40">
+                <div className="absolute inset-3 border border-primary/25" />
+                <div className="absolute inset-8 border border-primary/15" />
+                <Zap className="h-20 w-20 text-primary" />
               </div>
             </div>
           </div>
-        </div>
+        </LaserCard>
       </Section>
 
-      {/* FEATURED PROJECTS */}
-      <Section eyebrow="Selected work" title="Architecture, in production." description="A snapshot of recent systems we've engineered.">
-        <div className="grid gap-6 md:grid-cols-3">
-          {projects.map((p) => (
-            <article key={p.title} className="glow-card p-6">
+      {/* PORTFOLIO */}
+      <Section eyebrow="Selected Work" title={<>Architecture, <span className="gradient-text">in production.</span></>}>
+        <div className="grid gap-4 md:grid-cols-3">
+          {projects.map((p, i) => (
+            <LaserCard key={p.title} className="min-h-[260px]">
               <p.icon className="h-7 w-7 text-primary" />
-              <p className="mt-4 text-xs uppercase tracking-wider text-primary">{p.tag}</p>
-              <h3 className="mt-1 text-lg font-semibold">{p.title}</h3>
+              <p className="mt-4 text-[10px] uppercase tracking-[0.32em] text-primary">{String(i + 1).padStart(2, "0")} · {p.tag}</p>
+              <h3 className="mt-2 text-xl font-semibold">{p.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{p.body}</p>
-            </article>
+            </LaserCard>
           ))}
         </div>
       </Section>
 
-      {/* VISION STRIP */}
-      <Section>
-        <div className="grid gap-6 md:grid-cols-4">
+      {/* VISION BENTO */}
+      <Section eyebrow="Vision Protocol" title="Doctrine of precision.">
+        <div className="grid gap-4 md:grid-cols-4">
           {values.map((v) => (
-            <div key={v.title} className="rounded-xl border border-border bg-surface/40 p-6">
+            <LaserCard key={v.title} className="min-h-[200px]">
               <v.icon className="h-6 w-6 text-primary" />
-              <h4 className="mt-3 text-base font-semibold">{v.title}</h4>
-              <p className="mt-1 text-sm text-muted-foreground">{v.body}</p>
-            </div>
+              <h4 className="mt-4 text-base font-semibold">{v.title}</h4>
+              <p className="mt-2 text-sm text-muted-foreground">{v.body}</p>
+            </LaserCard>
           ))}
         </div>
       </Section>
 
-      {/* CONTACT CTA */}
+      {/* CTA */}
       <Section>
-        <div className="rounded-2xl border border-border bg-gradient-to-br from-surface to-background p-10 text-center">
-          <h3 className="text-2xl font-bold sm:text-3xl">Ready to build with absolute precision?</h3>
-          <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
-            Whether you need a corporate engineering partner or want to enter the industry as elite talent — let's talk.
+        <LaserCard className="text-center">
+          <Reveal mode="split">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-primary">Partnership Protocol</p>
+          </Reveal>
+          <h3 className="mt-4 text-3xl font-semibold sm:text-4xl">Ready to build with absolute precision?</h3>
+          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+            Open a secure channel with our architects. Corporate engagements and fellowship enrolment alike.
           </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button asChild size="lg" className="cta-glow bg-primary text-primary-foreground hover:bg-primary/90">
-              <Link to="/contact">Start a conversation</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="border-primary/40 hover:bg-primary/10">
-              <Link to="/services">See services</Link>
-            </Button>
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Magnetic><Link to="/contact" className="cta-gold">Deploy Inquiry</Link></Magnetic>
+            <Magnetic><Link to="/services" className="cta-ghost">See Services</Link></Magnetic>
           </div>
-        </div>
+        </LaserCard>
       </Section>
     </>
   );
