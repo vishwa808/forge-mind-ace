@@ -1,0 +1,26 @@
+import { MessageCircle } from "lucide-react";
+import { Magnetic } from "./fx/Magnetic";
+import { buildWhatsAppLink, site } from "@/lib/site";
+
+export const WhatsAppFab = () => {
+  const wa = buildWhatsAppLink("Hello A Square — I'd like to open a partnership conversation.");
+  const href = wa || `mailto:${site.contact.email || "hello@asquare.dev"}`;
+
+  return (
+    <div className="fixed bottom-6 right-6 z-50">
+      <Magnetic strength={0.4}>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+          className="group relative inline-flex h-14 w-14 items-center justify-center border border-primary/60 bg-background/70 text-primary backdrop-blur-md transition-colors hover:bg-primary hover:text-primary-foreground"
+          style={{ boxShadow: "0 0 30px hsl(46 65% 52% / 0.35)" }}
+        >
+          <span className="absolute inset-0 -z-10 animate-ping bg-primary/20" />
+          <MessageCircle className="h-6 w-6" />
+        </a>
+      </Magnetic>
+    </div>
+  );
+};
