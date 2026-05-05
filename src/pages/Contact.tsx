@@ -57,53 +57,53 @@ const Contact = () => {
 
   return (
     <Section
-      eyebrow="Contact"
+      eyebrow="Partnership Protocol"
       title={<>Open a <span className="gradient-text">secure channel.</span></>}
       description="Tell us about your engagement, application or partnership. We respond within one business day."
     >
       <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
-        <form onSubmit={onSubmit} className="glow-card space-y-5 p-6 sm:p-8">
-          <div className="grid gap-4 sm:grid-cols-2">
+        <form onSubmit={onSubmit} className="glass space-y-8 p-6 sm:p-10">
+          <div className="grid gap-8 sm:grid-cols-2">
             <div>
-              <Label htmlFor="name">Full name *</Label>
-              <Input id="name" value={form.name} onChange={(e) => update("name", e.target.value)} maxLength={200} required />
+              <Label htmlFor="name" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Full name *</Label>
+              <input id="name" className="lux-field" value={form.name} onChange={(e) => update("name", e.target.value)} maxLength={200} required />
             </div>
             <div>
-              <Label htmlFor="email">Email *</Label>
-              <Input id="email" type="email" value={form.email} onChange={(e) => update("email", e.target.value)} maxLength={320} required />
+              <Label htmlFor="email" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Email *</Label>
+              <input id="email" type="email" className="lux-field" value={form.email} onChange={(e) => update("email", e.target.value)} maxLength={320} required />
             </div>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-8 sm:grid-cols-2">
             <div>
-              <Label htmlFor="phone">Phone</Label>
-              <Input id="phone" value={form.phone} onChange={(e) => update("phone", e.target.value)} maxLength={40} />
+              <Label htmlFor="phone" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Phone</Label>
+              <input id="phone" className="lux-field" value={form.phone} onChange={(e) => update("phone", e.target.value)} maxLength={40} />
             </div>
             <div>
-              <Label htmlFor="inquiry_type">Inquiry type *</Label>
-              <Select value={form.inquiry_type} onValueChange={(v) => update("inquiry_type", v as FormState["inquiry_type"])}>
-                <SelectTrigger id="inquiry_type"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="corporate">Corporate / Business</SelectItem>
-                  <SelectItem value="student">Student / Academy</SelectItem>
-                  <SelectItem value="other">Other</SelectItem>
-                </SelectContent>
-              </Select>
+              <Label htmlFor="inquiry_type" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Inquiry type *</Label>
+              <select
+                id="inquiry_type"
+                className="lux-field"
+                value={form.inquiry_type}
+                onChange={(e) => update("inquiry_type", e.target.value as FormState["inquiry_type"])}
+              >
+                <option value="corporate">Corporate / Business</option>
+                <option value="student">Student / Academy</option>
+                <option value="other">Other</option>
+              </select>
             </div>
           </div>
           <div>
-            <Label htmlFor="message">Message *</Label>
-            <Textarea id="message" rows={6} value={form.message} onChange={(e) => update("message", e.target.value)} maxLength={5000} required />
+            <Label htmlFor="message" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Message *</Label>
+            <textarea id="message" rows={5} className="lux-field resize-none" value={form.message} onChange={(e) => update("message", e.target.value)} maxLength={5000} required />
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Button type="submit" disabled={submitting} className="cta-glow bg-primary text-primary-foreground hover:bg-primary/90">
-              {submitting ? "Sending…" : "Send message"}
-            </Button>
+          <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+            <button type="submit" disabled={submitting} className="cta-gold disabled:opacity-60">
+              {submitting ? "Transmitting…" : "Deploy Inquiry"}
+            </button>
             {wa && (
-              <Button type="button" asChild variant="outline" className="border-primary/40 hover:bg-primary/10">
-                <a href={wa} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="mr-1 h-4 w-4" /> WhatsApp
-                </a>
-              </Button>
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="cta-ghost">
+                <MessageCircle className="h-4 w-4" /> WhatsApp
+              </a>
             )}
           </div>
         </form>
