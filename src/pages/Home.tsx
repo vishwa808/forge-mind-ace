@@ -26,11 +26,11 @@ const Home = () => {
             </span>
           </Reveal>
 
-          <Reveal mode="unfold">
+          <Reveal mode="blur" delay={0.1}>
             <h1 className="max-w-5xl text-5xl font-semibold leading-[1.02] sm:text-7xl lg:text-[5.5rem]">
               Forge the Mind.
               <br />
-              <span className="gradient-text">Rule the Machine.</span>
+              <span className="gradient-text inline-block pb-2">Rule the Machine.</span>
             </h1>
           </Reveal>
 
