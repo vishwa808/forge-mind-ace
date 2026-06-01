@@ -74,6 +74,71 @@
   }
 
   .dark { color-scheme: dark; }
+
+  /* ============================================================
+     Ivory & Gold — coherent light counterpart.
+     Cream paper background, deep antique gold accent, ink text.
+     ============================================================ */
+  .light {
+    color-scheme: light;
+
+    --background: 40 30% 96%;          /* ivory paper */
+    --foreground: 30 20% 10%;          /* deep ink */
+
+    --surface: 40 25% 93%;
+    --surface-elevated: 40 30% 99%;
+
+    --card: 40 30% 99%;
+    --card-foreground: 30 20% 10%;
+
+    --popover: 40 30% 99%;
+    --popover-foreground: 30 20% 10%;
+
+    /* Antique gold — darker for AA contrast on cream */
+    --primary: 38 70% 38%;
+    --primary-foreground: 40 30% 99%;
+    --primary-glow: 42 75% 55%;
+
+    --secondary: 40 22% 90%;
+    --secondary-foreground: 30 20% 12%;
+
+    --muted: 40 20% 88%;
+    --muted-foreground: 30 12% 38%;
+
+    --accent: 38 70% 38%;
+    --accent-foreground: 40 30% 99%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 38 25% 78%;
+    --input: 38 22% 84%;
+    --ring: 38 70% 38%;
+
+    --gold: 38 70% 38%;
+    --gold-soft: 42 60% 55%;
+
+    --gradient-hero:
+      radial-gradient(ellipse at 20% 10%, hsl(38 70% 55% / 0.18), transparent 55%),
+      radial-gradient(ellipse at 80% 90%, hsl(38 40% 70% / 0.25), transparent 60%),
+      radial-gradient(ellipse at 50% 50%, hsl(40 30% 98%), hsl(40 28% 94%) 70%);
+    --gradient-primary: linear-gradient(135deg, hsl(38 70% 38%), hsl(42 75% 55%));
+    --gradient-gold-line: linear-gradient(90deg, transparent, hsl(38 70% 38% / 0.85), transparent);
+
+    --shadow-glow: 0 0 40px hsl(38 70% 45% / 0.30);
+    --shadow-elegant: 0 30px 60px -30px hsl(30 30% 20% / 0.25);
+
+    --sidebar-background: 40 30% 96%;
+    --sidebar-foreground: 30 20% 10%;
+    --sidebar-primary: 38 70% 38%;
+    --sidebar-primary-foreground: 40 30% 99%;
+    --sidebar-accent: 40 22% 90%;
+    --sidebar-accent-foreground: 30 20% 12%;
+    --sidebar-border: 38 25% 78%;
+    --sidebar-ring: 38 70% 38%;
+
+    --fx-hue: 38;
+  }
 }
 
 @layer base {
@@ -195,11 +260,11 @@
   }
   .laser-card:hover::after { opacity: 1; }
 
-  /* Minimalist luxury input: transparent w/ gold bottom border only */
+  /* Minimalist luxury input: transparent w/ themed bottom border only */
   .lux-field {
     @apply block w-full bg-transparent px-0 py-3 text-base text-foreground placeholder:text-muted-foreground/60 focus:outline-none;
     border: 0;
-    border-bottom: 1px solid hsl(0 0% 22%);
+    border-bottom: 1px solid hsl(var(--border));
     border-radius: 0;
     transition: border-color .25s ease, box-shadow .25s ease;
   }
@@ -207,6 +272,21 @@
     border-bottom-color: hsl(var(--primary));
     box-shadow: 0 1px 0 0 hsl(var(--primary));
   }
+
+  /* Light-mode overrides for glass + scanline + trail-blend */
+  .light .glass {
+    background: linear-gradient(180deg, hsl(40 30% 99% / 0.92), hsl(40 25% 95% / 0.95));
+    border-color: hsl(38 25% 78% / 0.7);
+    box-shadow: 0 10px 30px -20px hsl(30 30% 20% / 0.18);
+  }
+  .light .glass-strong {
+    background: linear-gradient(180deg, hsl(40 30% 99% / 0.96), hsl(40 25% 94% / 0.98));
+    border-color: hsl(38 25% 72% / 0.8);
+  }
+  .light .scanline { background: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, hsl(30 20% 10% / 0.025) 3px, hsl(30 20% 10% / 0.025) 4px); }
+  .light .fx-trail { mix-blend-mode: multiply; }
+  .light .fx-dot { mix-blend-mode: multiply; }
+  .light ::selection { background: hsl(var(--primary) / 0.25); color: hsl(var(--foreground)); }
 
   .cta-gold {
     position: relative;
