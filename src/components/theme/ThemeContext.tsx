@@ -1,24 +1,51 @@
-import { createContext, useContext, useEffect, ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 
-/**
- * Single-theme provider — Obsidian & Gold (midnight) only.
- * Light mode and theme switching have been removed; all tokens live in index.css.
- */
-export type ColorMode = "dark";
+export type ColorMode = "light" | "dark";
+const MODE_KEY = "color-mode-v2";
 
-type Ctx = { mode: ColorMode; hue: number };
-const ThemeContext = createContext<Ctx>({ mode: "dark", hue: 46 });
-
-export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.add("dark");
-    root.classList.remove("light");
-    root.dataset.mode = "dark";
-    root.style.setProperty("--fx-hue", "46");
-  }, []);
-
-  return <ThemeContext.Provider value={{ mode: "dark", hue: 46 }}>{children}</ThemeContext.Provider>;
+type Ctx = {
+  mode: ColorMode;
+  setMode: (m: ColorMode) => void;
+  toggleMode: () => void;
+  hue: number;
 };
 
-export const useLuxuryTheme = () => useContext(ThemeContext);
+const ThemeContext = createContext<Ctx | null>(null);
+
+const getInitial = (): ColorMode => {
+  try {
+    const v = localStorage.getItem(MODE_KEY) as ColorMode | null;
+    if (v === "light" || v === "dark") return v;
+  } catch { /* noop */ }
+  return "dark";
+};
+
+export const ThemeProvider = ({ children }: { children: ReactNode }) => {
+  const [mode, setModeState] = useState<ColorMode>(getInitial);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("dark", mode === "dark");
+    root.classList.toggle("light", mode === "light");
+    root.dataset.mode = mode;
+    root.style.setProperty("--fx-hue", mode === "dark" ? "46" : "38");
+  }, [mode]);
+
+  const setMode = (m: ColorMode) => {
+    setModeState(m);
+    try { localStorage.setItem(MODE_KEY, m); } catch { /* noop */ }
+  };
+  const toggleMode = () => setMode(mode === "dark" ? "light" : "dark");
+
+  return (
+    <ThemeContext.Provider value={{ mode, setMode, toggleMode, hue: mode === "dark" ? 46 : 38 }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+};
+
+export const useLuxuryTheme = () => {
+  const ctx = useContext(ThemeContext);
+  if (!ctx) throw new Error("useLuxuryTheme must be used within ThemeProvider");
+  return ctx;
+};

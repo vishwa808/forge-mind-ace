@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
+import { ModeToggle } from "./theme/ModeToggle";
 import { Magnetic } from "./fx/Magnetic";
 import { cn } from "@/lib/utils";
 
@@ -67,6 +68,7 @@ export const SiteHeader = () => {
           </nav>
 
           <div className="hidden items-center gap-3 md:flex">
+            <ModeToggle />
             <Magnetic>
               <Link to="/contact" className="cta-gold">
                 Execute Now
@@ -75,6 +77,7 @@ export const SiteHeader = () => {
           </div>
 
           <div className="flex items-center gap-2 md:hidden">
+            <ModeToggle />
             <button
               className="inline-flex h-10 w-10 items-center justify-center border border-border"
               aria-label={open ? "Close menu" : "Open menu"}
