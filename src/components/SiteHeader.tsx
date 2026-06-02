@@ -12,7 +12,7 @@ const links = [
   { to: "/services", label: "Services" },
   { to: "/academy", label: "Academy" },
   { to: "/careers", label: "Careers" },
-  { to: "/blog", label: "Insights" },
+  { to: "/blog", label: "Insights & Blog" },
 ];
 
 export const SiteHeader = () => {
