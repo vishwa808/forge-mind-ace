@@ -203,7 +203,9 @@ const Blog = () => {
         <Reveal mode="rise">
           <div className="mb-8 flex items-end justify-between">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-primary">Featured</p>
+              <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.32em] text-primary">
+                <Flame className="h-3 w-3" /> Featured
+              </p>
               <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">Latest from the lab</h2>
             </div>
             <div className="hidden h-px flex-1 ml-8 bg-gradient-to-r from-primary/40 to-transparent sm:block" />
@@ -250,7 +252,9 @@ const Blog = () => {
         <Reveal mode="rise">
           <div className="mb-8 flex items-end justify-between">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-primary">Archive</p>
+              <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.32em] text-primary">
+                <Library className="h-3 w-3" /> Archive
+              </p>
               <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">All articles</h2>
             </div>
             <div className="hidden h-px flex-1 ml-8 bg-gradient-to-r from-primary/40 to-transparent sm:block" />
