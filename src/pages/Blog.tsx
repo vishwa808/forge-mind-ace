@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/components/ui/sonner";
-import { ArrowRight, Calendar, Mail, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Calendar, Flame, Library, Mail, Sparkles } from "lucide-react";
 
 interface Post {
   id: string;
