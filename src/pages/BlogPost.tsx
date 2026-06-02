@@ -48,7 +48,7 @@ const BlogPost = () => {
         <div className="mx-auto max-w-xl text-center">
           <h1 className="text-2xl font-bold">Article not found</h1>
           <p className="mt-2 text-muted-foreground">It may have been unpublished or moved.</p>
-          <Link to="/blog" className="story-link mt-4 inline-block text-primary">Back to insights</Link>
+          <Link to="/blog" className="story-link mt-4 inline-block text-primary">Back to Insights & Blog</Link>
         </div>
       </Section>
     );
