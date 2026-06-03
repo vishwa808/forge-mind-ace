@@ -196,6 +196,7 @@ const Blog = () => {
   const [loading, setLoading] = useState(true);
   const [email, setEmail] = useState("");
   const [subscribing, setSubscribing] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<CategoryKey>("All");
 
   useEffect(() => {
     supabase
@@ -209,10 +210,21 @@ const Blog = () => {
       });
   }, []);
 
-  const { featured, rest } = useMemo(() => {
+  const { featured, rest, categoryCounts } = useMemo(() => {
     const list = posts.length > 0 ? posts : [FALLBACK_FEATURED, ...FALLBACK_POSTS];
-    return { featured: list[0], rest: list.slice(1) };
-  }, [posts]);
+    const featured = list[0];
+    const restAll = list.slice(1);
+    const counts: Record<string, number> = { All: restAll.length };
+    for (const p of restAll) {
+      const c = resolveCategory(p.tags[0]);
+      counts[c] = (counts[c] ?? 0) + 1;
+    }
+    const rest =
+      activeCategory === "All"
+        ? restAll
+        : restAll.filter((p) => resolveCategory(p.tags[0]) === activeCategory);
+    return { featured, rest, categoryCounts: counts };
+  }, [posts, activeCategory]);
 
   const handleSubscribe = async (e: FormEvent) => {
     e.preventDefault();
