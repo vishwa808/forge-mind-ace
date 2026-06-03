@@ -13,8 +13,8 @@ export const site = {
   // Leave blank until provided. UI hides any field that is empty.
   contact: {
     email: "",
-    phone: "",
-    whatsapp: "", // E.164 without "+" e.g. "919999999999"
+    phone: "+91 63830 83336",
+    whatsapp: "916383083336", // E.164 without "+" e.g. "919999999999"
     address: "",
     pincode: "",
     mapsUrl: "",
