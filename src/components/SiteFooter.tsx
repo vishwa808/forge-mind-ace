@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Github, Linkedin, Instagram, Twitter, Mail, MessageCircle } from "lucide-react";
+import { Github, Linkedin, Instagram, Twitter, Mail, MessageCircle, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 
 export const SiteFooter = () => (
@@ -71,12 +71,20 @@ export const SiteFooter = () => (
           </li>
           <li>
             <a
-              href="https://wa.me/919999999999?text=Hi%20A%20Square%20Innovations%2C%20I%27d%20like%20to%20connect."
+              href="https://wa.me/916383083336?text=Hi%20A%20Square%20Innovations%2C%20I%27d%20like%20to%20connect."
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 hover:text-foreground"
             >
               <MessageCircle className="h-4 w-4 text-primary" /> WhatsApp
+            </a>
+          </li>
+          <li>
+            <a
+              href="tel:+916383083336"
+              className="flex items-center gap-2 hover:text-foreground"
+            >
+              <Phone className="h-4 w-4 text-primary" /> +91 63830 83336
             </a>
           </li>
           <li>
