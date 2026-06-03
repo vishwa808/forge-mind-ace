@@ -6,7 +6,45 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/components/ui/sonner";
-import { ArrowRight, BookOpen, Calendar, Flame, Library, Mail, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  Flame,
+  Library,
+  Mail,
+  Sparkles,
+  Code2,
+  Cpu,
+  GraduationCap,
+  Megaphone,
+  Layers,
+  type LucideIcon,
+} from "lucide-react";
+
+type CategoryKey =
+  | "Web Development"
+  | "AI"
+  | "Workshops"
+  | "Company News"
+  | "All";
+
+const CATEGORY_META: Record<
+  Exclude<CategoryKey, "All">,
+  { icon: LucideIcon; hue: string; glyph: string }
+> = {
+  "Web Development": { icon: Code2, hue: "210", glyph: "</>" },
+  AI: { icon: Cpu, hue: "280", glyph: "AI" },
+  Workshops: { icon: GraduationCap, hue: "150", glyph: "WS" },
+  "Company News": { icon: Megaphone, hue: "20", glyph: "A²" },
+};
+
+const ALL_META = { icon: Layers };
+
+const resolveCategory = (tag?: string): Exclude<CategoryKey, "All"> => {
+  if (tag && tag in CATEGORY_META) return tag as Exclude<CategoryKey, "All">;
+  return "Web Development";
+};
 
 interface Post {
   id: string;
