@@ -336,8 +336,50 @@ const Blog = () => {
           </div>
         </Reveal>
 
+        {/* Category filter */}
+        <Reveal mode="rise" delay={0.05}>
+          <div className="mb-8 flex flex-wrap gap-2">
+            {(["All", ...Object.keys(CATEGORY_META)] as CategoryKey[]).map((cat) => {
+              const Icon = cat === "All" ? ALL_META.icon : CATEGORY_META[cat as Exclude<CategoryKey, "All">].icon;
+              const hue = cat === "All" ? null : CATEGORY_META[cat as Exclude<CategoryKey, "All">].hue;
+              const isActive = activeCategory === cat;
+              const count = categoryCounts[cat] ?? 0;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`group/chip inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] transition-all duration-300 ease-out will-change-transform hover:-translate-y-0.5 ${
+                    isActive
+                      ? "border-primary bg-primary/15 text-primary shadow-[0_10px_30px_-15px_hsl(var(--primary)/0.6)]"
+                      : "border-border/60 bg-surface-elevated/40 text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                  }`}
+                  style={
+                    isActive && hue
+                      ? {
+                          borderColor: `hsl(${hue} 85% 60% / 0.6)`,
+                          background: `hsl(${hue} 85% 55% / 0.15)`,
+                          color: `hsl(${hue} 90% 75%)`,
+                          boxShadow: `0 10px 30px -15px hsl(${hue} 85% 55% / 0.6)`,
+                        }
+                      : undefined
+                  }
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{cat}</span>
+                  <span className="rounded-full bg-foreground/10 px-1.5 py-0.5 text-[9px] tracking-normal">
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </Reveal>
+
         {loading ? (
           <p className="text-center text-muted-foreground">Loading…</p>
+        ) : rest.length === 0 ? (
+          <p className="text-center text-muted-foreground">No articles in this category yet.</p>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((p, i) => (
