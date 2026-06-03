@@ -6,7 +6,45 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/components/ui/sonner";
-import { ArrowRight, BookOpen, Calendar, Flame, Library, Mail, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  Flame,
+  Library,
+  Mail,
+  Sparkles,
+  Code2,
+  Cpu,
+  GraduationCap,
+  Megaphone,
+  Layers,
+  type LucideIcon,
+} from "lucide-react";
+
+type CategoryKey =
+  | "Web Development"
+  | "AI"
+  | "Workshops"
+  | "Company News"
+  | "All";
+
+const CATEGORY_META: Record<
+  Exclude<CategoryKey, "All">,
+  { icon: LucideIcon; hue: string; glyph: string }
+> = {
+  "Web Development": { icon: Code2, hue: "210", glyph: "</>" },
+  AI: { icon: Cpu, hue: "280", glyph: "AI" },
+  Workshops: { icon: GraduationCap, hue: "150", glyph: "WS" },
+  "Company News": { icon: Megaphone, hue: "20", glyph: "A²" },
+};
+
+const ALL_META = { icon: Layers };
+
+const resolveCategory = (tag?: string): Exclude<CategoryKey, "All"> => {
+  if (tag && tag in CATEGORY_META) return tag as Exclude<CategoryKey, "All">;
+  return "Web Development";
+};
 
 interface Post {
   id: string;
@@ -113,16 +151,41 @@ const PostThumb = ({ post, className = "" }: { post: Post; className?: string })
       />
     );
   }
+  const category = resolveCategory(post.tags[0]);
+  const meta = CATEGORY_META[category];
+  const Icon = meta.icon;
+  const hue = meta.hue;
   return (
     <div
       className={`relative h-full w-full overflow-hidden bg-surface-elevated ${className}`}
+      style={{ ["--cat-hue" as string]: hue }}
       aria-hidden
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,hsl(var(--primary)/0.25),transparent_60%)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(135deg,transparent_0,transparent_48%,hsl(var(--primary)/0.18)_50%,transparent_52%)]" />
-      <div className="absolute inset-0 opacity-[0.18] [background-image:linear-gradient(hsl(var(--primary)/0.4)_1px,transparent_1px),linear-gradient(90deg,hsl(var(--primary)/0.4)_1px,transparent_1px)] [background-size:32px_32px]" />
-      <div className="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-[0.32em] text-primary/70">
-        A² // {post.tags[0] ?? "Insight"}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,hsl(var(--cat-hue)_85%_55%/0.28),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_90%,hsl(var(--primary)/0.22),transparent_55%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(135deg,transparent_0,transparent_48%,hsl(var(--cat-hue)_85%_60%/0.18)_50%,transparent_52%)]" />
+      <div className="absolute inset-0 opacity-[0.18] [background-image:linear-gradient(hsl(var(--cat-hue)_80%_60%/0.45)_1px,transparent_1px),linear-gradient(90deg,hsl(var(--cat-hue)_80%_60%/0.45)_1px,transparent_1px)] [background-size:32px_32px]" />
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div
+          className="relative flex h-20 w-20 items-center justify-center rounded-2xl border backdrop-blur-sm transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-3"
+          style={{
+            borderColor: `hsl(${hue} 85% 60% / 0.45)`,
+            background: `linear-gradient(135deg, hsl(${hue} 85% 55% / 0.18), hsl(${hue} 85% 35% / 0.08))`,
+            boxShadow: `0 10px 40px -10px hsl(${hue} 85% 55% / 0.5)`,
+          }}
+        >
+          <Icon
+            className="h-9 w-9"
+            style={{ color: `hsl(${hue} 90% 70%)` }}
+            strokeWidth={1.5}
+          />
+        </div>
+      </div>
+      <div
+        className="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-[0.32em]"
+        style={{ color: `hsl(${hue} 85% 70% / 0.85)` }}
+      >
+        {meta.glyph} // {category}
       </div>
     </div>
   );
@@ -133,6 +196,7 @@ const Blog = () => {
   const [loading, setLoading] = useState(true);
   const [email, setEmail] = useState("");
   const [subscribing, setSubscribing] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<CategoryKey>("All");
 
   useEffect(() => {
     supabase
@@ -146,10 +210,21 @@ const Blog = () => {
       });
   }, []);
 
-  const { featured, rest } = useMemo(() => {
+  const { featured, rest, categoryCounts } = useMemo(() => {
     const list = posts.length > 0 ? posts : [FALLBACK_FEATURED, ...FALLBACK_POSTS];
-    return { featured: list[0], rest: list.slice(1) };
-  }, [posts]);
+    const featured = list[0];
+    const restAll = list.slice(1);
+    const counts: Record<string, number> = { All: restAll.length };
+    for (const p of restAll) {
+      const c = resolveCategory(p.tags[0]);
+      counts[c] = (counts[c] ?? 0) + 1;
+    }
+    const rest =
+      activeCategory === "All"
+        ? restAll
+        : restAll.filter((p) => resolveCategory(p.tags[0]) === activeCategory);
+    return { featured, rest, categoryCounts: counts };
+  }, [posts, activeCategory]);
 
   const handleSubscribe = async (e: FormEvent) => {
     e.preventDefault();
@@ -261,8 +336,50 @@ const Blog = () => {
           </div>
         </Reveal>
 
+        {/* Category filter */}
+        <Reveal mode="rise" delay={0.05}>
+          <div className="mb-8 flex flex-wrap gap-2">
+            {(["All", ...Object.keys(CATEGORY_META)] as CategoryKey[]).map((cat) => {
+              const Icon = cat === "All" ? ALL_META.icon : CATEGORY_META[cat as Exclude<CategoryKey, "All">].icon;
+              const hue = cat === "All" ? null : CATEGORY_META[cat as Exclude<CategoryKey, "All">].hue;
+              const isActive = activeCategory === cat;
+              const count = categoryCounts[cat] ?? 0;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`group/chip inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] transition-all duration-300 ease-out will-change-transform hover:-translate-y-0.5 ${
+                    isActive
+                      ? "border-primary bg-primary/15 text-primary shadow-[0_10px_30px_-15px_hsl(var(--primary)/0.6)]"
+                      : "border-border/60 bg-surface-elevated/40 text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                  }`}
+                  style={
+                    isActive && hue
+                      ? {
+                          borderColor: `hsl(${hue} 85% 60% / 0.6)`,
+                          background: `hsl(${hue} 85% 55% / 0.15)`,
+                          color: `hsl(${hue} 90% 75%)`,
+                          boxShadow: `0 10px 30px -15px hsl(${hue} 85% 55% / 0.6)`,
+                        }
+                      : undefined
+                  }
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{cat}</span>
+                  <span className="rounded-full bg-foreground/10 px-1.5 py-0.5 text-[9px] tracking-normal">
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </Reveal>
+
         {loading ? (
           <p className="text-center text-muted-foreground">Loading…</p>
+        ) : rest.length === 0 ? (
+          <p className="text-center text-muted-foreground">No articles in this category yet.</p>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((p, i) => (
