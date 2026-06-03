@@ -151,16 +151,41 @@ const PostThumb = ({ post, className = "" }: { post: Post; className?: string })
       />
     );
   }
+  const category = resolveCategory(post.tags[0]);
+  const meta = CATEGORY_META[category];
+  const Icon = meta.icon;
+  const hue = meta.hue;
   return (
     <div
       className={`relative h-full w-full overflow-hidden bg-surface-elevated ${className}`}
+      style={{ ["--cat-hue" as string]: hue }}
       aria-hidden
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,hsl(var(--primary)/0.25),transparent_60%)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(135deg,transparent_0,transparent_48%,hsl(var(--primary)/0.18)_50%,transparent_52%)]" />
-      <div className="absolute inset-0 opacity-[0.18] [background-image:linear-gradient(hsl(var(--primary)/0.4)_1px,transparent_1px),linear-gradient(90deg,hsl(var(--primary)/0.4)_1px,transparent_1px)] [background-size:32px_32px]" />
-      <div className="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-[0.32em] text-primary/70">
-        A² // {post.tags[0] ?? "Insight"}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,hsl(var(--cat-hue)_85%_55%/0.28),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_90%,hsl(var(--primary)/0.22),transparent_55%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(135deg,transparent_0,transparent_48%,hsl(var(--cat-hue)_85%_60%/0.18)_50%,transparent_52%)]" />
+      <div className="absolute inset-0 opacity-[0.18] [background-image:linear-gradient(hsl(var(--cat-hue)_80%_60%/0.45)_1px,transparent_1px),linear-gradient(90deg,hsl(var(--cat-hue)_80%_60%/0.45)_1px,transparent_1px)] [background-size:32px_32px]" />
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div
+          className="relative flex h-20 w-20 items-center justify-center rounded-2xl border backdrop-blur-sm transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-3"
+          style={{
+            borderColor: `hsl(${hue} 85% 60% / 0.45)`,
+            background: `linear-gradient(135deg, hsl(${hue} 85% 55% / 0.18), hsl(${hue} 85% 35% / 0.08))`,
+            boxShadow: `0 10px 40px -10px hsl(${hue} 85% 55% / 0.5)`,
+          }}
+        >
+          <Icon
+            className="h-9 w-9"
+            style={{ color: `hsl(${hue} 90% 70%)` }}
+            strokeWidth={1.5}
+          />
+        </div>
+      </div>
+      <div
+        className="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-[0.32em]"
+        style={{ color: `hsl(${hue} 85% 70% / 0.85)` }}
+      >
+        {meta.glyph} // {category}
       </div>
     </div>
   );
