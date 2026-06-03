@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Github, Linkedin, Instagram, Twitter, Mail, MessageCircle } from "lucide-react";
+import { Github, Linkedin, Instagram, Twitter, Mail, MessageCircle, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 
 export const SiteFooter = () => (
@@ -78,6 +78,7 @@ export const SiteFooter = () => (
             >
               <MessageCircle className="h-4 w-4 text-primary" /> WhatsApp
             </a>
+          </li>
           <li>
             <a
               href="tel:+916383083336"
@@ -85,7 +86,6 @@ export const SiteFooter = () => (
             >
               <Phone className="h-4 w-4 text-primary" /> +91 63830 83336
             </a>
-          </li>
           </li>
           <li>
             <a
