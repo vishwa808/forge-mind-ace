@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { Github, Linkedin, Instagram, Twitter, Mail, MessageCircle, Phone } from "lucide-react";
+import { Linkedin, Instagram, Twitter, Mail, MessageCircle, Phone } from "lucide-react";
 import { Logo } from "./Logo";
+import { site, buildWhatsAppLink } from "@/lib/site";
 
 export const SiteFooter = () => (
   <footer className="mt-24 border-t border-border bg-surface/40">
@@ -29,49 +30,45 @@ export const SiteFooter = () => (
       <div>
         <h3 className="mb-3 text-sm font-semibold text-foreground">Connect</h3>
         <ul className="space-y-2 text-sm text-muted-foreground">
+          {site.social.linkedin && (
+            <li>
+              <a
+                href={site.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-foreground"
+              >
+                <Linkedin className="h-4 w-4 text-primary" /> LinkedIn
+              </a>
+            </li>
+          )}
+          {site.social.instagram && (
+            <li>
+              <a
+                href={site.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-foreground"
+              >
+                <Instagram className="h-4 w-4 text-primary" /> Instagram
+              </a>
+            </li>
+          )}
+          {site.social.x && (
+            <li>
+              <a
+                href={site.social.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-foreground"
+              >
+                <Twitter className="h-4 w-4 text-primary" /> X (Twitter)
+              </a>
+            </li>
+          )}
           <li>
             <a
-              href="https://www.linkedin.com/company/a-square-innovations"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:text-foreground"
-            >
-              <Linkedin className="h-4 w-4 text-primary" /> LinkedIn
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://github.com/a-square-innovations"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:text-foreground"
-            >
-              <Github className="h-4 w-4 text-primary" /> GitHub
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://www.instagram.com/asquareinnovations"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:text-foreground"
-            >
-              <Instagram className="h-4 w-4 text-primary" /> Instagram
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://x.com/asquareinnov"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:text-foreground"
-            >
-              <Twitter className="h-4 w-4 text-primary" /> X (Twitter)
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://wa.me/916383083336?text=Hi%20A%20Square%20Innovations%2C%20I%27d%20like%20to%20connect."
+              href={buildWhatsAppLink("Hi A Square Innovations, I'd like to connect.")}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 hover:text-foreground"
@@ -79,22 +76,26 @@ export const SiteFooter = () => (
               <MessageCircle className="h-4 w-4 text-primary" /> WhatsApp
             </a>
           </li>
-          <li>
-            <a
-              href="tel:+916383083336"
-              className="flex items-center gap-2 hover:text-foreground"
-            >
-              <Phone className="h-4 w-4 text-primary" /> +91 63830 83336
-            </a>
-          </li>
-          <li>
-            <a
-              href="mailto:contact@asquareinnovations.com?subject=Inquiry%20from%20website"
-              className="flex items-center gap-2 hover:text-foreground"
-            >
-              <Mail className="h-4 w-4 text-primary" /> Gmail
-            </a>
-          </li>
+          {site.contact.phone && (
+            <li>
+              <a
+                href={`tel:${site.contact.phone}`}
+                className="flex items-center gap-2 hover:text-foreground"
+              >
+                <Phone className="h-4 w-4 text-primary" /> {site.contact.phone}
+              </a>
+            </li>
+          )}
+          {site.contact.email && (
+            <li>
+              <a
+                href={`mailto:${site.contact.email}?subject=Inquiry%20from%20website`}
+                className="flex items-center gap-2 hover:text-foreground"
+              >
+                <Mail className="h-4 w-4 text-primary" /> {site.contact.email}
+              </a>
+            </li>
+          )}
           <li className="pt-1 text-xs text-muted-foreground/80">Chennai, Tamil Nadu, India</li>
         </ul>
       </div>
