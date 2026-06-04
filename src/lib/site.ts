@@ -12,9 +12,9 @@ export const site = {
 
   // Leave blank until provided. UI hides any field that is empty.
   contact: {
-    email: "",
+    email: "asquareinnovationsinfo@gmail.com",
     phone: "+91 63830 83336",
-    whatsapp: "916383083336", // E.164 without "+" e.g. "919999999999"
+    whatsapp: "916383083336", // E.164 without "+"
     address: "",
     pincode: "",
     mapsUrl: "",
@@ -22,7 +22,9 @@ export const site = {
   },
 
   social: {
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/a-square-innovations-6b4b39410/",
+    instagram: "https://www.instagram.com/asquare.innovations?utm_source=qr&igsh=b3A2MXlzcWh2Yzg=",
+    x: "https://x.com/ASquareInnova",
     github: "",
   },
 
