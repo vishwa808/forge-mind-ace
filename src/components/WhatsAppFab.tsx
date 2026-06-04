@@ -15,7 +15,7 @@ export const WhatsAppFab = () => {
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
           className="group relative inline-flex h-14 w-14 items-center justify-center border border-primary/60 bg-background/70 text-primary backdrop-blur-md transition-colors hover:bg-primary hover:text-primary-foreground"
-          style={{ boxShadow: "0 0 30px hsl(46 65% 52% / 0.35)" }}
+          style={{ boxShadow: "0 0 30px hsl(158 70% 50% / 0.40)" }}
         >
           <span className="absolute inset-0 -z-10 animate-ping bg-primary/20" />
           <MessageCircle className="h-6 w-6" />
