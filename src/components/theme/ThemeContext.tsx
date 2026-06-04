@@ -28,7 +28,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     root.classList.toggle("dark", mode === "dark");
     root.classList.toggle("light", mode === "light");
     root.dataset.mode = mode;
-    root.style.setProperty("--fx-hue", mode === "dark" ? "46" : "38");
+    root.style.setProperty("--fx-hue", mode === "dark" ? "158" : "38");
   }, [mode]);
 
   const setMode = (m: ColorMode) => {
@@ -38,7 +38,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const toggleMode = () => setMode(mode === "dark" ? "light" : "dark");
 
   return (
-    <ThemeContext.Provider value={{ mode, setMode, toggleMode, hue: mode === "dark" ? 46 : 38 }}>
+    <ThemeContext.Provider value={{ mode, setMode, toggleMode, hue: mode === "dark" ? 158 : 38 }}>
       {children}
     </ThemeContext.Provider>
   );
