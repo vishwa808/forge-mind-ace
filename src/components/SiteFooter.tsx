@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { Linkedin, Instagram, Twitter, Mail, MessageCircle, Phone } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import { Logo } from "./Logo";
-import { site, buildWhatsAppLink } from "@/lib/site";
+import { Socials } from "./Socials";
+import { site } from "@/lib/site";
 
 export const SiteFooter = () => (
   <footer className="mt-24 border-t border-border bg-surface/40">
@@ -13,6 +14,12 @@ export const SiteFooter = () => (
           delivering seamless technological execution and top-tier talent with zero margin for error.
         </p>
         <p className="mt-4 text-xs uppercase tracking-[0.2em] text-primary">Forge the Mind. Rule the Machine.</p>
+
+        {/* Dedicated socials block */}
+        <div className="mt-8">
+          <p className="mb-3 text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Follow the signal</p>
+          <Socials />
+        </div>
       </div>
 
       <div>
@@ -28,60 +35,11 @@ export const SiteFooter = () => (
       </div>
 
       <div>
-        <h3 className="mb-3 text-sm font-semibold text-foreground">Connect</h3>
-        <ul className="space-y-2 text-sm text-muted-foreground">
-          {site.social.linkedin && (
-            <li>
-              <a
-                href={site.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-foreground"
-              >
-                <Linkedin className="h-4 w-4 text-primary" /> LinkedIn
-              </a>
-            </li>
-          )}
-          {site.social.instagram && (
-            <li>
-              <a
-                href={site.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-foreground"
-              >
-                <Instagram className="h-4 w-4 text-primary" /> Instagram
-              </a>
-            </li>
-          )}
-          {site.social.x && (
-            <li>
-              <a
-                href={site.social.x}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-foreground"
-              >
-                <Twitter className="h-4 w-4 text-primary" /> X (Twitter)
-              </a>
-            </li>
-          )}
-          <li>
-            <a
-              href={buildWhatsAppLink("Hi A Square Innovations, I'd like to connect.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:text-foreground"
-            >
-              <MessageCircle className="h-4 w-4 text-primary" /> WhatsApp
-            </a>
-          </li>
+        <h3 className="mb-3 text-sm font-semibold text-foreground">Reach us</h3>
+        <ul className="space-y-3 text-sm text-muted-foreground">
           {site.contact.phone && (
             <li>
-              <a
-                href={`tel:${site.contact.phone}`}
-                className="flex items-center gap-2 hover:text-foreground"
-              >
+              <a href={`tel:${site.contact.phone}`} className="flex items-center gap-2 hover:text-foreground">
                 <Phone className="h-4 w-4 text-primary" /> {site.contact.phone}
               </a>
             </li>
@@ -90,13 +48,15 @@ export const SiteFooter = () => (
             <li>
               <a
                 href={`mailto:${site.contact.email}?subject=Inquiry%20from%20website`}
-                className="flex items-center gap-2 hover:text-foreground"
+                className="flex items-center gap-2 break-all hover:text-foreground"
               >
                 <Mail className="h-4 w-4 text-primary" /> {site.contact.email}
               </a>
             </li>
           )}
-          <li className="pt-1 text-xs text-muted-foreground/80">Chennai, Tamil Nadu, India</li>
+          <li className="flex items-center gap-2 text-xs text-muted-foreground/80">
+            <MapPin className="h-4 w-4 text-primary" /> Chennai, Tamil Nadu, India
+          </li>
         </ul>
       </div>
     </div>
