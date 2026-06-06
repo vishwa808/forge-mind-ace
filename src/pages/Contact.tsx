@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { site, buildWhatsAppLink } from "@/lib/site";
 import { Socials } from "@/components/Socials";
-import { Mail, Phone, MapPin, MessageCircle, Clock } from "lucide-react";
+import { Mail, Phone, MapPin, MessageCircle, Clock, Linkedin } from "lucide-react";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Name is required").max(200),
