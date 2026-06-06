@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { site, buildWhatsAppLink } from "@/lib/site";
 import { Socials } from "@/components/Socials";
-import { Mail, Phone, MapPin, MessageCircle, Clock } from "lucide-react";
+import { Mail, Phone, MapPin, MessageCircle, Clock, Linkedin } from "lucide-react";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Name is required").max(200),
@@ -130,6 +130,48 @@ const Contact = () => {
                 <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Open in Gmail</p>
                 <p className="truncate text-base font-semibold text-foreground">{site.contact.email}</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">One-tap compose — reply within 1 business day.</p>
+              </span>
+            </a>
+          )}
+
+          {site.social.linkedin && (
+            <a
+              href={site.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glow-card group flex items-center gap-4 p-6 transition-all hover:border-primary hover:shadow-[0_0_28px_hsl(var(--primary)/0.30)]"
+            >
+              <span
+                className="flex h-12 w-12 shrink-0 items-center justify-center border border-border bg-surface/60 text-primary transition-colors group-hover:border-primary group-hover:bg-primary/10"
+                aria-hidden
+              >
+                <Linkedin className="h-6 w-6" />
+              </span>
+              <span className="min-w-0">
+                <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Connect on LinkedIn</p>
+                <p className="truncate text-base font-semibold text-foreground">A Square Innovations</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">Corporate updates, partnerships &amp; hires.</p>
+              </span>
+            </a>
+          )}
+
+          {buildWhatsAppLink("Hi A Square Innovations, I'd like to connect.") && (
+            <a
+              href={buildWhatsAppLink("Hi A Square Innovations, I'd like to connect.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glow-card group flex items-center gap-4 p-6 transition-all hover:border-primary hover:shadow-[0_0_28px_hsl(var(--primary)/0.30)]"
+            >
+              <span
+                className="flex h-12 w-12 shrink-0 items-center justify-center border border-border bg-surface/60 text-primary transition-colors group-hover:border-primary group-hover:bg-primary/10"
+                aria-hidden
+              >
+                <MessageCircle className="h-6 w-6" />
+              </span>
+              <span className="min-w-0">
+                <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Message on WhatsApp</p>
+                <p className="truncate text-base font-semibold text-foreground">{site.contact.phone}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">Direct chat — typically replies within minutes.</p>
               </span>
             </a>
           )}

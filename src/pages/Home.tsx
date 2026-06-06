@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Sparkles, Zap } from "lucide-react";
+import { ArrowRight, BadgeCheck, Sparkles, Zap } from "lucide-react";
 import { HeroBackground } from "@/components/HeroBackground";
 import { Section } from "@/components/Section";
 import { LaserCard } from "@/components/fx/LaserCard";
@@ -45,6 +45,16 @@ const Home = () => {
             <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row">
               <Magnetic><Link to="/contact" className="cta-gold">Deploy Inquiry <ArrowRight className="h-4 w-4" /></Link></Magnetic>
               <Magnetic><Link to="/academy" className="cta-ghost">Initialize Training</Link></Magnetic>
+            </div>
+          </Reveal>
+
+          <Reveal mode="rise" delay={0.65}>
+            <div className="mx-auto mt-8 inline-flex max-w-full flex-col items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-center backdrop-blur-sm sm:flex-row sm:gap-3">
+              <BadgeCheck className="h-5 w-5 shrink-0 text-gold" />
+              <p className="max-w-md text-xs leading-relaxed text-muted-foreground">
+                Officially Recognized by the Ministry of Micro, Small and Medium Enterprises.{" "}
+                <span className="text-foreground/70">A SQUARE INNOVATION (Reg No: UDYAM-TN-18-0100597)</span>
+              </p>
             </div>
           </Reveal>
 
