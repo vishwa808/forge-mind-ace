@@ -68,6 +68,12 @@ export const SiteHeader = () => {
           </nav>
 
           <div className="hidden items-center gap-3 md:flex">
+            <div className="flex items-center gap-2 border border-border/60 px-2.5 py-1.5">
+              <Award className="h-4 w-4 text-gold" />
+              <span className="whitespace-nowrap text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                Govt. Registered MSME <span className="text-foreground/70">| UDYAM-TN-18-0100597</span>
+              </span>
+            </div>
             <ModeToggle />
             <Magnetic>
               <Link to="/contact" className="cta-gold">
@@ -78,6 +84,12 @@ export const SiteHeader = () => {
 
           <div className="flex items-center gap-2 md:hidden">
             <ModeToggle />
+            <span
+              className="inline-flex h-10 w-10 items-center justify-center border border-border/60"
+              title="Govt. Registered MSME | UDYAM-TN-18-0100597"
+            >
+              <Award className="h-5 w-5 text-gold" />
+            </span>
             <button
               className="inline-flex h-10 w-10 items-center justify-center border border-border"
               aria-label={open ? "Close menu" : "Open menu"}
