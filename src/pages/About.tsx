@@ -1,6 +1,7 @@
 import { Section } from "@/components/Section";
 import { LaserCard } from "@/components/fx/LaserCard";
 import { Reveal } from "@/components/fx/Reveal";
+import { Socials } from "@/components/Socials";
 import { values } from "@/lib/content";
 import { site } from "@/lib/site";
 import { Target, Eye } from "lucide-react";
