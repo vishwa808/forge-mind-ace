@@ -110,6 +110,37 @@ const Contact = () => {
         </form>
 
         <aside className="space-y-4">
+          {site.contact.email && (
+            <a
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.contact.email)}&su=${encodeURIComponent("Inquiry from website")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glow-card group flex items-center gap-4 p-6 transition-all hover:border-primary hover:shadow-[0_0_28px_hsl(var(--primary)/0.30)]"
+            >
+              <span
+                className="flex h-12 w-12 shrink-0 items-center justify-center border border-border bg-surface/60 text-primary transition-colors group-hover:border-primary group-hover:bg-primary/10"
+                aria-hidden
+              >
+                {/* Gmail icon (inline SVG, brand-accurate) */}
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden>
+                  <path d="M22 6.5v11a2 2 0 0 1-2 2h-2.4V10.2L12 14.1 6.4 10.2v9.3H4a2 2 0 0 1-2-2v-11C2 5.7 2.7 5 3.5 5c.3 0 .6.1.9.3L12 10.6l7.6-5.3c.3-.2.6-.3.9-.3.8 0 1.5.7 1.5 1.5Z" />
+                </svg>
+              </span>
+              <span className="min-w-0">
+                <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Open in Gmail</p>
+                <p className="truncate text-base font-semibold text-foreground">{site.contact.email}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">One-tap compose — reply within 1 business day.</p>
+              </span>
+            </a>
+          )}
+
+          <div className="glow-card p-6">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Follow the signal</p>
+            <h3 className="mt-1 text-lg font-semibold">Official channels</h3>
+            <div className="mt-4"><Socials /></div>
+          </div>
+
+
           <div className="glow-card p-6">
             <h3 className="text-lg font-semibold">Headquarters</h3>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
