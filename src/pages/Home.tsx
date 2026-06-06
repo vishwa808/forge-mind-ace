@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Sparkles, Zap } from "lucide-react";
+import { ArrowRight, BadgeCheck, Sparkles, Zap } from "lucide-react";
 import { HeroBackground } from "@/components/HeroBackground";
 import { Section } from "@/components/Section";
 import { LaserCard } from "@/components/fx/LaserCard";
