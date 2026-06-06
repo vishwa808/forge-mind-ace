@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, Link } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Award, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ModeToggle } from "./theme/ModeToggle";
 import { Magnetic } from "./fx/Magnetic";
