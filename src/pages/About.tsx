@@ -72,7 +72,20 @@ const About = () => (
         </div>
       </LaserCard>
     </Section>
+
+    <Section eyebrow="Channels" title={<>Connect with <span className="gradient-text">A Square.</span></>} description="Reach us on the platforms we actually monitor — direct, real and responsive.">
+      <LaserCard className="mx-auto max-w-3xl text-center">
+        <p className="text-[10px] uppercase tracking-[0.32em] text-primary">Official Networks</p>
+        <h3 className="mt-2 text-2xl font-semibold">Follow, message, or open a partnership channel.</h3>
+        <div className="mt-8 flex justify-center">
+          <Socials size="lg" align="center" />
+        </div>
+      </LaserCard>
+    </Section>
   </>
+);
+
+export default About;
 );
 
 export default About;
