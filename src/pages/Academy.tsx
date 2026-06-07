@@ -6,11 +6,42 @@ import { Reveal } from "@/components/fx/Reveal";
 import { programs } from "@/lib/content";
 import { ApplyDialog } from "@/components/ApplyDialog";
 
+const courseSchema = {
+  "@context": "https://schema.org",
+  "@graph": programs.map((p) => ({
+    "@type": "Course",
+    name: p.name,
+    description: p.summary,
+    provider: {
+      "@type": "EducationalOrganization",
+      name: "A Square Innovations Academy",
+      sameAs: "https://forge-mind-ace.lovable.app/academy",
+    },
+    educationalCredentialAwarded: p.type,
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: p.mode,
+      courseWorkload: p.duration,
+    },
+    offers: {
+      "@type": "Offer",
+      category: p.type,
+      availability: "https://schema.org/InStock",
+      url: "https://forge-mind-ace.lovable.app/academy",
+    },
+  })),
+};
+
 const Academy = () => {
   const [active, setActive] = useState<{ type: string; name: string } | null>(null);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
+      />
+
       <Section
         eyebrow="Academy"
         title={<>Train. Build. <span className="gradient-text">Deploy.</span></>}
