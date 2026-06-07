@@ -49,8 +49,12 @@ const Home = () => {
           </Reveal>
 
           <Reveal mode="rise" delay={0.65}>
-            <div className="mx-auto mt-8 inline-flex max-w-full flex-col items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-center backdrop-blur-sm sm:flex-row sm:gap-3">
-              <BadgeCheck className="h-5 w-5 shrink-0 text-gold" />
+            <div
+              className="mx-auto mt-8 inline-flex max-w-full flex-col items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-center backdrop-blur-sm sm:flex-row sm:gap-3"
+              role="region"
+              aria-label="Government MSME registration trust badge"
+            >
+              <BadgeCheck className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
               <p className="max-w-md text-xs leading-relaxed text-muted-foreground">
                 Officially Recognized by the Ministry of Micro, Small and Medium Enterprises.{" "}
                 <span className="text-foreground/70">A SQUARE INNOVATION (Reg No: UDYAM-TN-18-0100597)</span>
