@@ -68,8 +68,12 @@ export const SiteHeader = () => {
           </nav>
 
           <div className="hidden items-center gap-3 md:flex">
-            <div className="flex items-center gap-2 border border-border/60 px-2.5 py-1.5">
-              <Award className="h-4 w-4 text-gold" />
+            <div
+              className="flex items-center gap-2 border border-border/60 px-2.5 py-1.5"
+              role="img"
+              aria-label="Government of India registered MSME. UDYAM Registration Number UDYAM-TN-18-0100597. Enterprise type: Micro."
+            >
+              <Award className="h-4 w-4 text-gold" aria-hidden="true" />
               <span className="whitespace-nowrap text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
                 Govt. Registered MSME <span className="text-foreground/70">| UDYAM-TN-18-0100597</span>
               </span>
