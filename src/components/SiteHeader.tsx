@@ -90,9 +90,10 @@ export const SiteHeader = () => {
             <ModeToggle />
             <span
               className="inline-flex h-10 w-10 items-center justify-center border border-border/60"
-              title="Govt. Registered MSME | UDYAM-TN-18-0100597"
+              role="img"
+              aria-label="Government of India registered MSME. UDYAM Registration Number UDYAM-TN-18-0100597."
             >
-              <Award className="h-5 w-5 text-gold" />
+              <Award className="h-5 w-5 text-gold" aria-hidden="true" />
             </span>
             <button
               className="inline-flex h-10 w-10 items-center justify-center border border-border"
