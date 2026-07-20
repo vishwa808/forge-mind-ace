@@ -12,8 +12,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["'Space Grotesk'", "system-ui", "sans-serif"],
-        display: ["'Space Grotesk'", "system-ui", "sans-serif"],
+        sans: ["'Work Sans'", "system-ui", "sans-serif"],
+        display: ["'Instrument Serif'", "'Work Sans'", "serif"],
+        serif: ["'Instrument Serif'", "serif"],
         mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
       },
       colors: {
