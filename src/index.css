@@ -181,14 +181,14 @@
 
   /* Glass surface — bespoke 0px corners. Opaque-ish to avoid expensive backdrop-blur per frame. */
   .glass {
-    background: linear-gradient(180deg, hsl(158 30% 11% / 0.92), hsl(158 38% 7% / 0.95));
-    border: 1px solid hsl(158 25% 22% / 0.6);
+    background: linear-gradient(180deg, hsl(218 50% 22% / 0.92), hsl(222 60% 14% / 0.95));
+    border: 1px solid hsl(218 40% 34% / 0.7);
     border-radius: 0;
   }
 
   .glass-strong {
-    background: linear-gradient(180deg, hsl(158 30% 13% / 0.96), hsl(158 38% 7% / 0.98));
-    border: 1px solid hsl(158 28% 26% / 0.7);
+    background: linear-gradient(180deg, hsl(218 50% 24% / 0.96), hsl(222 60% 14% / 0.98));
+    border: 1px solid hsl(218 40% 40% / 0.8);
   }
 
   .gold-line {
