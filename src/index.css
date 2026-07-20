@@ -5,70 +5,70 @@
 @tailwind utilities;
 
 /* ============================================================
-   A Square Innovations — Midnight Emerald
-   Deep emerald base, champagne ivory text, emerald + champagne accents.
-   All colors HSL.
+   A Square Innovations — Navy Trust (Editorial)
+   Deep navy base, ivory paper text, steel-blue accents.
+   Instrument Serif display + Work Sans body.
    ============================================================ */
 
 @layer base {
   :root {
-    --background: 158 38% 6%;
-    --foreground: 40 30% 94%;
+    --background: 222 60% 15%;
+    --foreground: 214 30% 94%;
 
-    --surface: 158 32% 9%;
-    --surface-elevated: 158 28% 13%;
+    --surface: 218 52% 20%;
+    --surface-elevated: 218 45% 25%;
 
-    --card: 158 32% 9%;
-    --card-foreground: 40 30% 94%;
+    --card: 218 52% 20%;
+    --card-foreground: 214 30% 94%;
 
-    --popover: 158 32% 9%;
-    --popover-foreground: 40 30% 94%;
+    --popover: 218 52% 20%;
+    --popover-foreground: 214 30% 94%;
 
-    --primary: 158 60% 42%;
-    --primary-foreground: 158 38% 6%;
-    --primary-glow: 158 70% 58%;
+    --primary: 210 45% 43%;
+    --primary-foreground: 214 30% 96%;
+    --primary-glow: 210 55% 60%;
 
-    --secondary: 158 28% 13%;
-    --secondary-foreground: 40 30% 94%;
+    --secondary: 218 45% 25%;
+    --secondary-foreground: 214 30% 94%;
 
-    --muted: 158 12% 20%;
-    --muted-foreground: 150 10% 72%;
+    --muted: 218 35% 30%;
+    --muted-foreground: 214 25% 78%;
 
-    --accent: 38 55% 70%;
-    --accent-foreground: 158 38% 6%;
+    --accent: 210 45% 43%;
+    --accent-foreground: 214 30% 96%;
 
     --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 158 22% 24%;
-    --input: 158 20% 22%;
-    --ring: 158 70% 58%;
+    --border: 218 40% 34%;
+    --input: 218 40% 30%;
+    --ring: 210 55% 60%;
 
     --radius: 0rem;
 
-    --gold: 38 55% 70%;
-    --gold-soft: 38 45% 80%;
+    --gold: 210 45% 43%;
+    --gold-soft: 210 55% 60%;
 
     --gradient-hero:
-      radial-gradient(ellipse at 20% 10%, hsl(158 70% 35% / 0.18), transparent 55%),
-      radial-gradient(ellipse at 80% 90%, hsl(38 55% 50% / 0.12), transparent 60%),
-      radial-gradient(ellipse at 50% 50%, hsl(158 32% 9%), hsl(158 38% 6%) 70%);
-    --gradient-primary: linear-gradient(135deg, hsl(158 60% 42%), hsl(158 70% 58%));
-    --gradient-gold-line: linear-gradient(90deg, transparent, hsl(158 60% 50% / 0.9), hsl(38 55% 70% / 0.7), transparent);
+      radial-gradient(ellipse at 20% 10%, hsl(210 55% 45% / 0.14), transparent 55%),
+      radial-gradient(ellipse at 80% 90%, hsl(210 45% 55% / 0.08), transparent 60%),
+      radial-gradient(ellipse at 50% 50%, hsl(222 55% 12%), hsl(222 60% 15%) 70%);
+    --gradient-primary: linear-gradient(135deg, hsl(210 45% 43%), hsl(210 55% 60%));
+    --gradient-gold-line: linear-gradient(90deg, transparent, hsl(210 55% 60% / 0.85), transparent);
 
-    --shadow-glow: 0 0 40px hsl(158 70% 50% / 0.30);
-    --shadow-elegant: 0 30px 80px -30px hsl(158 60% 4% / 0.9);
+    --shadow-glow: 0 0 40px hsl(210 55% 55% / 0.28);
+    --shadow-elegant: 0 30px 80px -30px hsl(222 60% 4% / 0.9);
 
-    --sidebar-background: 158 38% 6%;
-    --sidebar-foreground: 40 30% 94%;
-    --sidebar-primary: 158 60% 42%;
-    --sidebar-primary-foreground: 158 38% 6%;
-    --sidebar-accent: 158 28% 13%;
-    --sidebar-accent-foreground: 40 30% 94%;
-    --sidebar-border: 158 22% 24%;
-    --sidebar-ring: 158 60% 42%;
+    --sidebar-background: 222 60% 15%;
+    --sidebar-foreground: 214 30% 94%;
+    --sidebar-primary: 210 45% 43%;
+    --sidebar-primary-foreground: 214 30% 96%;
+    --sidebar-accent: 218 45% 25%;
+    --sidebar-accent-foreground: 214 30% 94%;
+    --sidebar-border: 218 40% 34%;
+    --sidebar-ring: 210 55% 60%;
 
-    --fx-hue: 158;
+    --fx-hue: 210;
   }
 
   .dark { color-scheme: dark; }
