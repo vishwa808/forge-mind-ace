@@ -15,13 +15,13 @@ export const ParallaxBackdrop = () => {
         // soft gold orb
         // eslint-disable-next-line react/forbid-dom-props
       >
-        <div className="h-full w-full" style={{ background: "radial-gradient(circle, hsl(158 65% 35% / 0.22), transparent 60%)" }} />
+        <div className="h-full w-full" style={{ background: "radial-gradient(circle, hsl(210 55% 45% / 0.18), transparent 60%)" }} />
       </motion.div>
       <motion.div style={{ y: y2 }} className="absolute top-[40%] right-[-10%] h-[70vh] w-[70vh] blur-[140px]">
-        <div className="h-full w-full" style={{ background: "radial-gradient(circle, hsl(38 55% 55% / 0.12), transparent 60%)" }} />
+        <div className="h-full w-full" style={{ background: "radial-gradient(circle, hsl(218 45% 50% / 0.10), transparent 60%)" }} />
       </motion.div>
       <motion.div style={{ y: y3 }} className="absolute bottom-[-20%] left-[20%] h-[60vh] w-[60vh] blur-[120px]">
-        <div className="h-full w-full" style={{ background: "radial-gradient(circle, hsl(158 70% 30% / 0.14), transparent 60%)" }} />
+        <div className="h-full w-full" style={{ background: "radial-gradient(circle, hsl(210 55% 40% / 0.12), transparent 60%)" }} />
       </motion.div>
       <div className="absolute inset-0 grid-bg opacity-40" />
       <div className="absolute inset-0 scanline opacity-60" />
