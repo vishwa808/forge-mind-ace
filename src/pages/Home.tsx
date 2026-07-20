@@ -1,201 +1,260 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BadgeCheck, Sparkles, Zap } from "lucide-react";
-import { HeroBackground } from "@/components/HeroBackground";
-import { Section } from "@/components/Section";
-import { LaserCard } from "@/components/fx/LaserCard";
-import { Magnetic } from "@/components/fx/Magnetic";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/fx/Reveal";
-import { services, projects, programs, values } from "@/lib/content";
+import { Magnetic } from "@/components/fx/Magnetic";
+import { services, programs } from "@/lib/content";
 import { site } from "@/lib/site";
 
 const Home = () => {
   const ambassador = programs.find((p) => p.type === "ambassador") ?? programs[0];
-  const S0 = services[0].icon;
-  const S1 = services[1].icon;
-  const S2 = services[2].icon;
 
   return (
     <>
-      {/* HERO */}
-      <section className="relative isolate overflow-hidden">
-        <HeroBackground />
-        <div className="container-page relative z-10 flex min-h-[92vh] flex-col items-center justify-center py-20 text-center">
-          <Reveal mode="split">
-            <span className="chip mb-8">
-              <Sparkles className="mr-2 h-3 w-3" /> {site.legalName} · Est. {site.established}
+      {/* ============ HERO ============ */}
+      <section className="relative min-h-[92vh] overflow-hidden border-b border-primary/20 px-6 py-24 md:px-16 lg:px-20">
+        {/* editorial hairlines */}
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="absolute top-0 right-0 hidden h-full w-1/2 border-l border-primary/10 lg:block" />
+          <div className="absolute top-1/2 left-0 h-px w-full bg-primary/10" />
+        </div>
+
+        <div className="relative z-10 mx-auto flex min-h-[76vh] max-w-7xl flex-col justify-center">
+          <Reveal mode="rise">
+            <span className="mb-8 block text-xs font-semibold uppercase tracking-[0.3em] text-primary-glow">
+              {site.legalName}
             </span>
           </Reveal>
 
           <Reveal mode="blur" delay={0.1}>
-            <h1 className="max-w-5xl text-5xl font-semibold leading-[1.02] sm:text-7xl lg:text-[5.5rem]">
+            <h1 className="font-serif text-6xl italic leading-[0.9] text-foreground sm:text-8xl lg:text-[10rem]">
               Forge the Mind.
               <br />
-              <span className="gradient-text inline-block pb-2">Rule the Machine.</span>
+              <span className="ml-3 md:ml-24">Rule the Machine.</span>
             </h1>
           </Reveal>
 
-          <Reveal mode="rise" delay={0.3}>
-            <p className="mx-auto mt-8 max-w-2xl text-base text-muted-foreground sm:text-lg">
-              A precision-engineered operating system for elite enterprise technology and the
-              next generation of industry-ready talent. Zero margin for error.
-            </p>
-          </Reveal>
+          <div className="mt-14 flex flex-col justify-between gap-10 md:flex-row md:items-end">
+            <Reveal mode="rise" delay={0.3}>
+              <p className="max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
+                An elite IT services and high-performance tech training collective. We build
+                the architecture of tomorrow by mastering the logic of today.
+              </p>
+            </Reveal>
 
-          <Reveal mode="rise" delay={0.5}>
-            <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row">
-              <Magnetic><Link to="/contact" className="cta-gold">Deploy Inquiry <ArrowRight className="h-4 w-4" /></Link></Magnetic>
-              <Magnetic><Link to="/academy" className="cta-ghost">Initialize Training</Link></Magnetic>
-            </div>
-          </Reveal>
+            <Reveal mode="rise" delay={0.4}>
+              <div className="flex flex-col gap-5">
+                <Magnetic>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-4 bg-foreground px-10 py-5 text-sm font-medium uppercase tracking-[0.18em] text-background transition-colors duration-300 hover:bg-primary-glow"
+                  >
+                    Initiate Project
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </Magnetic>
+                <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-primary-glow">
+                  <span className="h-px w-10 bg-primary-glow" />
+                  MSME Registered · Govt. of India
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
 
-          <Reveal mode="rise" delay={0.65}>
-            <div
-              className="mx-auto mt-8 inline-flex max-w-full flex-col items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-center backdrop-blur-sm sm:flex-row sm:gap-3"
-              role="region"
-              aria-label="Government MSME registration trust badge"
-            >
-              <BadgeCheck className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
-              <p className="max-w-md text-xs leading-relaxed text-muted-foreground">
-                Officially Recognized by the Ministry of Micro, Small and Medium Enterprises.{" "}
-                <span className="text-foreground/70">A SQUARE INNOVATION (Reg No: UDYAM-TN-18-0100597)</span>
+        <div
+          aria-hidden
+          className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 opacity-50"
+        >
+          <span className="text-[10px] uppercase tracking-[0.3em] text-foreground">Scroll</span>
+          <div className="h-12 w-px bg-gradient-to-b from-foreground to-transparent" />
+        </div>
+      </section>
+
+      {/* ============ MSME BADGE — editorial band ============ */}
+      <section className="border-b border-primary/15 bg-background/60 py-20">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-12 px-6 md:flex-row md:px-10">
+          <Reveal mode="rise">
+            <div>
+              <h2 className="font-serif text-4xl italic leading-tight sm:text-5xl">
+                Certified Excellence
+              </h2>
+              <p className="mt-4 max-w-sm text-muted-foreground">
+                Pvt Ltd registered enterprise under the Ministry of Micro, Small and Medium
+                Enterprises, Government of India.
               </p>
             </div>
           </Reveal>
 
-          <Reveal mode="rise" delay={0.7}>
-            <dl className="mt-20 grid w-full max-w-3xl grid-cols-3 gap-6 border-t border-border pt-8 text-left">
-              <div>
-                <dt className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Domains</dt>
-                <dd className="mt-2 text-sm font-medium text-foreground sm:text-base">Web · Mobile · Cloud · Cyber</dd>
+          <Reveal mode="rise" delay={0.15}>
+            <div className="group relative border border-primary/40 p-12">
+              <span aria-hidden className="absolute -top-[3px] -left-[3px] h-3 w-3 border-t border-l border-primary" />
+              <span aria-hidden className="absolute -bottom-[3px] -right-[3px] h-3 w-3 border-b border-r border-primary" />
+              <span className="font-serif text-6xl italic text-foreground/15 transition-opacity duration-700 group-hover:text-foreground/30 sm:text-7xl">
+                MSME
+              </span>
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="text-center text-[10px] font-bold uppercase leading-loose tracking-[0.4em]">
+                  Registered · Verified · Trusted
+                </span>
               </div>
-              <div>
-                <dt className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Based</dt>
-                <dd className="mt-2 text-sm font-medium text-foreground sm:text-base">Chennai, IN</dd>
-              </div>
-              <div>
-                <dt className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Mission</dt>
-                <dd className="mt-2 text-sm font-medium text-foreground sm:text-base">Zero margin for error</dd>
-              </div>
-            </dl>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* SERVICE PILLARS — BENTO */}
-      <Section
-        eyebrow="Operating Pillars"
-        title={<>Three pillars. <span className="gradient-text">One precision system.</span></>}
-        description="Engineered tech, strategic innovation and an elite talent ecosystem — built to make corporations move faster and graduates arrive ready."
-      >
-        <div className="grid gap-4 md:grid-cols-6 md:grid-rows-2">
-          {/* Big tile */}
-          <LaserCard className="md:col-span-4 md:row-span-2 min-h-[420px]">
-            <S0 className="h-10 w-10 text-primary" />
-            <p className="mt-6 text-[11px] uppercase tracking-[0.28em] text-primary">{`01 / Pillar`}</p>
-            <h3 className="mt-2 text-3xl font-semibold sm:text-4xl">{services[0].title}</h3>
-            <p className="mt-4 max-w-xl text-muted-foreground">{services[0].summary}</p>
-            <ul className="mt-8 grid gap-2 sm:grid-cols-2">
-              {services[0].items.map((i) => (
-                <li key={i} className="flex items-start gap-2 text-sm text-foreground/85">
-                  <span className="mt-2 h-1 w-3 bg-primary" /> {i}
-                </li>
-              ))}
-            </ul>
-          </LaserCard>
+      {/* ============ SERVICE PILLARS ============ */}
+      <section className="bg-background px-6 py-32 md:px-16 lg:px-20">
+        <div className="mx-auto max-w-7xl">
+          <Reveal mode="rise">
+            <div className="mb-16 max-w-3xl">
+              <p className="mb-6 text-[11px] font-bold uppercase tracking-[0.4em] text-primary-glow">
+                Operating Pillars
+              </p>
+              <h2 className="font-serif text-5xl italic leading-[0.95] sm:text-6xl">
+                Three pillars. One precision system.
+              </h2>
+            </div>
+          </Reveal>
 
-          <LaserCard className="md:col-span-2 min-h-[200px]">
-            <S1 className="h-8 w-8 text-primary" />
-            <p className="mt-4 text-[11px] uppercase tracking-[0.28em] text-primary">{`02 / Pillar`}</p>
-            <h3 className="mt-1 text-xl font-semibold">{services[1].title}</h3>
-            <p className="mt-2 text-sm text-muted-foreground">{services[1].summary}</p>
-          </LaserCard>
-
-          <LaserCard className="md:col-span-2 min-h-[200px]">
-            <S2 className="h-8 w-8 text-primary" />
-            <p className="mt-4 text-[11px] uppercase tracking-[0.28em] text-primary">{`03 / Pillar`}</p>
-            <h3 className="mt-1 text-xl font-semibold">{services[2].title}</h3>
-            <p className="mt-2 text-sm text-muted-foreground">{services[2].summary}</p>
-          </LaserCard>
+          <div className="grid grid-cols-1 border border-border/60 lg:grid-cols-3">
+            {services.slice(0, 3).map((svc, i) => {
+              const inverted = i === 1;
+              return (
+                <Reveal key={svc.title} mode="rise" delay={i * 0.08}>
+                  <article
+                    className={`h-full p-10 transition-colors duration-500 sm:p-12 ${
+                      inverted
+                        ? "bg-foreground text-background"
+                        : "border-b border-border/60 hover:bg-surface lg:border-b-0"
+                    } ${i < 2 ? "lg:border-r lg:border-border/60" : ""}`}
+                  >
+                    <span
+                      className={`font-serif text-5xl italic ${
+                        inverted ? "text-background/60" : "text-primary-glow"
+                      }`}
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3
+                      className={`mt-8 text-2xl font-medium uppercase tracking-tight sm:text-3xl ${
+                        inverted ? "text-background" : "text-foreground"
+                      }`}
+                      style={{ fontFamily: "'Work Sans', sans-serif" }}
+                    >
+                      {svc.title}
+                    </h3>
+                    <p
+                      className={`mt-6 leading-relaxed ${
+                        inverted ? "text-background/75" : "text-muted-foreground"
+                      }`}
+                    >
+                      {svc.summary}
+                    </p>
+                    <ul
+                      className={`mt-8 space-y-3 text-sm font-medium ${
+                        inverted ? "text-background/85" : "text-primary-glow"
+                      }`}
+                    >
+                      {svc.items.slice(0, 3).map((it) => (
+                        <li key={it}>+ {it}</li>
+                      ))}
+                    </ul>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
+      </section>
 
-        <div className="mt-10 text-center">
-          <Magnetic><Link to="/services" className="cta-ghost">Explore All Services <ArrowRight className="h-4 w-4" /></Link></Magnetic>
+      {/* ============ ACADEMY HIGHLIGHT ============ */}
+      <section className="relative overflow-hidden px-6 py-32 md:px-16 lg:px-20">
+        <div className="relative mx-auto max-w-7xl">
+          <div className="flex flex-col items-center gap-16 lg:flex-row lg:gap-20">
+            <div className="w-full lg:w-1/2">
+              <Reveal mode="rise">
+                <div className="relative aspect-[4/5] overflow-hidden bg-primary/20">
+                  <div
+                    className="absolute inset-0 bg-cover bg-center opacity-60 grayscale transition-transform duration-1000 hover:scale-105"
+                    style={{
+                      backgroundImage:
+                        "url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1600')",
+                    }}
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/70 to-transparent p-8">
+                    <p className="text-xs uppercase tracking-[0.3em] text-foreground">
+                      Training the next class of architects
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+
+            <div className="w-full lg:w-1/2">
+              <Reveal mode="blur">
+                <h2 className="mb-10 font-serif text-5xl italic leading-[0.9] sm:text-7xl">
+                  The Academy of<br />Technical Mastery
+                </h2>
+              </Reveal>
+              <Reveal mode="rise" delay={0.1}>
+                <p className="mb-8 text-lg leading-relaxed text-muted-foreground sm:text-xl">
+                  {ambassador.summary} We don't teach syntax; we teach the philosophy of
+                  construction. Graduates are chosen for their ability to think in systems and
+                  solve at scale.
+                </p>
+              </Reveal>
+              <Reveal mode="rise" delay={0.2}>
+                <Magnetic>
+                  <Link to="/academy" className="group inline-flex items-center gap-6">
+                    <span className="border-b-2 border-foreground pb-1 text-xs font-bold uppercase tracking-[0.3em]">
+                      Explore Curriculum
+                    </span>
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-foreground transition-colors group-hover:bg-foreground group-hover:text-background">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </Link>
+                </Magnetic>
+              </Reveal>
+            </div>
+          </div>
         </div>
-      </Section>
+      </section>
 
-      {/* AMBASSADOR / FELLOWSHIP */}
-      <Section eyebrow="Featured Protocol">
-        <LaserCard className="min-h-[360px]">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div>
-              <span className="chip">A Square Fellowship</span>
-              <h3 className="mt-5 text-3xl font-semibold sm:text-4xl">Lead your campus. Wire it directly to industry.</h3>
-              <p className="mt-4 text-muted-foreground">{ambassador.summary}</p>
-              <ul className="mt-6 space-y-2 text-sm text-foreground/85">
-                {ambassador.highlights?.map((h: string) => (
-                  <li key={h} className="flex items-center gap-3">
-                    <span className="h-px w-6 bg-primary" /> {h}
-                  </li>
-                ))}
-              </ul>
+      {/* ============ CONTACT CTA ============ */}
+      <section className="border-t border-primary/25 bg-background/80 px-6 py-32 text-center">
+        <div className="mx-auto max-w-4xl">
+          <Reveal mode="blur">
+            <h2 className="mb-8 font-serif text-5xl leading-[1.05] sm:text-7xl">
+              Let's discuss your <span className="italic">mission-critical</span> needs.
+            </h2>
+          </Reveal>
+          <Reveal mode="rise" delay={0.1}>
+            <p className="mb-12 text-sm font-medium uppercase tracking-[0.28em] text-primary-glow">
+              Headquartered in India · Serving the Global Tech Elite
+            </p>
+          </Reveal>
+          <Reveal mode="rise" delay={0.2}>
+            <div className="flex flex-col items-center justify-center gap-5 sm:flex-row">
               <Magnetic>
-                <Link to="/academy#ambassador" className="cta-gold mt-10">Initialize Training</Link>
+                <Link
+                  to="/contact"
+                  className="w-full border border-foreground/25 px-12 py-5 text-sm font-medium uppercase tracking-[0.2em] transition-colors duration-300 hover:bg-foreground hover:text-background sm:w-auto"
+                >
+                  Contact Support
+                </Link>
+              </Magnetic>
+              <Magnetic>
+                <Link
+                  to="/services"
+                  className="w-full bg-primary px-12 py-5 text-sm font-medium uppercase tracking-[0.2em] text-primary-foreground transition-colors duration-300 hover:bg-primary-glow sm:w-auto"
+                >
+                  Enterprise Inquiry
+                </Link>
               </Magnetic>
             </div>
-            <div className="hidden justify-center lg:flex">
-              <div className="animate-float relative flex h-72 w-72 items-center justify-center border border-primary/40">
-                <div className="absolute inset-3 border border-primary/25" />
-                <div className="absolute inset-8 border border-primary/15" />
-                <Zap className="h-20 w-20 text-primary" />
-              </div>
-            </div>
-          </div>
-        </LaserCard>
-      </Section>
-
-      {/* PORTFOLIO */}
-      <Section eyebrow="Selected Work" title={<>Architecture, <span className="gradient-text">in production.</span></>}>
-        <div className="grid gap-4 md:grid-cols-3">
-          {projects.map((p, i) => (
-            <LaserCard key={p.title} className="min-h-[260px]">
-              <p.icon className="h-7 w-7 text-primary" />
-              <p className="mt-4 text-[10px] uppercase tracking-[0.32em] text-primary">{String(i + 1).padStart(2, "0")} · {p.tag}</p>
-              <h3 className="mt-2 text-xl font-semibold">{p.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{p.body}</p>
-            </LaserCard>
-          ))}
-        </div>
-      </Section>
-
-      {/* VISION BENTO */}
-      <Section eyebrow="Vision Protocol" title="Doctrine of precision.">
-        <div className="grid gap-4 md:grid-cols-4">
-          {values.map((v) => (
-            <LaserCard key={v.title} className="min-h-[200px]">
-              <v.icon className="h-6 w-6 text-primary" />
-              <h4 className="mt-4 text-base font-semibold">{v.title}</h4>
-              <p className="mt-2 text-sm text-muted-foreground">{v.body}</p>
-            </LaserCard>
-          ))}
-        </div>
-      </Section>
-
-      {/* CTA */}
-      <Section>
-        <LaserCard className="text-center">
-          <Reveal mode="split">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-primary">Partnership Protocol</p>
           </Reveal>
-          <h3 className="mt-4 text-3xl font-semibold sm:text-4xl">Ready to build with absolute precision?</h3>
-          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Open a secure channel with our architects. Corporate engagements and fellowship enrolment alike.
-          </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Magnetic><Link to="/contact" className="cta-gold">Deploy Inquiry</Link></Magnetic>
-            <Magnetic><Link to="/services" className="cta-ghost">See Services</Link></Magnetic>
-          </div>
-        </LaserCard>
-      </Section>
+        </div>
+      </section>
     </>
   );
 };
