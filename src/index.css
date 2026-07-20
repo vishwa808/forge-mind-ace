@@ -273,13 +273,13 @@
 
   /* Light-mode overrides for glass + scanline + trail-blend */
   .light .glass {
-    background: linear-gradient(180deg, hsl(40 30% 99% / 0.92), hsl(40 25% 95% / 0.95));
-    border-color: hsl(38 25% 78% / 0.7);
-    box-shadow: 0 10px 30px -20px hsl(30 30% 20% / 0.18);
+    background: linear-gradient(180deg, hsl(0 0% 100% / 0.95), hsl(214 25% 96% / 0.95));
+    border-color: hsl(218 30% 72% / 0.7);
+    box-shadow: 0 10px 30px -20px hsl(222 60% 12% / 0.18);
   }
   .light .glass-strong {
-    background: linear-gradient(180deg, hsl(40 30% 99% / 0.96), hsl(40 25% 94% / 0.98));
-    border-color: hsl(38 25% 72% / 0.8);
+    background: linear-gradient(180deg, hsl(0 0% 100% / 0.98), hsl(214 25% 96% / 0.98));
+    border-color: hsl(218 30% 65% / 0.8);
   }
   .light .scanline { background: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, hsl(30 20% 10% / 0.025) 3px, hsl(30 20% 10% / 0.025) 4px); }
   .light .fx-trail { mix-blend-mode: multiply; }
