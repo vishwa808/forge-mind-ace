@@ -11,8 +11,6 @@ const About = lazy(() => import("./pages/About"));
 const Services = lazy(() => import("./pages/Services"));
 const Academy = lazy(() => import("./pages/Academy"));
 const Careers = lazy(() => import("./pages/Careers"));
-const Blog = lazy(() => import("./pages/Blog"));
-const BlogPost = lazy(() => import("./pages/BlogPost"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Auth = lazy(() => import("./pages/Auth"));
 const Admin = lazy(() => import("./pages/Admin"));
@@ -37,7 +35,7 @@ const PrefetchRoutes = () => {
       import("./pages/Services");
       import("./pages/Academy");
       import("./pages/Careers");
-      import("./pages/Blog");
+      
       import("./pages/Contact");
     });
   }, []);
@@ -59,8 +57,6 @@ const App = () => (
               <Route path="/services" element={<Services />} />
               <Route path="/academy" element={<Academy />} />
               <Route path="/careers" element={<Careers />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/admin" element={<Admin />} />
