@@ -100,6 +100,7 @@ export type Database = {
       }
       contact_submissions: {
         Row: {
+          admin_notes: string | null
           created_at: string
           email: string
           id: string
@@ -107,8 +108,11 @@ export type Database = {
           message: string
           name: string
           phone: string | null
+          status: Database["public"]["Enums"]["contact_status"]
+          updated_at: string
         }
         Insert: {
+          admin_notes?: string | null
           created_at?: string
           email: string
           id?: string
@@ -116,8 +120,11 @@ export type Database = {
           message: string
           name: string
           phone?: string | null
+          status?: Database["public"]["Enums"]["contact_status"]
+          updated_at?: string
         }
         Update: {
+          admin_notes?: string | null
           created_at?: string
           email?: string
           id?: string
@@ -125,6 +132,8 @@ export type Database = {
           message?: string
           name?: string
           phone?: string | null
+          status?: Database["public"]["Enums"]["contact_status"]
+          updated_at?: string
         }
         Relationships: []
       }
@@ -200,6 +209,7 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "user"
+      contact_status: "new" | "in_progress" | "resolved" | "archived"
       inquiry_type: "corporate" | "student" | "other"
     }
     CompositeTypes: {
@@ -329,6 +339,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "user"],
+      contact_status: ["new", "in_progress", "resolved", "archived"],
       inquiry_type: ["corporate", "student", "other"],
     },
   },
