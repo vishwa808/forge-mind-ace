@@ -35,7 +35,7 @@ const PrefetchRoutes = () => {
       import("./pages/Services");
       import("./pages/Academy");
       import("./pages/Careers");
-      import("./pages/Blog");
+      
       import("./pages/Contact");
     });
   }, []);
