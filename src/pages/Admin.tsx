@@ -6,7 +6,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "sonner";
-import { LogOut, ShieldAlert } from "lucide-react";
+import { LogOut, ShieldAlert, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Admin = () => {
   const navigate = useNavigate();
@@ -79,6 +80,11 @@ const Admin = () => {
         </TabsList>
 
         <TabsContent value="contacts" className="mt-6">
+          <div className="mb-3 flex justify-end">
+            <Button asChild variant="outline" size="sm">
+              <Link to="/admin/contacts">Open full manager <ArrowUpRight className="ml-1 h-4 w-4" /></Link>
+            </Button>
+          </div>
           <div className="overflow-x-auto rounded-xl border border-border">
             <Table>
               <TableHeader>
