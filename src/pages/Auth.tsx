@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { ShieldCheck, Lock, Github, Mail, AlertCircle, RefreshCw, KeyRound } from "lucide-react";
+import { ShieldCheck, Lock, Github, Mail, AlertCircle, RefreshCw, KeyRound, ExternalLink, CheckCircle2 } from "lucide-react";
 
 const schema = z.object({
   email: z.string().trim().email("Valid email required").max(320),
@@ -25,7 +25,6 @@ const Auth = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Check if redirect came with error (e.g. OAuth misconfigured)
     const errorDesc = searchParams.get("error_description");
     if (errorDesc) {
       toast.error(decodeURIComponent(errorDesc));
@@ -103,7 +102,7 @@ const Auth = () => {
       if (error) {
         if (error.message.toLowerCase().includes("email not confirmed")) {
           setUnconfirmedEmail(true);
-          toast.error("Email not verified yet. Click 'Resend Verification' below.");
+          toast.error("Email not verified yet. Confirm in Supabase Dashboard or click Resend below.");
         } else {
           toast.error(error.message);
         }
@@ -125,13 +124,12 @@ const Auth = () => {
         return;
       }
 
-      // If user session exists immediately, email confirmation is off in Supabase
       if (data.session) {
         toast.success("Account created and signed in!");
         navigate("/admin");
       } else {
         setUnconfirmedEmail(true);
-        toast.success("Account created! A verification link was sent to your email.");
+        toast.success("Account created! Verification email sent.");
       }
     }
   };
@@ -143,7 +141,7 @@ const Auth = () => {
         options: { redirectTo: `${window.location.origin}/admin` },
       });
       if (error) {
-        toast.error(`${provider} OAuth error: ${error.message}. Ensure ${provider} provider is configured in Supabase Authentication settings.`);
+        toast.error(`${provider} OAuth error: ${error.message}. Ensure ${provider} provider is enabled in Supabase Dashboard.`);
       }
     } catch (err: any) {
       toast.error(err.message || "Failed to initiate OAuth login");
@@ -157,36 +155,52 @@ const Auth = () => {
       description="Restricted authentication endpoint for A Square Innovations administrators & team members."
     >
       <div className="mx-auto max-w-md glow-card space-y-6 p-6 sm:p-8">
-        {/* Security Status Header */}
         <div className="flex items-center gap-2 border-b border-border/60 pb-4 text-xs text-muted-foreground">
           <ShieldCheck className="h-4 w-4 text-primary" />
           <span>ISO 27001 & SOC 2 Encrypted Channel</span>
         </div>
 
-        {/* Notice box if email is unconfirmed */}
+        {/* Admin guidance box if email is unconfirmed */}
         {unconfirmedEmail && (
-          <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-xs text-amber-200 space-y-2">
+          <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-xs text-amber-200 space-y-3">
             <div className="flex items-center gap-2 font-semibold text-amber-400">
               <AlertCircle className="h-4 w-4 shrink-0" />
-              <span>Email Verification Needed</span>
+              <span>Email Not Confirmed Yet</span>
             </div>
-            <p>
-              Check your inbox and spam folder for <strong>{email || "your email"}</strong>.
+            
+            <p className="text-amber-100/90 leading-relaxed">
+              To log in immediately as Admin:
             </p>
-            <p className="text-[11px] text-muted-foreground">
-              <em>Note for Admin:</em> In Supabase Dashboard → <strong>Authentication → Providers → Email</strong>, you can toggle off <strong>"Confirm email"</strong> to allow instant sign-in without waiting for email delivery.
-            </p>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              disabled={resending}
-              onClick={handleResendVerification}
-              className="mt-2 w-full text-xs border-amber-500/40 text-amber-300 hover:bg-amber-500/20"
-            >
-              <RefreshCw className={`mr-1.5 h-3.5 w-3.5 ${resending ? "animate-spin" : ""}`} />
-              {resending ? "Sending Email…" : "Resend Verification Email"}
-            </Button>
+
+            <ol className="list-decimal list-inside space-y-1 text-[11px] text-amber-200/90">
+              <li>Open your <strong>Supabase Dashboard</strong></li>
+              <li>Go to <strong>Authentication → Users</strong></li>
+              <li>Find <strong>{email || "your email"}</strong></li>
+              <li>Click <strong>...</strong> and select <strong>Confirm Email</strong></li>
+            </ol>
+
+            <div className="pt-1 flex flex-col gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={resending}
+                onClick={handleResendVerification}
+                className="w-full text-xs border-amber-500/40 text-amber-300 hover:bg-amber-500/20"
+              >
+                <RefreshCw className={`mr-1.5 h-3.5 w-3.5 ${resending ? "animate-spin" : ""}`} />
+                {resending ? "Resending Email…" : "Resend Verification Email"}
+              </Button>
+
+              <a
+                href="https://supabase.com/dashboard"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1 text-[11px] text-primary hover:underline font-medium pt-1"
+              >
+                Open Supabase Dashboard <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
           </div>
         )}
 
@@ -219,9 +233,6 @@ const Auth = () => {
                 <Github className="mr-1.5 h-3.5 w-3.5" /> GitHub
               </Button>
             </div>
-            <p className="text-[10px] text-muted-foreground/70">
-              * Google SSO requires Client ID configured in Supabase Dashboard → Auth → Providers.
-            </p>
           </div>
         )}
 
@@ -279,20 +290,6 @@ const Auth = () => {
               ? "Register Account"
               : "Send Reset Link"}
           </Button>
-
-          {mode === "signin" && (
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              disabled={resending}
-              onClick={handleResendVerification}
-              className="w-full text-xs"
-            >
-              <Mail className="mr-1.5 h-3.5 w-3.5 text-primary" />
-              Resend Verification Email
-            </Button>
-          )}
 
           <div className="flex flex-col gap-1 text-center text-xs text-muted-foreground pt-2">
             {mode === "forgot" ? (
