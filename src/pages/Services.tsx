@@ -3,11 +3,19 @@ import { LaserCard } from "@/components/fx/LaserCard";
 import { Magnetic } from "@/components/fx/Magnetic";
 import { Reveal } from "@/components/fx/Reveal";
 import { services } from "@/lib/content";
+import { ProjectEstimator } from "@/components/ProjectEstimator";
+import { SEO } from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 const Services = () => (
   <>
+    <SEO
+      title="Enterprise IT Services & Architecture"
+      description="Indestructible enterprise software engineering, cloud architecture, cybersecurity, and strategic tech consulting in Chennai."
+      path="/services"
+    />
+
     <Section
       eyebrow="Services"
       title={<>Corporate solutions, <span className="gradient-text">strategically aligned.</span></>}
@@ -48,6 +56,11 @@ const Services = () => (
           </Reveal>
         ))}
       </div>
+    </Section>
+
+    {/* Estimator Section */}
+    <Section eyebrow="Investment Calculation" title={<>Estimate your <span className="gradient-text">project scope.</span></>}>
+      <ProjectEstimator />
     </Section>
 
     <Section>

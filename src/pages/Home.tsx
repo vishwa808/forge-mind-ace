@@ -6,12 +6,19 @@ import { ComplianceBadges } from "@/components/ComplianceBadges";
 import { Testimonials } from "@/components/Testimonials";
 import { services, programs } from "@/lib/content";
 import { site } from "@/lib/site";
+import { SEO } from "@/components/SEO";
 
 const Home = () => {
   const ambassador = programs.find((p) => p.type === "ambassador") ?? programs[0];
 
   return (
     <>
+      <SEO
+        title="Forge the Mind. Rule the Machine."
+        description="A Square Innovations: Enterprise IT services, software engineering, and elite placement training in Chennai."
+        path="/"
+      />
+
       {/* ============ HERO ============ */}
       <section className="relative min-h-[92vh] overflow-hidden border-b border-primary/20 px-6 py-24 md:px-16 lg:px-20">
         {/* editorial hairlines */}

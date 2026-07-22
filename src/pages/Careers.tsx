@@ -6,6 +6,7 @@ import { Magnetic } from "@/components/fx/Magnetic";
 import { Reveal } from "@/components/fx/Reveal";
 import { supabase } from "@/integrations/supabase/client";
 import { Briefcase, MapPin, Mail } from "lucide-react";
+import { SEO } from "@/components/SEO";
 
 interface OpenRole {
   id: string;
@@ -41,6 +42,12 @@ const Careers = () => {
 
   return (
     <>
+      <SEO
+        title="Careers & Placement Pipelines"
+        description="Explore open engineering positions and placement programs at A Square Innovations."
+        path="/careers"
+      />
+
       <Section
         eyebrow="Careers & Placement"
         title={<>Deploy elite talent. <span className="gradient-text">Build elite careers.</span></>}

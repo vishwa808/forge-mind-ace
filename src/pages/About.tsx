@@ -6,9 +6,16 @@ import { values } from "@/lib/content";
 import { site } from "@/lib/site";
 import { Target, Eye } from "lucide-react";
 import founderImg from "@/assets/founder-vishwa.jpeg";
+import { SEO } from "@/components/SEO";
 
 const About = () => (
   <>
+    <SEO
+      title="About Us"
+      description="Learn about A Square Innovations' vision for flawless IT architecture and elite tech talent development in Chennai."
+      path="/about"
+    />
+
     <Section
       eyebrow="About"
       title={<>Engineering a digital landscape <span className="gradient-text">without failure.</span></>}
