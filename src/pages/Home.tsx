@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/fx/Reveal";
 import { Magnetic } from "@/components/fx/Magnetic";
+import { ComplianceBadges } from "@/components/ComplianceBadges";
+import { Testimonials } from "@/components/Testimonials";
 import { services, programs } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -70,34 +72,14 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ============ MSME BADGE — editorial band ============ */}
-      <section className="border-b border-primary/15 bg-background/60 py-20">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-12 px-6 md:flex-row md:px-10">
+      {/* ============ COMPLIANCE & ACCREDITATION BAND ============ */}
+      <section className="border-b border-primary/15 bg-background/60 py-16 px-6 sm:px-12">
+        <div className="mx-auto max-w-7xl">
           <Reveal mode="rise">
-            <div>
-              <h2 className="font-serif text-4xl italic leading-tight sm:text-5xl">
-                Certified Excellence
-              </h2>
-              <p className="mt-4 max-w-sm text-muted-foreground">
-                Pvt Ltd registered enterprise under the Ministry of Micro, Small and Medium
-                Enterprises, Government of India.
-              </p>
-            </div>
-          </Reveal>
-
-          <Reveal mode="rise" delay={0.15}>
-            <div className="group relative border border-primary/40 p-12">
-              <span aria-hidden className="absolute -top-[3px] -left-[3px] h-3 w-3 border-t border-l border-primary" />
-              <span aria-hidden className="absolute -bottom-[3px] -right-[3px] h-3 w-3 border-b border-r border-primary" />
-              <span className="font-serif text-6xl italic text-foreground/15 transition-opacity duration-700 group-hover:text-foreground/30 sm:text-7xl">
-                MSME
-              </span>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-center text-[10px] font-bold uppercase leading-loose tracking-[0.4em]">
-                  Registered · Verified · Trusted
-                </span>
-              </div>
-            </div>
+            <p className="mb-6 text-center text-[11px] font-bold uppercase tracking-[0.35em] text-primary-glow">
+              Enterprise Assurance & Governance
+            </p>
+            <ComplianceBadges />
           </Reveal>
         </div>
       </section>
@@ -164,6 +146,23 @@ const Home = () => {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* ============ VERIFIED TESTIMONIALS & TRUST ============ */}
+      <section className="bg-surface/10 px-6 py-28 md:px-16 lg:px-20 border-y border-border/60">
+        <div className="mx-auto max-w-7xl">
+          <Reveal mode="rise">
+            <div className="mb-14 max-w-2xl">
+              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.4em] text-primary-glow">
+                Proven Track Record
+              </p>
+              <h2 className="font-serif text-4xl italic sm:text-5xl">
+                Endorsed by clients and technical leaders.
+              </h2>
+            </div>
+            <Testimonials />
+          </Reveal>
         </div>
       </section>
 

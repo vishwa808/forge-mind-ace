@@ -15,6 +15,8 @@ const Contact = lazy(() => import("./pages/Contact"));
 const Auth = lazy(() => import("./pages/Auth"));
 const Admin = lazy(() => import("./pages/Admin"));
 const AdminContacts = lazy(() => import("./pages/AdminContacts"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient({
@@ -36,8 +38,9 @@ const PrefetchRoutes = () => {
       import("./pages/Services");
       import("./pages/Academy");
       import("./pages/Careers");
-      
       import("./pages/Contact");
+      import("./pages/PrivacyPolicy");
+      import("./pages/TermsOfService");
     });
   }, []);
   return null;
@@ -62,6 +65,8 @@ const App = () => (
               <Route path="/auth" element={<Auth />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/admin/contacts" element={<AdminContacts />} />
+              <Route path="/privacy" element={<PrivacyPolicy />} />
+              <Route path="/terms" element={<TermsOfService />} />
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>

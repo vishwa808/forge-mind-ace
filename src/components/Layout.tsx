@@ -7,6 +7,7 @@ import { FXSettingsProvider } from "./fx/FXSettingsContext";
 import { ThemeProvider } from "./theme/ThemeContext";
 import { ParallaxBackdrop } from "./fx/ParallaxBackdrop";
 import { WhatsAppFab } from "./WhatsAppFab";
+import { CookieConsent } from "./CookieConsent";
 
 const LayoutInner = () => {
   const { pathname } = useLocation();
@@ -22,6 +23,7 @@ const LayoutInner = () => {
       </main>
       <SiteFooter />
       <WhatsAppFab />
+      <CookieConsent />
     </div>
   );
 };
