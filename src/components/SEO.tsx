@@ -15,10 +15,10 @@ export const SEO = ({
   path = "",
 }: SEOProps) => {
   const pageTitle = title ? `${title} | ${site.name}` : `${site.name} — ${site.tagline}`;
-  const canonicalUrl = `${window.location.origin}${path}`;
 
   useEffect(() => {
     document.title = pageTitle;
+    const canonicalUrl = `${window.location.origin}${path}`;
 
     const setMeta = (name: string, content: string, property = false) => {
       const attr = property ? "property" : "name";
@@ -47,7 +47,7 @@ export const SEO = ({
       document.head.appendChild(link);
     }
     link.setAttribute("href", canonicalUrl);
-  }, [pageTitle, description, image, canonicalUrl]);
+  }, [pageTitle, description, image, path]);
 
   return null;
 };

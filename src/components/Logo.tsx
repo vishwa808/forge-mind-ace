@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import logoImg from "@/assets/logo.png";
 import { cn } from "@/lib/utils";
 
 type LogoSize = "sm" | "md" | "lg";
@@ -10,11 +9,10 @@ interface LogoProps {
   className?: string;
 }
 
-const markSize: Record<LogoSize, { box: string; px: number }> = {
-  // Mark dimensions per size — explicit width/height on <img> prevents CLS.
-  sm: { box: "h-8 w-8 sm:h-9 sm:w-9", px: 36 },
-  md: { box: "h-9 w-9 sm:h-10 sm:w-10", px: 40 },
-  lg: { box: "h-10 w-10 sm:h-12 sm:w-12", px: 48 },
+const markSize: Record<LogoSize, { box: string }> = {
+  sm: { box: "h-8 w-8 sm:h-9 sm:w-9 text-xs" },
+  md: { box: "h-9 w-9 sm:h-10 sm:w-10 text-sm" },
+  lg: { box: "h-10 w-10 sm:h-12 sm:w-12 text-base" },
 };
 
 const wordmarkSize: Record<LogoSize, { primary: string; secondary: string }> = {
@@ -35,19 +33,11 @@ export const Logo = ({ compact = false, size = "md", className }: LogoProps) => 
     >
       <span
         className={cn(
-          "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-md border border-primary/30 bg-surface-elevated transition-colors group-hover:border-primary",
+          "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-md border border-primary/40 bg-surface-elevated font-mono font-black text-primary transition-all group-hover:border-primary group-hover:shadow-[0_0_14px_hsl(var(--primary)/0.4)]",
           mark.box
         )}
       >
-        <img
-          src={logoImg}
-          alt="A Square Innovations logo"
-          width={mark.px}
-          height={mark.px}
-          className="h-full w-full object-cover"
-          loading="eager"
-          decoding="async"
-        />
+        A²
       </span>
       {!compact && (
         <span className="flex min-w-0 flex-col leading-none">
