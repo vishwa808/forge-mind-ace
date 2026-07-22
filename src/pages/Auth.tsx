@@ -7,7 +7,20 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { ShieldCheck, Lock, Github, Mail, AlertCircle, RefreshCw, KeyRound, ExternalLink, CheckCircle2 } from "lucide-react";
+import { site, buildWhatsAppLink } from "@/lib/site";
+import { Socials } from "@/components/Socials";
+import { SEO } from "@/components/SEO";
+import {
+  ShieldCheck,
+  Lock,
+  Github,
+  Mail,
+  AlertCircle,
+  RefreshCw,
+  KeyRound,
+  ExternalLink,
+  CheckCircle2,
+} from "lucide-react";
 
 const schema = z.object({
   email: z.string().trim().email("Valid email required").max(320),
@@ -15,26 +28,35 @@ const schema = z.object({
 });
 
 const Auth = () => {
-  const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signin");
+  const [mode, setMode] = useState<"signin" | "signup" | "forgot" | "otp">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [otpCode, setOtpCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [resending, setResending] = useState(false);
   const [unconfirmedEmail, setUnconfirmedEmail] = useState(false);
+  const [otpSent, setOtpSent] = useState(false);
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
+  // -------------------------------------------------------------------------
+  // 1️⃣  Show any Supabase‑generated error messages (e.g. “email not confirmed”)
+  // -------------------------------------------------------------------------
   useEffect(() => {
     const errorDesc = searchParams.get("error_description");
     if (errorDesc) {
       toast.error(decodeURIComponent(errorDesc));
     }
 
+    // If a session already exists, redirect to the admin area
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) navigate("/admin", { replace: true });
     });
   }, [navigate, searchParams]);
 
+  // -------------------------------------------------------------------------
+  // 2️⃣  Resend verification email (for email confirmation)
+  // -------------------------------------------------------------------------
   const handleResendVerification = async () => {
     const targetEmail = email.trim();
     if (!targetEmail) {
@@ -45,9 +67,7 @@ const Auth = () => {
     const { error } = await supabase.auth.resend({
       type: "signup",
       email: targetEmail,
-      options: {
-        emailRedirectTo: `${window.location.origin}/admin`,
-      },
+      options: { emailRedirectTo: `${window.location.origin}/admin` },
     });
     setResending(false);
     if (error) {
@@ -57,6 +77,9 @@ const Auth = () => {
     }
   };
 
+  // -------------------------------------------------------------------------
+  // 3️⃣  Handle forgot‑password flow
+  // -------------------------------------------------------------------------
   const handleForgotPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) {
@@ -76,14 +99,82 @@ const Auth = () => {
     }
   };
 
+  // -------------------------------------------------------------------------
+  // 4️⃣  Send OTP to phone after successful password sign‑in
+  // -------------------------------------------------------------------------
+  const sendOtp = async (userPhone: string | null) => {
+    if (!userPhone) {
+      toast.error("Phone number not found on account. Please add it in Supabase Dashboard.");
+      return false;
+    }
+    const { error } = await supabase.auth.signInWithOtp({
+      phone: userPhone,
+    });
+    if (error) {
+      toast.error(error.message);
+      return false;
+    }
+    setOtpSent(true);
+    return true;
+  };
+
+  // -------------------------------------------------------------------------
+  // 5️⃣  Verify OTP and complete login
+  // -------------------------------------------------------------------------
+  const verifyOtp = async () => {
+    // Retrieve the phone number from the current session (if any) or from stored email/password user.
+    // We'll get the user from the last signInWithPassword attempt stored in a ref.
+    // For simplicity, we fetch the user again via getUser.
+    setBusy(true);
+    const { data: { user }, error } = await supabase.auth.getUser();
+    setBusy(false);
+    if (error) {
+      toast.error(error.message);
+      return false;
+    }
+    const phone = user?.phone ?? null;
+    if (!phone) {
+      toast.error("Phone number not found on account.");
+      return false;
+    }
+    const { error: verifyError } = await supabase.auth.verifyOtp({
+      phone,
+      token: otpCode,
+      type: "sms",
+    });
+    if (verifyError) {
+      toast.error(verifyError.message);
+      return false;
+    }
+    // OTP verified – session is now active
+    toast.success("Verified! Logging you in...");
+    navigate("/admin", { replace: true });
+    return true;
+  };
+
+  // -------------------------------------------------------------------------
+  // 6️⃣  Main sign‑in / sign‑up submission
+  // -------------------------------------------------------------------------
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setUnconfirmedEmail(false);
 
+    // ----- Forgot password -------------------------------------------------
     if (mode === "forgot") {
       return handleForgotPassword(e);
     }
 
+    // ----- OTP verification ------------------------------------------------
+    if (mode === "otp") {
+      if (!otpCode.trim()) {
+        toast.error("Please enter the OTP code sent to your phone.");
+        return;
+      }
+      await verifyOtp();
+      return;
+    }
+
+    // ----- Validation -------------------------------------------------------
     const parsed = schema.safeParse({ email, password });
     if (!parsed.success) {
       toast.error(parsed.error.issues[0]?.message ?? "Invalid input");
@@ -92,8 +183,9 @@ const Auth = () => {
 
     setBusy(true);
 
+    // ----- Sign‑in ---------------------------------------------------------
     if (mode === "signin") {
-      const { error } = await supabase.auth.signInWithPassword({
+      const { error, data } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,
       });
@@ -102,16 +194,27 @@ const Auth = () => {
       if (error) {
         if (error.message.toLowerCase().includes("email not confirmed")) {
           setUnconfirmedEmail(true);
-          toast.error("Email not verified yet. Confirm in Supabase Dashboard or click Resend below.");
+          toast.error(
+            "Email not verified yet. Confirm in Supabase Dashboard or click “Resend Verification Email” below."
+          );
         } else {
           toast.error(error.message);
         }
         return;
       }
 
-      toast.success("Signed in successfully");
-      navigate("/admin");
-    } else {
+      // Password correct – now send OTP to phone
+      const phone = data?.user?.phone ?? null;
+      const otpSentOk = await sendOtp(phone);
+      if (otpSentOk) {
+        setMode("otp");
+        setOtpCode("");
+      }
+      return;
+    }
+
+    // ----- Sign‑up ---------------------------------------------------------
+    else {
       const { data, error } = await supabase.auth.signUp({
         email: email.trim(),
         password,
@@ -129,11 +232,17 @@ const Auth = () => {
         navigate("/admin");
       } else {
         setUnconfirmedEmail(true);
-        toast.success("Account created! Verification email sent.");
+        toast.success(
+          "Account created! A verification email has been sent. " +
+            "You can also confirm the email manually via the Supabase Dashboard."
+        );
       }
     }
   };
 
+  // -------------------------------------------------------------------------
+  // 7️⃣  OAuth providers (Google / GitHub)
+  // -------------------------------------------------------------------------
   const handleOAuth = async (provider: "google" | "github") => {
     try {
       const { error } = await supabase.auth.signInWithOAuth({
@@ -141,33 +250,33 @@ const Auth = () => {
         options: { redirectTo: `${window.location.origin}/admin` },
       });
       if (error) {
-        toast.error(`${provider} OAuth error: ${error.message}. Ensure ${provider} provider is enabled in Supabase Dashboard.`);
+        toast.error(
+          `${provider} OAuth error: ${error.message}. Ensure ${provider} provider is enabled in Supabase Dashboard.`
+        );
       }
     } catch (err: any) {
       toast.error(err.message || "Failed to initiate OAuth login");
     }
   };
 
+  // -------------------------------------------------------------------------
+  // 8️⃣  Render
+  // -------------------------------------------------------------------------
   return (
     <Section
       eyebrow="Secure Portal"
-      title="Enterprise Sign-In"
+      title="Enterprise Sign‑In"
       description="Restricted authentication endpoint for A Square Innovations administrators & team members."
     >
       <div className="mx-auto max-w-md glow-card space-y-6 p-6 sm:p-8">
-        <div className="flex items-center gap-2 border-b border-border/60 pb-4 text-xs text-muted-foreground">
-          <ShieldCheck className="h-4 w-4 text-primary" />
-          <span>ISO 27001 & SOC 2 Encrypted Channel</span>
-        </div>
-
-        {/* Admin guidance box if email is unconfirmed */}
+        {/* ---- Confirmation notice for unconfirmed email ---- */}
         {unconfirmedEmail && (
           <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-xs text-amber-200 space-y-3">
             <div className="flex items-center gap-2 font-semibold text-amber-400">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>Email Not Confirmed Yet</span>
             </div>
-            
+
             <p className="text-amber-100/90 leading-relaxed">
               To log in immediately as Admin:
             </p>
@@ -204,39 +313,15 @@ const Auth = () => {
           </div>
         )}
 
-        {mode !== "forgot" && (
-          <div className="space-y-2">
-            <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Single Sign-On (SSO)</p>
-            <div className="grid grid-cols-2 gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                type="button"
-                onClick={() => handleOAuth("google")}
-                className="text-xs"
-              >
-                <svg className="mr-1.5 h-3.5 w-3.5" viewBox="0 0 24 24">
-                  <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                  <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                  <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
-                  <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
-                </svg>
-                Google
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                type="button"
-                onClick={() => handleOAuth("github")}
-                className="text-xs"
-              >
-                <Github className="mr-1.5 h-3.5 w-3.5" /> GitHub
-              </Button>
-            </div>
+        {/* ---- OAuth & SSO buttons ---- */}
+        {mode !== "forgot" && mode !== "otp" && (
+          <div className="flex items-center gap-2 border-b border-border/60 pb-4 text-xs text-muted-foreground">
+            <ShieldCheck className="h-4 w-4 text-primary" />
+            <span>ISO 27001 & SOC 2 Encrypted Channel</span>
           </div>
         )}
 
-        {mode !== "forgot" && (
+        {mode !== "forgot" && mode !== "otp" && (
           <div className="relative my-4">
             <div className="absolute inset-0 flex items-center"><span className="w-full border-t border-border" /></div>
             <div className="relative flex justify-center text-[10px] uppercase"><span className="bg-surface px-2 text-muted-foreground">Or password credentials</span></div>
@@ -256,7 +341,7 @@ const Auth = () => {
             />
           </div>
 
-          {mode !== "forgot" && (
+          {mode !== "forgot" && mode !== "otp" && (
             <div>
               <div className="flex items-center justify-between">
                 <Label htmlFor="password" className="text-xs">Password</Label>
@@ -280,16 +365,60 @@ const Auth = () => {
             </div>
           )}
 
-          <Button type="submit" disabled={busy} className="w-full cta-glow bg-primary text-primary-foreground hover:bg-primary/90">
-            {mode === "forgot" ? <KeyRound className="mr-1.5 h-3.5 w-3.5" /> : <Lock className="mr-1.5 h-3.5 w-3.5" />}
-            {busy
-              ? "Processing…"
-              : mode === "signin"
-              ? "Sign In"
-              : mode === "signup"
-              ? "Register Account"
-              : "Send Reset Link"}
-          </Button>
+          {mode === "otp" && (
+            <div>
+              <Label htmlFor="otp" className="text-xs">OTP Code (sent to your phone)</Label>
+              <Input
+                id="otp"
+                type="text"
+                value={otpCode}
+                onChange={(e) => setOtpCode(e.target.value)}
+                placeholder="Enter 6‑digit code"
+                required
+                maxLength={6}
+              />
+              <div className="mt-2 flex justify-between">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setOtpCode("");
+                    // Resend OTP
+                    setBusy(true);
+                    supabase.auth.getUser().then(({ data: { user } }) => {
+                      setBusy(false);
+                      sendOtp(user?.phone ?? null);
+                    });
+                  }}
+                >
+                  Resend OTP
+                </Button>
+                <Button
+                  type="submit"
+                  disabled={busy || !otpCode.trim()}
+                  className="w-full cta-glow bg-primary text-primary-foreground hover:bg-primary/90"
+                >
+                  {busy ? "Verifying…" : "Verify OTP"}
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {!(
+            mode === "forgot" ||
+            mode === "otp"
+          ) && (
+            <Button type="submit" disabled={busy} className="w-full cta-glow bg-primary text-primary-foreground hover:bg-primary/90">
+              {mode === "forgot"
+                ? <KeyRound className="mr-1.5 h-3.5 w-3.5" />
+                : mode === "signin"
+                ? "Sign In"
+                : mode === "signup"
+                ? "Register Account"
+                : "Send Reset Link"}
+            </Button>
+          )}
 
           <div className="flex flex-col gap-1 text-center text-xs text-muted-foreground pt-2">
             {mode === "forgot" ? (
@@ -306,7 +435,9 @@ const Auth = () => {
                 onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
                 className="hover:text-foreground underline"
               >
-                {mode === "signin" ? "No account? Create one" : "Have an account? Sign in"}
+                {mode === "signin"
+                  ? "No account? Create one"
+                  : "Have an account? Sign in"}
               </button>
             )}
           </div>

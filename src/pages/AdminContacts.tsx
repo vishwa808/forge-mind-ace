@@ -71,11 +71,15 @@ const AdminContacts = () => {
 
   useEffect(() => {
     (async () => {
-      const { data: userRes } = await supabase.auth.getUser();
-      if (!userRes.user) { setState("noauth"); return; }
-      const { data: roles } = await supabase
-        .from("user_roles").select("role").eq("user_id", userRes.user.id);
-      const isAdmin = (roles ?? []).some((r: any) => r.role === "admin");
+      const { data: sess } = await supabase.auth.getSession();
+      if (!sess.session) { setState("noauth"); return; }
+      const uid = sess.session.user.id;
+      const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", uid);
+      const isAdminRole = (roles ?? []).some((r: any) => r.role === "admin");
+      // Check Supreme flag
+      const { data: { user } } = await supabase.auth.getUser();
+      const isSupreme = user?.user_metadata?.role === "supreme";
+      const isAdmin = isAdminRole || isSupreme;
       if (!isAdmin) { setState("noadmin"); return; }
       await load();
       setState("ok");
@@ -169,7 +173,7 @@ const AdminContacts = () => {
         <div className="mx-auto max-w-md rounded-xl border border-destructive/40 bg-destructive/5 p-6 text-center">
           <ShieldAlert className="mx-auto h-8 w-8 text-destructive" />
           <p className="mt-3 text-sm text-foreground">
-            Your account does not have admin privileges.
+            Your account does not have admin privileges. Ask a project owner to grant you the <code className="text-primary">admin</code> role in <code className="text-primary">user_roles</code> or ensure your metadata has role: supreme.
           </p>
           <Button onClick={signOut} variant="outline" className="mt-5">Sign out</Button>
         </div>
@@ -247,7 +251,7 @@ const AdminContacts = () => {
                 <TableCell>
                   <div className="font-medium">{c.name}</div>
                   <div className="text-xs text-muted-foreground">{c.email}</div>
-                  {c.phone && <div className="text-xs text-muted-foreground">{c.phone}</div>}
+                  {c.phone && <div className="text-xs text-muted-foreground">{c.phone}</div>}  
                 </TableCell>
                 <TableCell><span className="chip">{c.inquiry_type}</span></TableCell>
                 <TableCell className="max-w-md">
@@ -261,7 +265,7 @@ const AdminContacts = () => {
                     <SelectContent>
                       {(Object.keys(STATUS_META) as Status[]).map((s) => (
                         <SelectItem key={s} value={s}>{STATUS_META[s].label}</SelectItem>
-                      ))}
+                      ))}  
                     </SelectContent>
                   </Select>
                 </TableCell>
@@ -290,7 +294,7 @@ const AdminContacts = () => {
 
       <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
         <DialogContent className="max-w-2xl">
-          {selected && (
+          {selected && (  
             <>
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-3">
@@ -383,17 +387,15 @@ const AdminContacts = () => {
             <AlertDialogTitle>Delete this submission?</AlertDialogTitle>
             <AlertDialogDescription>
               This permanently removes the contact submission and its notes. This cannot be undone.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={deleteRow}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-            >
-              Delete
-            </AlertDialogAction>
+            </AlertDialogHeader>
           </AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction
+            onClick={deleteRow}
+            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+          >
+            Delete
+          </AlertDialogAction>
         </AlertDialogContent>
       </AlertDialog>
     </Section>
