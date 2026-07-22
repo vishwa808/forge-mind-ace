@@ -387,8 +387,8 @@ const AdminContacts = () => {
             <AlertDialogTitle>Delete this submission?</AlertDialogTitle>
             <AlertDialogDescription>
               This permanently removes the contact submission and its notes. This cannot be undone.
-            </AlertDialogHeader>
-          </AlertDialogFooter>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction
             onClick={deleteRow}
