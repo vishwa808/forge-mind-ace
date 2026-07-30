@@ -197,7 +197,7 @@ const Auth = () => {
         if (error.message.toLowerCase().includes("email not confirmed")) {
           setUnconfirmedEmail(true);
           toast.error(
-            "Email not verified yet. Confirm in Supabase Dashboard or click "Resend Verification Email" below."
+            "Email not verified yet. Confirm in Supabase Dashboard or click 'Resend Verification Email' below."
           );
         } else {
           toast.error(error.message);
