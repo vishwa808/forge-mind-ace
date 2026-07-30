@@ -11,6 +11,15 @@ test("User can sign in and access admin dashboard", async ({ page }) => {
   // Click the Sign In button
   await page.click('button:has-text("Sign In")');
 
+  // Wait for OTP form to appear
+  await page.waitForSelector("#otp");
+
+  // Fill in OTP code (assuming test user has pre-verified phone)
+  await page.fill("#otp", "123456");
+
+  // Click Verify OTP button
+  await page.click('button:has-text("Verify OTP")');
+
   // Wait for navigation to admin dashboard
   await page.waitForURL("/admin");
 
