@@ -26,23 +26,27 @@ export const Logo = ({
     <Link
       to="/"
       className={cn(
-        "group inline-flex items-center gap-2 sm:gap-3 sm:trtracking-tight",
+        "group inline-flex items-center gap-2.5 sm:gap-3.5 sm:tracking-tight",
         "text-primary",
+        "font-sans",
         className
       )}
       aria-label="A Square Innovations home"
     >
       <img
         src="/new-asi.png"
-        alt="A Square Innovitions"
+        alt="A Square Innovations"
         className={cn(
           "block object-contain",
           width,
           height,
-          "transition-transform duration-200 group-hover:scale-105"
+          "transition-transform duration-300 group-hover:scale-105",
+          "transform-rotate-0"
         )} />
       {(!compact && size !== "sm") && (
         <span className={cn(
+          "flex flex-col leading-none",
+          "text-primary",
           "font-sans",
           "tracking-wide",
           "text-primary",
@@ -56,8 +60,8 @@ export const Logo = ({
           "lg:leading-none",
           className
         )}>
-          A SQUARE
-          <span className="block mt-0.5">Innovations</span>
+          <span className="font-bold tracking-tight">A SQUARE</span>
+          <span className="mt-0.5 font-medium tracking-normal">Innovations</span>
         </span>
       )}
     </Link>
