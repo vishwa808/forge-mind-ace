@@ -26,7 +26,9 @@ export const Logo = ({
     <Link
       to="/"
       className={cn(
-        "group inline-flex items-center gap-3 sm:gap-4",
+        "group inline-flex items-center gap-3.5 sm:gap-4.5",
+        "transition-transform duration-300",
+        "hover:scale-105",
         className
       )}
       aria-label="A Square Innovations home"
@@ -43,17 +45,22 @@ export const Logo = ({
       {(!compact && size !== "sm") && (
         <span className={cn(
           "flex flex-col leading-none",
+          "text-primary",
+          "font-sans",
+          "tracking-wide",
           className
         )}>
           <span className={cn(
-            "font-bold text-2xl md:text-3xl lg:text-4xl text-primary tracking-tight",
-            "font-sans"
+            "font-black text-2xl md:text-3xl lg:text-4xl tracking-tighter",
+            "transition-colors duration-300",
+            "group-hover:text-primary/90"
           )}>
             A SQUARE
           </span>
           <span className={cn(
-            "mt-1 font-semibold text-xl md:text-2xl lg:text-3xl text-primary",
-            "font-sans"
+            "mt-0.5 font-semibold text-xl md:text-2xl lg:text-3xl tracking-normal",
+            "transition-colors duration-300",
+            "group-hover:text-primary/90"
           )}>
             Innovations
           </span>
