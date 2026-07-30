@@ -13,7 +13,10 @@ export const Logo = ({ compact = false, size = "md", className }: LogoProps) => 
   const sizeMap: Record<LogoSize, { width: string; height: string }> = {
     sm: { width: "h-8 w-8", md: "h-9 w-9", lg: "h-10 w-10" },
   };
-  const { width, height } = sizeMap[size];
+  
+  // Safely get size config with fallback to md
+  const sizeConfig = sizeMap[size] || sizeMap.md;
+  const { width, height } = sizeConfig;
 
   return (
     <Link
