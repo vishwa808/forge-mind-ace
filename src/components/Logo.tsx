@@ -9,7 +9,7 @@ interface LogoProps {
   className?: string;
 }
 
-export const Logo = ({ compact = false, size = "md": LogoSize, className }: LogoProps) => {
+export const Logo = ({ compact = false, size = "md", className }: LogoProps) => {
   const sizeMap: Record<LogoSize, { width: string; height: string }> = {
     sm: { width: "h-8 w-8", md: "h-9 w-9", lg: "h-10 w-10" },
   };
