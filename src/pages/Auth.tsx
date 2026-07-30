@@ -27,8 +27,10 @@ const schema = z.object({
   password: z.string().min(8, "Password must be at least 8 characters").max(72),
 });
 
+type AuthMode = "signin" | "signup" | "forgot" | "otp";
+
 const Auth = () => {
-  const [mode, setMode] = useState<"signin" | "signup" | "forgot" | "otp">("signin");
+  const [mode, setMode] = useState<AuthMode>("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [otpCode, setOtpCode] = useState("");
@@ -40,7 +42,7 @@ const Auth = () => {
   const navigate = useNavigate();
 
   // -------------------------------------------------------------------------
-  // 1️⃣  Show any Supabase‑generated error messages (e.g. “email not confirmed”)
+  // 1️⃣  Show any Supabase‑generated error messages (e.g. "email not confirmed")
   // -------------------------------------------------------------------------
   useEffect(() => {
     const errorDesc = searchParams.get("error_description");
@@ -195,7 +197,7 @@ const Auth = () => {
         if (error.message.toLowerCase().includes("email not confirmed")) {
           setUnconfirmedEmail(true);
           toast.error(
-            "Email not verified yet. Confirm in Supabase Dashboard or click “Resend Verification Email” below."
+            "Email not verified yet. Confirm in Supabase Dashboard or click "Resend Verification Email" below."
           );
         } else {
           toast.error(error.message);
@@ -410,9 +412,7 @@ const Auth = () => {
             mode === "otp"
           ) && (
             <Button type="submit" disabled={busy} className="w-full cta-glow bg-primary text-primary-foreground hover:bg-primary/90">
-              {mode === "forgot"
-                ? <KeyRound className="mr-1.5 h-3.5 w-3.5" />
-                : mode === "signin"
+              {mode === "signin"
                 ? "Sign In"
                 : mode === "signup"
                 ? "Register Account"

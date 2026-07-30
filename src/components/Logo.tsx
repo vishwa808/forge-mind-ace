@@ -11,12 +11,12 @@ interface LogoProps {
 
 export const Logo = ({ compact = false, size = "md", className }: LogoProps) => {
   const sizeMap: Record<LogoSize, { width: string; height: string }> = {
-    sm: { width: "h-8 w-8", md: "h-9 w-9", lg: "h-10 w-10" },
+    sm: { width: "h-8 w-8", height: "h-8 w-8" },
+    md: { width: "h-9 w-9", height: "h-9 w-9" },
+    lg: { width: "h-10 w-10", height: "h-10 w-10" },
   };
-  
-  // Safely get size config with fallback to md
-  const sizeConfig = sizeMap[size] || sizeMap.md;
-  const { width, height } = sizeConfig;
+
+  const { width, height } = sizeMap[size];
 
   return (
     <Link
