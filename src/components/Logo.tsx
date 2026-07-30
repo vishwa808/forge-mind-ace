@@ -15,9 +15,9 @@ export const Logo = ({
   className 
 }: LogoProps) => {
   const sizeMap: Record<LogoSize, { width: string; height: string }> = {
-    sm: { width: "h-6 w-6", height: "h-6 w-6" },
-    md: { width: "h-9 w-9", height: "h-9 w-9" },
-    lg: { width: "h-10 w-10", height: "h-10 w-10" },
+    sm: { width: "h-8 w-8", height: "h-8 w-8" },
+    md: { width: "h-12 w-12", height: "h-12 w-12" },
+    lg: { width: "h-16 w-16", height: "h-16 w-16" },
   };
 
   const { width, height } = sizeMap[size];
@@ -26,9 +26,7 @@ export const Logo = ({
     <Link
       to="/"
       className={cn(
-        "group inline-flex items-center gap-2.5 sm:gap-3.5 sm:tracking-tight",
-        "text-primary",
-        "font-sans",
+        "group inline-flex items-center gap-3 sm:gap-4",
         className
       )}
       aria-label="A Square Innovations home"
@@ -40,28 +38,25 @@ export const Logo = ({
           "block object-contain",
           width,
           height,
-          "transition-transform duration-300 group-hover:scale-105",
-          "transform-rotate-0"
+          "transition-transform duration-300 group-hover:scale-105"
         )} />
       {(!compact && size !== "sm") && (
         <span className={cn(
           "flex flex-col leading-none",
-          "text-primary",
-          "font-sans",
-          "tracking-wide",
-          "text-primary",
-          "title-case",
-          "capitalize-lowercase",
-          "font-semibold",
-          "sm:text-base",
-          "md:text-lg",
-          "lg:text-xl",
-          "leading-snug",
-          "lg:leading-none",
           className
         )}>
-          <span className="font-bold tracking-tight">A SQUARE</span>
-          <span className="mt-0.5 font-medium tracking-normal">Innovations</span>
+          <span className={cn(
+            "font-bold text-2xl md:text-3xl lg:text-4xl text-primary tracking-tight",
+            "font-sans"
+          )}>
+            A SQUARE
+          </span>
+          <span className={cn(
+            "mt-1 font-semibold text-xl md:text-2xl lg:text-3xl text-primary",
+            "font-sans"
+          )}>
+            Innovations
+          </span>
         </span>
       )}
     </Link>
