@@ -26,7 +26,7 @@ export const Logo = ({
     <Link
       to="/"
       className={cn(
-        "group inline-flex items-center gap-3.5 sm:gap-4.5",
+        "group inline-flex items-center gap-4 sm:gap-5",
         "transition-transform duration-300",
         "hover:scale-105",
         className
@@ -58,7 +58,7 @@ export const Logo = ({
             A SQUARE
           </span>
           <span className={cn(
-            "mt-0.5 font-semibold text-xl md:text-2xl lg:text-3xl tracking-normal",
+            "mt-1 font-semibold text-xl md:text-2xl lg:text-3xl tracking-normal",
             "transition-colors duration-300",
             "group-hover:text-primary/90"
           )}>
