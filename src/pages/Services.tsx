@@ -4,6 +4,7 @@ import { Magnetic } from "@/components/fx/Magnetic";
 import { Reveal } from "@/components/fx/Reveal";
 import { services } from "@/lib/content";
 import { ProjectEstimator } from "@/components/ProjectEstimator";
+import { PricingTable } from "@/components/PricingTable";
 import { SEO } from "@/components/SEO";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -61,6 +62,11 @@ const Services = () => (
     {/* Estimator Section */}
     <Section eyebrow="Investment Calculation" title={<>Estimate your <span className="gradient-text">project scope.</span></>}>
       <ProjectEstimator />
+    </Section>
+
+    {/* Pricing Table Section */}
+    <Section>
+      <PricingTable />
     </Section>
 
     <Section>
