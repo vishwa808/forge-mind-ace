@@ -2,18 +2,13 @@ import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 type LogoSize = "sm" | "md" | "lg";
-
 interface LogoProps {
   compact?: boolean;
   size?: LogoSize;
   className?: string;
 }
 
-export const Logo = ({ 
-  compact = false, 
-  size = "md", 
-  className 
-}: LogoProps) => {
+export const Logo = ({ compact = false, size = "md", className }: LogoProps) => {
   const sizeMap: Record<LogoSize, { width: string; height: string }> = {
     sm: { width: "h-6 w-6", height: "h-6 w-6" },
     md: { width: "h-9 w-9", height: "h-9 w-9" },
@@ -23,30 +18,12 @@ export const Logo = ({
   const { width, height } = sizeMap[size];
 
   return (
-    <Link
-      to="/"
-      className={cn(
-        "group flex items-center gap-1.5 sm:gap-2.5 shrink-0",
-        className
-      )}
-      aria-label="A Square Innovations home"
-    >
-      <img
-        src="/new-asi.png"
-        alt="A Square Innovations"
-        className={cn(
-          "group-hover:opacity-90",
-          width,
-          height
-        )} />
+    <Link to="/" className={cn("group flex items-center gap-1.5 sm:gap-2.5 shrink-0", className)} aria-label="A Square Innovations home">
+      <img src="/new-asi.png" alt="A Square Innovations" className={cn("group-hover:opacity-90 object-contain", width, height)} />
       {!compact && (
         <span className="flex min-w-0 flex-col leading-none">
-          <span className={cn("font-semibold tracking-wide text-foreground")}>
-            A SQUARE
-          </span>
-          <span className={cn("font-medium uppercase tracking-[0.18em] text-primary")}>
-            Innovations
-          </span>
+          <span className={cn("font-semibold tracking-wide text-foreground")}> A SQUARE </span>
+          <span className={cn("font-medium uppercase tracking-[0.18em] text-primary")}> Innovations </span>
         </span>
       )}
     </Link>
