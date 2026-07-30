@@ -9,9 +9,13 @@ interface LogoProps {
   className?: string;
 }
 
-export const Logo = ({ compact = false, size = "md", className }: LogoProps) => {
+export const Logo = ({ 
+  compact = false, 
+  size = "md", 
+  className 
+}: LogoProps) => {
   const sizeMap: Record<LogoSize, { width: string; height: string }> = {
-    sm: { width: "h-8 w-8", height: "h-8 w-8" },
+    sm: { width: "h-6 w-6", height: "h-6 w-6" },
     md: { width: "h-9 w-9", height: "h-9 w-9" },
     lg: { width: "h-10 w-10", height: "h-10 w-10" },
   };
@@ -21,14 +25,20 @@ export const Logo = ({ compact = false, size = "md", className }: LogoProps) => 
   return (
     <Link
       to="/"
-      className={cn("group flex shrink-0 items-center gap-2 sm:gap-2.5", className)}
+      className={cn(
+        "group flex items-center gap-1.5 sm:gap-2.5 shrink-0",
+        className
+      )}
       aria-label="A Square Innovations home"
     >
       <img
         src="/new-asi.png"
         alt="A Square Innovations"
-        className={cn(`${width} ${height}`, "group-hover:opacity-90")}
-      />
+        className={cn(
+          "group-hover:opacity-90",
+          width,
+          height
+        )} />
       {!compact && (
         <span className="flex min-w-0 flex-col leading-none">
           <span className={cn("font-semibold tracking-wide text-foreground")}>
