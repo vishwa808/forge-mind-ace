@@ -24,7 +24,10 @@ import {
 
 const schema = z.object({
   email: z.string().trim().email("Valid email required").max(320),
-  password: z.string().min(8, "Password must be at least 8 characters").max(72),
+  password: z
+    .string()
+    .min(8, "Password must be at least 8 characters")
+    .max(72, "Password must not exceed 72 characters"),
 });
 
 type AuthMode = "signin" | "signup" | "forgot" | "otp";

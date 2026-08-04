@@ -24,7 +24,10 @@ import {
 
 const schema = z.object({
   email: z.string().trim().email("Valid email required").max(320),
-  password: z.string().min(8, "Password must be at least 8 characters").max(72),
+  password: z
+    .string()
+    .min(8, "Password must be at least 8 characters")
+    .max(72, "Password must not exceed 72 characters"),
 });
 
 const Auth = () => {
@@ -125,6 +128,7 @@ const Auth = () => {
         email: email.trim(),
         password,
       });
+      if (passwordRef.current) passwordRef.current.value = "";
       setBusy(false);
 
       if (error) {
@@ -294,6 +298,7 @@ const Auth = () => {
                 id="password"
                 type="password"
                 ref={passwordRef}
+                autoComplete={mode === "signup" ? "new-password" : "current-password"}
                 required
               />
             </div>
