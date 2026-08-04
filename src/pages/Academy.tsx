@@ -17,7 +17,7 @@ const courseSchema = {
     provider: {
       "@type": "EducationalOrganization",
       name: "A Square Innovations Academy",
-      sameAs: "https://asquareinnovations.com/academy",
+      sameAs: "https://asquareinnovations.in/academy",
     },
     educationalCredentialAwarded: p.type,
     hasCourseInstance: {
@@ -29,7 +29,7 @@ const courseSchema = {
       "@type": "Offer",
       category: p.type,
       availability: "https://schema.org/InStock",
-      url: "https://asquareinnovations.com/academy",
+      url: "https://asquareinnovations.in/academy",
     },
   })),
 };
