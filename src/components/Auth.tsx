@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
@@ -29,9 +29,9 @@ const schema = z.object({
 
 const Auth = () => {
   const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signin");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [busy, setBusy] = useState(false);
+    const [email, setEmail] = useState("");
+    const passwordRef = useRef<HTMLInputElement>(null);
+    const [busy, setBusy] = useState(false);
   const [resending, setResending] = useState(false);
   const [unconfirmedEmail, setUnconfirmedEmail] = useState(false);
   const [searchParams] = useSearchParams();
@@ -110,6 +110,7 @@ const Auth = () => {
     }
 
     // ----- Validation -------------------------------------------------------
+    const password = passwordRef.current?.value ?? "";
     const parsed = schema.safeParse({ email, password });
     if (!parsed.success) {
       toast.error(parsed.error.issues[0]?.message ?? "Invalid input");
@@ -151,6 +152,9 @@ const Auth = () => {
         options: { emailRedirectTo: `${window.location.origin}/admin` },
       });
       setBusy(false);
+
+      // Clear the password from the DOM ref to minimize exposure in memory
+      if (passwordRef.current) passwordRef.current.value = "";
 
       if (error) {
         toast.error(error.message);
@@ -289,8 +293,7 @@ const Auth = () => {
               <Input
                 id="password"
                 type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                ref={passwordRef}
                 required
               />
             </div>

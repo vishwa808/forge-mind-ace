@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
@@ -31,10 +31,10 @@ type AuthMode = "signin" | "signup" | "forgot" | "otp";
 
 const Auth = () => {
   const [mode, setMode] = useState<AuthMode>("signin");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [otpCode, setOtpCode] = useState("");
-  const [busy, setBusy] = useState(false);
+    const [email, setEmail] = useState("");
+    const passwordRef = useRef<HTMLInputElement>(null);
+    const [otpCode, setOtpCode] = useState("");
+    const [busy, setBusy] = useState(false);
   const [resending, setResending] = useState(false);
   const [unconfirmedEmail, setUnconfirmedEmail] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
@@ -177,13 +177,14 @@ const Auth = () => {
     }
 
     // ----- Validation -------------------------------------------------------
-    const parsed = schema.safeParse({ email, password });
-    if (!parsed.success) {
-      toast.error(parsed.error.issues[0]?.message ?? "Invalid input");
-      return;
-    }
-
-    setBusy(true);
+        const password = passwordRef.current?.value ?? "";
+        const parsed = schema.safeParse({ email, password });
+        if (!parsed.success) {
+          toast.error(parsed.error.issues[0]?.message ?? "Invalid input");
+          return;
+        }
+    
+        setBusy(true);
 
     // ----- Sign‑in ---------------------------------------------------------
     if (mode === "signin") {
