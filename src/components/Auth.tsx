@@ -7,19 +7,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { site, buildWhatsAppLink } from "@/lib/site";
-import { Socials } from "@/components/Socials";
-import { SEO } from "@/components/SEO";
 import {
   ShieldCheck,
-  Lock,
-  Github,
-  Mail,
   AlertCircle,
   RefreshCw,
   KeyRound,
   ExternalLink,
-  CheckCircle2,
 } from "lucide-react";
 
 const schema = z.object({
@@ -32,32 +25,25 @@ const schema = z.object({
 
 const Auth = () => {
   const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signin");
-    const [email, setEmail] = useState("");
-    const passwordRef = useRef<HTMLInputElement>(null);
-    const [busy, setBusy] = useState(false);
+  const [email, setEmail] = useState("");
+  const passwordRef = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
   const [resending, setResending] = useState(false);
   const [unconfirmedEmail, setUnconfirmedEmail] = useState(false);
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  // -------------------------------------------------------------------------
-  // 1️⃣  Show any Supabase‑generated error messages (e.g. “email not confirmed”)
-  // -------------------------------------------------------------------------
   useEffect(() => {
     const errorDesc = searchParams.get("error_description");
     if (errorDesc) {
       toast.error(decodeURIComponent(errorDesc));
     }
 
-    // If a session already exists, redirect to the admin area
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) navigate("/admin", { replace: true });
     });
   }, [navigate, searchParams]);
 
-  // -------------------------------------------------------------------------
-  // 2️⃣  Resend verification email
-  // -------------------------------------------------------------------------
   const handleResendVerification = async () => {
     const targetEmail = email.trim();
     if (!targetEmail) {
@@ -78,9 +64,6 @@ const Auth = () => {
     }
   };
 
-  // -------------------------------------------------------------------------
-  // 3️⃣  Handle forgot‑password flow
-  // -------------------------------------------------------------------------
   const handleForgotPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) {
@@ -100,19 +83,14 @@ const Auth = () => {
     }
   };
 
-  // -------------------------------------------------------------------------
-  // 4️⃣  Main sign‑in / sign‑up submission
-  // -------------------------------------------------------------------------
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setUnconfirmedEmail(false);
 
-    // ----- Forgot password -------------------------------------------------
     if (mode === "forgot") {
       return handleForgotPassword(e);
     }
 
-    // ----- Validation -------------------------------------------------------
     const password = passwordRef.current?.value ?? "";
     const parsed = schema.safeParse({ email, password });
     if (!parsed.success) {
@@ -122,7 +100,6 @@ const Auth = () => {
 
     setBusy(true);
 
-    // ----- Sign‑in ---------------------------------------------------------
     if (mode === "signin") {
       const { error } = await supabase.auth.signInWithPassword({
         email: email.trim(),
@@ -132,7 +109,6 @@ const Auth = () => {
       setBusy(false);
 
       if (error) {
-        // Supabase returns a specific error when the email is not confirmed.
         if (error.message.toLowerCase().includes("email not confirmed")) {
           setUnconfirmedEmail(true);
           toast.error(
@@ -146,19 +122,14 @@ const Auth = () => {
 
       toast.success("Signed in successfully");
       navigate("/admin");
-    }
-
-    // ----- Sign‑up ---------------------------------------------------------
-    else {
+    } else {
       const { data, error } = await supabase.auth.signUp({
         email: email.trim(),
         password,
         options: { emailRedirectTo: `${window.location.origin}/admin` },
       });
-      setBusy(false);
-
-      // Clear the password from the DOM ref to minimize exposure in memory
       if (passwordRef.current) passwordRef.current.value = "";
+      setBusy(false);
 
       if (error) {
         toast.error(error.message);
@@ -169,38 +140,14 @@ const Auth = () => {
         toast.success("Account created and signed in!");
         navigate("/admin");
       } else {
-        // User was created but not yet confirmed – show manual confirmation path.
         setUnconfirmedEmail(true);
         toast.success(
-          "Account created! A verification email has been sent. " +
-            "You can also confirm the email manually via the Supabase Dashboard."
+          "Account created! A verification email has been sent. You can also confirm the email manually via the Supabase Dashboard."
         );
       }
     }
   };
 
-  // -------------------------------------------------------------------------
-  // 5️⃣  OAuth providers (Google / GitHub)
-  // -------------------------------------------------------------------------
-  const handleOAuth = async (provider: "google" | "github") => {
-    try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider,
-        options: { redirectTo: `${window.location.origin}/admin` },
-      });
-      if (error) {
-        toast.error(
-          `${provider} OAuth error: ${error.message}. Ensure ${provider} provider is enabled in Supabase Dashboard.`
-        );
-      }
-    } catch (err: any) {
-      toast.error(err.message || "Failed to initiate OAuth login");
-    }
-  };
-
-  // -------------------------------------------------------------------------
-  // 6️⃣  Render
-  // -------------------------------------------------------------------------
   return (
     <Section
       eyebrow="Secure Portal"
@@ -208,7 +155,6 @@ const Auth = () => {
       description="Restricted authentication endpoint for A Square Innovations administrators & team members."
     >
       <div className="mx-auto max-w-md glow-card space-y-6 p-6 sm:p-8">
-        {/* ---- Confirmation notice for unconfirmed email ---- */}
         {unconfirmedEmail && (
           <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-xs text-amber-200 space-y-3">
             <div className="flex items-center gap-2 font-semibold text-amber-400">
@@ -252,18 +198,10 @@ const Auth = () => {
           </div>
         )}
 
-        {/* ---- OAuth & SSO buttons ---- */}
         {mode !== "forgot" && (
           <div className="flex items-center gap-2 border-b border-border/60 pb-4 text-xs text-muted-foreground">
             <ShieldCheck className="h-4 w-4 text-primary" />
             <span>ISO 27001 & SOC 2 Encrypted Channel</span>
-          </div>
-        )}
-
-        {mode !== "forgot" && (
-          <div className="relative my-4">
-            <div className="absolute inset-0 flex items-center"><span className="w-full border-t border-border" /></div>
-            <div className="relative flex justify-center text-[10px] uppercase">{/* placeholder */}</div>
           </div>
         )}
 
