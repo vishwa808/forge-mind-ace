@@ -1,5 +1,7 @@
+"use client";
+
 import { useEffect, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Section } from "@/components/Section";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -23,11 +25,7 @@ const Admin = () => {
       if (!sess.session) { setState("noauth"); return; }
       const uid = sess.session.user.id;
       const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", uid);
-      const isAdminRole = (roles ?? []).some((r: any) => r.role === "admin");
-      // Also check Supreme flag in user metadata
-      const { data: { user } } = await supabase.auth.getUser();
-      const isSupreme = user?.user_metadata?.role === "supreme";
-      const isAdmin = isAdminRole || isSupreme;
+      const isAdmin = (roles ?? []).some((r: any) => r.role === "admin");
       if (!isAdmin) { setState("noadmin"); return; }
 
       const [{ data: c }, { data: a }] = await Promise.all([
@@ -100,7 +98,7 @@ const Admin = () => {
         <div className="mx-auto max-w-md rounded-xl border border-destructive/40 bg-destructive/5 p-6 text-center">
           <ShieldAlert className="mx-auto h-8 w-8 text-destructive" />
           <p className="mt-3 text-sm text-foreground">
-            Your account does not have admin privileges. Ask a project owner to grant you the <code className="text-primary">admin</code> role in <code className="text-primary">user_roles</code> or ensure your metadata has role: supreme.
+            Your account does not have admin privileges. Ask a project owner to grant you the <code className="text-primary">admin</code> role in <code className="text-primary">user_roles</code>.
           </p>
           <Button onClick={signOut} variant="outline" className="mt-5">Sign out</Button>
         </div>

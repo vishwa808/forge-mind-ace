@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+"use client";
+
+import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Section } from "@/components/Section";
@@ -75,11 +77,7 @@ const AdminContacts = () => {
       if (!sess.session) { setState("noauth"); return; }
       const uid = sess.session.user.id;
       const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", uid);
-      const isAdminRole = (roles ?? []).some((r: any) => r.role === "admin");
-      // Check Supreme flag
-      const { data: { user } } = await supabase.auth.getUser();
-      const isSupreme = user?.user_metadata?.role === "supreme";
-      const isAdmin = isAdminRole || isSupreme;
+      const isAdmin = (roles ?? []).some((r: any) => r.role === "admin");
       if (!isAdmin) { setState("noadmin"); return; }
       await load();
       setState("ok");
@@ -173,7 +171,7 @@ const AdminContacts = () => {
         <div className="mx-auto max-w-md rounded-xl border border-destructive/40 bg-destructive/5 p-6 text-center">
           <ShieldAlert className="mx-auto h-8 w-8 text-destructive" />
           <p className="mt-3 text-sm text-foreground">
-            Your account does not have admin privileges. Ask a project owner to grant you the <code className="text-primary">admin</code> role in <code className="text-primary">user_roles</code> or ensure your metadata has role: supreme.
+            Your account does not have admin privileges. Ask a project owner to grant you the <code className="text-primary">admin</code> role in <code className="text-primary">user_roles</code>.
           </p>
           <Button onClick={signOut} variant="outline" className="mt-5">Sign out</Button>
         </div>
@@ -230,12 +228,11 @@ const AdminContacts = () => {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-[140px]">When</TableHead>
+              <TableHead>When</TableHead>
               <TableHead>Contact</TableHead>
               <TableHead>Type</TableHead>
               <TableHead>Message</TableHead>
-              <TableHead className="w-[170px]">Status</TableHead>
-              <TableHead className="w-[80px] text-right">Actions</TableHead>
+              <TableHead className="w-[170px] text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -257,18 +254,6 @@ const AdminContacts = () => {
                 <TableCell className="max-w-md">
                   <p className="line-clamp-2 text-sm text-muted-foreground">{c.message}</p>
                 </TableCell>
-                <TableCell onClick={(e) => e.stopPropagation()}>
-                  <Select value={c.status} onValueChange={(v) => updateStatus(c.id, v as Status)}>
-                    <SelectTrigger className="h-8">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {(Object.keys(STATUS_META) as Status[]).map((s) => (
-                        <SelectItem key={s} value={s}>{STATUS_META[s].label}</SelectItem>
-                      ))}  
-                    </SelectContent>
-                  </Select>
-                </TableCell>
                 <TableCell className="text-right" onClick={(e) => e.stopPropagation()}>
                   <Button
                     variant="ghost"
@@ -283,7 +268,7 @@ const AdminContacts = () => {
             ))}
             {filtered.length === 0 && (
               <TableRow>
-                <TableCell colSpan={6} className="py-10 text-center text-muted-foreground">
+                <TableCell colSpan={5} className="py-10 text-center text-muted-foreground">
                   {rows.length === 0 ? "No submissions yet." : "No submissions match your filters."}
                 </TableCell>
               </TableRow>
