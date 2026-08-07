@@ -24,6 +24,10 @@ const SUPABASE_ANON_KEY =
     ? rawKey.trim()
     : 'placeholder-key';
 
+if (import.meta.env.PROD && SUPABASE_ANON_KEY === 'placeholder-key') {
+  throw new Error('Missing or invalid Supabase anon key. Check your VITE_SUPABASE_ANON_KEY environment variable.');
+}
+
 export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
     storage: localStorage,
