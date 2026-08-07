@@ -120,7 +120,7 @@ const AdminContacts = () => {
     if (selected?.id === id) setSelected({ ...selected, status });
   };
 
-  const openDetail = (cconst openDetail = (c: Contact) => {
+  const openDetail = (c: Contact) => {
     setSelected(c);
     setNotesDraft(c.admin_notes ?? "");
   };
