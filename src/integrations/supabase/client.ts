@@ -4,7 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 
 const rawUrl = import.meta.env.VITE_SUPABASE_URL;
-const rawKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const rawKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 const isValidUrl = (url: string | undefined): boolean => {
   if (!url || typeof url !== 'string') return false;
@@ -19,12 +19,12 @@ const isValidUrl = (url: string | undefined): boolean => {
 };
 
 const SUPABASE_URL = isValidUrl(rawUrl) ? rawUrl!.trim() : 'https://placeholder.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY =
+const SUPABASE_ANON_KEY =
   rawKey && typeof rawKey === 'string' && rawKey.trim().length > 0 && rawKey.trim() !== '""'
     ? rawKey.trim()
     : 'placeholder-key';
 
-export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
     storage: localStorage,
     persistSession: true,
