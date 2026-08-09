@@ -15,20 +15,26 @@ const schema = z.object({
   phone: z.string().trim().max(40).optional().or(z.literal("")),
   inquiry_type: z.enum(["corporate", "student", "other"]),
   message: z.string().trim().min(10, "Tell us a bit more (min 10 chars)").max(5000),
+  // Honeypot field - must be empty (bots fill hidden fields)
+  website: z.string().optional(),
 });
 
 type FormState = z.infer<typeof schema>;
 
 const Contact = () => {
-  const [form, setForm] = useState<FormState>({
-    name: "", email: "", phone: "", inquiry_type: "corporate", message: "",
+  const [form, setForm] = useState<FormState & { website?: string }>({
+    name: "", email: "", phone: "", inquiry_type: "corporate", message: "", website: "",
   });
   const [submitting, setSubmitting] = useState(false);
 
-  const update = <K extends keyof FormState>(k: K, v: FormState[K]) => setForm((f) => ({ ...f, [k]: v }));
+  const update = <K extends keyof (FormState & { website?: string })>(k: K, v: (FormState & { website?: string })[K]) => setForm((f) => ({ ...f, [k]: v }));
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Honeypot check: if the hidden field is filled, it's a bot — silently reject
+    if (form.website && form.website.trim().length > 0) {
+      return;
+    }
     const parsed = schema.safeParse(form);
     if (!parsed.success) {
       toast.error(parsed.error.issues[0]?.message ?? "Please check the form");
@@ -48,7 +54,7 @@ const Contact = () => {
       return;
     }
     toast.success("Message received. We'll be in touch shortly.");
-    setForm({ name: "", email: "", phone: "", inquiry_type: "corporate", message: "" });
+    setForm({ name: "", email: "", phone: "", inquiry_type: "corporate", message: "", website: "" });
   };
 
   const wa = buildWhatsAppLink(`Hi A Square — ${form.name || "I"} would like to connect about ${form.inquiry_type}.`);
@@ -68,50 +74,51 @@ const Contact = () => {
       >
         <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
           <form onSubmit={onSubmit} className="glass space-y-8 p-6 sm:p-10">
-            <div className="grid gap-8 sm:grid-cols-2">
-              <div>
-                <Label htmlFor="name" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Full name *</Label>
-                <input id="name" className="lux-field" value={form.name} onChange={(e) => update("name", e.target.value)} maxLength={200} required />
-              </div>
-              <div>
-                <Label htmlFor="email" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Email *</Label>
-                <input id="email" type="email" className="lux-field" value={form.email} onChange={(e) => update("email", e.target.value)} maxLength={320} required />
-              </div>
-            </div>
-            <div className="grid gap-8 sm:grid-cols-2">
-              <div>
-                <Label htmlFor="phone" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Phone</Label>
-                <input id="phone" className="lux-field" value={form.phone} onChange={(e) => update("phone", e.target.value)} maxLength={40} />
-              </div>
-              <div>
-                <Label htmlFor="inquiry_type" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Inquiry type *</Label>
-                <select
-                  id="inquiry_type"
-                  className="lux-field"
-                  value={form.inquiry_type}
-                  onChange={(e) => update("inquiry_type", e.target.value as FormState["inquiry_type"])}
-                >
-                  <option value="corporate">Corporate / Business</option>
-                  <option value="student">Student / Academy</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <Label htmlFor="message" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Message *</Label>
-              <textarea id="message" rows={5} className="lux-field resize-none" value={form.message} onChange={(e) => update("message", e.target.value)} maxLength={5000} required />
-            </div>
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-              <button type="submit" disabled={submitting} className="cta-gold disabled:opacity-60">
-                {submitting ? "Transmitting…" : "Deploy Inquiry"}
-              </button>
-              {wa && (
-                <a href={wa} target="_blank" rel="noopener noreferrer" className="cta-ghost">
-                  <MessageCircle className="h-4 w-4" /> WhatsApp
-                </a>
-              )}
-            </div>
-          </form>
+                      <div className="grid gap-8 sm:grid-cols-2">
+                        <div>
+                          <Label htmlFor="name" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Full name *</Label>
+                          <input id="name" className="lux-field" value={form.name} onChange={(e) => update("name", e.target.value)} maxLength={200} required />
+                        </div>
+                        <div>
+                          <Label htmlFor="email" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Email *</Label>
+                          <input id="email" type="email" className="lux-field" value={form.email} onChange={(e) => update("email", e.target.value)} maxLength={320} required />
+                        </div>
+                      </div>
+                      <div className="grid gap-8 sm:grid-cols-2">
+                        <div>
+                          <Label htmlFor="phone" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Phone</Label>
+                          <input id="phone" className="lux-field" value={form.phone} onChange={(e) => update("phone", e.target.value)} maxLength={40} />
+                        </div>
+                        <div>
+                          <Label htmlFor="inquiry_type" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Inquiry type *</Label>
+                          <select
+                            id="inquiry_type"
+                            className="lux-field"
+                            value={form.inquiry_type}
+                            onChange={(e) => update("inquiry_type", e.target.value as FormState["inquiry_type"])}
+                          >
+                            <option value="corporate">Corporate / Business</option>
+                            <option value="student">Student / Academy</option>
+                            <option value="other">Other</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div>
+                        <Label htmlFor="message" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Message *</Label>
+                        <textarea id="message" rows={5} className="lux-field resize-none" value={form.message} onChange={(e) => update("message", e.target.value)} maxLength={5000} required />
+                      </div>
+                      <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+                        <input type="text" name="website" className="hidden" tabIndex={-1} aria-hidden="true" autocomplete="off" placeholder="Leave this field empty" />
+                        <button type="submit" disabled={submitting} className="cta-gold disabled:opacity-60">
+                          {submitting ? "Transmitting…" : "Deploy Inquiry"}
+                        </button>
+                        {wa && (
+                          <a href={wa} target="_blank" rel="noopener noreferrer" className="cta-ghost">
+                            <MessageCircle className="h-4 w-4" /> WhatsApp
+                          </a>
+                        )}
+                      </div>
+                    </form>
 
           <aside className="space-y-4">
             {site.contact.email && (
