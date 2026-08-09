@@ -1,22 +1,12 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "path";
-import dyadComponentTagger from '@dyad-sh/react-vite-component-tagger';
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import nitro from 'vite-plugin-nitro'
 
-// https://vitejs.dev/config/
-export default defineConfig(() => ({
-  server: {
-    host: "::",
-    port: 8080,
-    hmr: {
-      overlay: false,
-    },
-  },
-  plugins: [dyadComponentTagger(), react()].filter(Boolean),
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
-    dedupe: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime", "@tanstack/react-query", "@tanstack/query-core"],
-  },
-}));
+export default defineConfig({
+  plugins: [
+    react(),
+    nitro({
+      // Add server middleware configuration here
+    })
+  ]
+})
