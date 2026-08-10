@@ -8,6 +8,6 @@ import { createClient } from '@supabase/supabase-js';
  * 4. Use secure connection (https)
  */
 export const supabase = createClient(
-  process.env.VITE_SUPABASE_URL!,
-  process.env.VITE_SUPABASE_ANON_KEY!
+  import.meta.env.VITE_SUPABASE_URL!,
+  import.meta.env.VITE_SUPABASE_ANON_KEY!
 );
