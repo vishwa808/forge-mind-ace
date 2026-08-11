@@ -1,5 +1,6 @@
-import { Outlet, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+"use client";
+
+import { Outlet } from "react-router-dom";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { InteractionFX } from "./InteractionFX";
