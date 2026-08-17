@@ -1,0 +1,1 @@
+<dyad-delete path="src/pages/Admin.tsx"></dyad-delete>
