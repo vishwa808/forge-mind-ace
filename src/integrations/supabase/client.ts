@@ -11,3 +11,59 @@ export const supabase = createClient(
   supabaseUrl || "https://placeholder.supabase.co",
   supabaseAnonKey || "placeholder-key"
 );
+
+// Server-side API wrapper for secure operations
+export const supabaseApi = {
+  async select(table: string, columns = "*", filter?: { key: string; value: string }) {
+    const response = await fetch("/api/supabase", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        table,
+        operation: "select",
+        query: { columns, filter },
+      }),
+    });
+    return response.json();
+  },
+
+  async insert(table: string, data: Record<string, unknown>) {
+    const response = await fetch("/api/supabase", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        table,
+        operation: "insert",
+        data,
+      }),
+    });
+    return response.json();
+  },
+
+  async update(table: string, data: Record<string, unknown>, filter: { key: string; value: string }) {
+    const response = await fetch("/api/supabase", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        table,
+        operation: "update",
+        data,
+        query: { filter },
+      }),
+    });
+    return response.json();
+  },
+
+  async delete(table: string, filter: { key: string; value: string }) {
+    const response = await fetch("/api/supabase", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        table,
+        operation: "delete",
+        query: { filter },
+      }),
+    });
+    return response.json();
+  },
+};
