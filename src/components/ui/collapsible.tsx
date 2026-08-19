@@ -1,18 +1,9 @@
-import * as React from "react";
+import * as CollapsiblePrimitive from "@radix-ui/react-collapsible";
 
-const Collapsible = ({
-  children,
-  className,
-  ...props
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
-  return (
-    <div className={cn("collapsible", className)} {...props}>
-      {children}
-    </div>
-  );
-};
+const Collapsible = CollapsiblePrimitive.Root;
 
-export { Collapsible };
+const CollapsibleTrigger = CollapsiblePrimitive.CollapsibleTrigger;
+
+const CollapsibleContent = CollapsiblePrimitive.CollapsibleContent;
+
+export { Collapsible, CollapsibleTrigger, CollapsibleContent };

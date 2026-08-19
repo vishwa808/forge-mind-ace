@@ -21,13 +21,14 @@ export const Magnetic = ({ children, strength = 0.35, className }: MagneticProps
     const r = el.getBoundingClientRect();
     const dx = e.clientX - (r.left + r.width / 2);
     const dy = e.clientY - (r.top + r.height / 2);
-<dyad-write path="src/components/fx/Magnetic.tsx" description="Continuing the Magnetic component">
-  const dx = e.clientX - (r.left + r.width / 2);
-    const dy = e.clientY - (r.top + r.height / 2);
     x.set(dx * strength);
     y.set(dy * strength);
   };
-  const reset = () => { x.set(0); y.set(0); };
+
+  const reset = () => {
+    x.set(0);
+    y.set(0);
+  };
 
   return (
     <motion.div
@@ -41,3 +42,5 @@ export const Magnetic = ({ children, strength = 0.35, className }: MagneticProps
     </motion.div>
   );
 };
+
+export default Magnetic;

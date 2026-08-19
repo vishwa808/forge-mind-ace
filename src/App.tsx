@@ -17,9 +17,9 @@ function App() {
   return (
     <>
       <HttpsRedirect />
-      <Layout>
-        <Suspense fallback={null}>
-          <Routes>
+      <Suspense fallback={null}>
+        <Routes>
+          <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
@@ -29,11 +29,12 @@ function App() {
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<TermsOfService />} />
             <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
-      </Layout>
+          </Route>
+        </Routes>
+      </Suspense>
     </>
   );
 }
+
 
 export default App;

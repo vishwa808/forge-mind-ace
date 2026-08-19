@@ -1,45 +1,61 @@
 import * as React from "react";
+import { OTPInput, OTPInputContext } from "input-otp";
+import { Dot } from "lucide-react";
 
-const InputOTP = ({
-  value,
-  onChange,
-  length = 6,
-  className,
-  ...props
-}: {
-  value: string;
-  onChange: (value: string) => void;
-  length?: number;
-  className?: string;
-}) => {
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key >= "0" && e.key <= "9") {
-      const index = parseInt(e.target.getAttribute("data-index") || "0");
-      if (index < length - 1) {
-        e.target.setAttribute("data-index", (index + 1).toString());
-        e.target.form.elements[index + 1].focus();
-      }
-    }
-  };
+import { cn } from "@/lib/utils";
+
+const InputOTP = React.forwardRef<React.ElementRef<typeof OTPInput>, React.ComponentPropsWithoutRef<typeof OTPInput>>(
+  ({ className, containerClassName, ...props }, ref) => (
+    <OTPInput
+      ref={ref}
+      containerClassName={cn("flex items-center gap-2 has-[:disabled]:opacity-50", containerClassName)}
+      className={cn("disabled:cursor-not-allowed", className)}
+      {...props}
+    />
+  ),
+);
+InputOTP.displayName = "InputOTP";
+
+const InputOTPGroup = React.forwardRef<React.ElementRef<"div">, React.ComponentPropsWithoutRef<"div">>(
+  ({ className, ...props }, ref) => <div ref={ref} className={cn("flex items-center", className)} {...props} />,
+);
+InputOTPGroup.displayName = "InputOTPGroup";
+
+const InputOTPSlot = React.forwardRef<
+  React.ElementRef<"div">,
+  React.ComponentPropsWithoutRef<"div"> & { index: number }
+>(({ index, className, ...props }, ref) => {
+  const inputOTPContext = React.useContext(OTPInputContext);
+  const { char, hasFakeCaret, isActive } = inputOTPContext.slots[index];
 
   return (
-    <div className={cn("grid grid-cols-6 gap-2", className)} {...props}>
-      {Array.from({ length: length }, (_, i) => (
-        <input
-          key={i}
-          type="text"
-          data-index={i}
-          maxLength={1}
-          value={value[i] || ""}
-          onChange={(e) => {
-            onChange(value.slice(0, i) + e.target.value + value.slice(i + 1));
-          }}
-          onKeyDown={handleKeyDown}
-          className="border border-primary/40 bg-primary/10 text-center rounded-md w-full py-2 font-mono"
-        />
-      ))}
+    <div
+      ref={ref}
+      className={cn(
+        "relative flex h-10 w-10 items-center justify-center border-y border-r border-input text-sm transition-all first:rounded-l-md first:border-l last:rounded-r-md",
+        isActive && "z-10 ring-2 ring-ring ring-offset-background",
+        className,
+      )}
+      {...props}
+    >
+      {char}
+      {hasFakeCaret && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="animate-caret-blink h-4 w-px bg-foreground duration-1000" />
+        </div>
+      )}
     </div>
   );
-};
+});
+InputOTPSlot.displayName = "InputOTPSlot";
 
-export { InputOTP };
+const InputOTPSeparator = React.forwardRef<React.ElementRef<"div">, React.ComponentPropsWithoutRef<"div">>(
+  ({ ...props }, ref) => (
+    <div ref={ref} role="separator" {...props}>
+      <Dot />
+    </div>
+  ),
+);
+InputOTPSeparator.displayName = "InputOTPSeparator";
+
+export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator };
