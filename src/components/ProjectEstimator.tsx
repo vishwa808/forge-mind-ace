@@ -58,7 +58,8 @@ export const ProjectEstimator = () => {
             id="estimator-currency"
             value={currency}
             onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-            className="rounded border border-border bg-surface px-2 py-1 font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+            className="rounded border border-border bg-surface px-2 py-1 font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
+            aria-label="Select currency"
           >
             {Object.keys(CURRENCY_RATES).map((c) => (
               <option key={c} value={c}>{c} ({CURRENCY_RATES[c as CurrencyCode].symbol})</option>

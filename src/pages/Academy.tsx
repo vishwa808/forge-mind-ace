@@ -8,32 +8,6 @@ import { ApplyDialog } from "@/components/ApplyDialog";
 import { SyllabusAccordion } from "@/components/SyllabusAccordion";
 import { SEO } from "@/components/SEO";
 
-const courseSchema = {
-  "@context": "https://schema.org",
-  "@graph": programs.map((p) => ({
-    "@type": "Course",
-    name: p.name,
-    description: p.summary,
-    provider: {
-      "@type": "EducationalOrganization",
-      name: "A Square Innovations Academy",
-      sameAs: "https://asquareinnovations.in/academy",
-    },
-    educationalCredentialAwarded: p.type,
-    hasCourseInstance: {
-      "@type": "CourseInstance",
-      courseMode: p.mode,
-      courseWorkload: p.duration,
-    },
-    offers: {
-      "@type": "Offer",
-      category: p.type,
-      availability: "https://schema.org/InStock",
-      url: "https://asquareinnovations.in/academy",
-    },
-  })),
-};
-
 const Academy = () => {
   const [active, setActive] = useState<{ type: string; name: string } | null>(null);
 
@@ -43,11 +17,6 @@ const Academy = () => {
         title="Academy & Placement Training"
         description="Elite placement preparation, full-stack software development tracks, and live internships in Chennai."
         path="/academy"
-      />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
       />
 
       <Section

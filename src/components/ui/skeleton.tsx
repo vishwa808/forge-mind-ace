@@ -1,7 +1,14 @@
-import { cn } from "@/lib/utils";
+import * as React from "react";
 
-function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("animate-pulse rounded-md bg-muted", className)} {...props} />;
-}
+const Skeleton = ({
+  className,
+  ...props
+}: {
+  className?: string;
+}) => {
+  return (
+    <div className={cn("skeleton h-64 w-full rounded-md bg-surface/40 animate-pulse", className)} {...props} />
+  );
+};
 
 export { Skeleton };

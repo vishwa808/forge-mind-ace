@@ -1,13 +1,4 @@
-import { useScroll, useTransform, motion } from "framer-motion";
-
-/** Slow parallax obsidian backdrop — fixed behind everything. */
-export const ParallaxBackdrop = () => {
-  const { scrollY } = useScroll();
-  const y1 = useTransform(scrollY, [0, 2000], [0, -200]);
-  const y2 = useTransform(scrollY, [0, 2000], [0, -120]);
-  const y3 = useTransform(scrollY, [0, 2000], [0, -60]);
-
-  return (
+return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <motion.div
         style={{ y: y1 }}
