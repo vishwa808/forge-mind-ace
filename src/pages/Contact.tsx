@@ -106,7 +106,7 @@ const Contact = () => {
               <textarea id="message" rows={5} className="lux-field resize-none" value={form.message} onChange={(e) => update("message", e.target.value)} maxLength={5000} required />
             </div>
             <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-              <input type="text" name="website" className="hidden" tabIndex={-1} aria-hidden="true" autocomplete="off" placeholder="Leave this field empty" />
+              <input type="text" name="website" className="hidden" tabIndex={-1} aria-hidden="true" autoComplete="off" placeholder="Leave this field empty" />
               <button type="submit" disabled={submitting} className="cta-gold disabled:opacity-60">
                 {submitting ? "Transmitting…" : "Deploy Inquiry"}
               </button>

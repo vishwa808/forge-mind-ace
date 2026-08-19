@@ -1,62 +1,23 @@
 import * as React from "react";
+import * as SliderPrimitive from "@radix-ui/react-slider";
 
-const Slider = ({
-  min,
-  max,
-  step,
-  value,
-  onValueChange,
-  className,
-  ...props
-}: {
-  min: number;
-  max: number;
-  step: number;
-  value: number;
-  onValueChange: (v: number) => void;
-  className?: string;
-}) => {
-  const [currentValue, setCurrentValue] = React.useState(value);
+import { cn } from "@/lib/utils";
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = parseFloat(e.target.value);
-    setCurrentValue(val);
-    onValueChange(val);
-  };
-
-  const trackStyle = {
-    background: "linear-gradient(to right, hsl(var(--primary)), hsl(var(--primary-glow)))",
-  };
-
-  const thumbStyle = {
-    width: "calc(" + (currentValue - min) / (max - min) * 100 + "%)",
-    height: "1.5rem",
-    width: "1.5rem",
-    borderRadius: "9999px",
-    background: "hsl(var(--primary))",
-    border: "2px solid hsl(var(--background))",
-    boxShadow: "0 0 10px hsl(var(--primary) / 0.5)",
-    transition: "transform 0.2s ease",
-  };
-
-  return (
-    <div className={cn("relative w-full h-2 rounded-md overflow-hidden", className)} {...props}>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={currentValue}
-        onChange={handleChange}
-        className="absolute inset-0 cursor-pointer"
-        style={{ width: "100%" }}
-      />
-      <div
-        className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-6 rounded-full bg-primary shadow-lg"
-        style={thumbStyle}
-      />
-    </div>
-  );
-};
+const Slider = React.forwardRef<
+  React.ElementRef<typeof SliderPrimitive.Root>,
+  React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root>
+>(({ className, ...props }, ref) => (
+  <SliderPrimitive.Root
+    ref={ref}
+    className={cn("relative flex w-full touch-none select-none items-center", className)}
+    {...props}
+  >
+    <SliderPrimitive.Track className="relative h-2 w-full grow overflow-hidden rounded-full bg-secondary">
+      <SliderPrimitive.Range className="absolute h-full bg-primary" />
+    </SliderPrimitive.Track>
+    <SliderPrimitive.Thumb className="block h-5 w-5 rounded-full border-2 border-primary bg-background ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50" />
+  </SliderPrimitive.Root>
+));
+Slider.displayName = SliderPrimitive.Root.displayName;
 
 export { Slider };

@@ -24,7 +24,11 @@ export const Magnetic = ({ children, strength = 0.35, className }: MagneticProps
     x.set(dx * strength);
     y.set(dy * strength);
   };
-  const reset = () => { x.set(0); y.set(0); };
+
+  const reset = () => {
+    x.set(0);
+    y.set(0);
+  };
 
   return (
     <motion.div
@@ -38,3 +42,5 @@ export const Magnetic = ({ children, strength = 0.35, className }: MagneticProps
     </motion.div>
   );
 };
+
+export default Magnetic;
