@@ -12,7 +12,7 @@ export const site = {
 
   // Leave blank until provided. UI hides any field that is empty.
   contact: {
-    email: "asquareinnovationsinfo@gmail.com",
+    email: "asquareinnovationsinfo@gmail.com,hr@asquareinnovation.in",
     phone: "+91 63830 83336",
     whatsapp: "916383083336", // E.164 without "+"
     address: "",
