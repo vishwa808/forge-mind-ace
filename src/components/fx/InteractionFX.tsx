@@ -14,16 +14,19 @@ export const InteractionFX = () => {
   const layerRef = useRef<HTMLDivElement>(null);
 
   const settingsRef = useRef(settings);
-  useEffect(() => { 
-    settingsRef.current = settings; 
+  useEffect(() => {
+    settingsRef.current = settings;
   }, [settings]);
+
+  const spawnTrailRef = useRef<((x: number, y: number, hue?: number) => void) | null>(null);
+  const spawnRippleRef = useRef<((x: number, y: number, big?: boolean) => void) | null>(null);
 
   useEffect(() => {
     if (!settings.enabled) return;
-    
+
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
-    
+
     const fine = window.matchMedia("(pointer: fine)").matches;
     if (!fine) return; // Disable on touch devices
 
@@ -44,14 +47,14 @@ export const InteractionFX = () => {
     const spawnTrail = useCallback((x: number, y: number, hue = 158) => {
       const s = settingsRef.current;
       if (!s.enabled || !layer) return;
-      
+
       const el = document.createElement("span");
       el.className = "fx-trail";
       el.style.left = `${x}px`;
       el.style.top = `${y}px`;
       el.style.setProperty("--fx-hue", String(hue));
       layer.appendChild(el);
-      
+
       // Auto-remove after animation
       setTimeout(() => {
         if (el.parentNode) {
@@ -63,13 +66,13 @@ export const InteractionFX = () => {
     const spawnRipple = useCallback((x: number, y: number, big = false) => {
       const s = settingsRef.current;
       if (!s.enabled || !layer) return;
-      
+
       const el = document.createElement("span");
       el.className = big ? "fx-ripple fx-ripple-lg" : "fx-ripple";
       el.style.left = `${x}px`;
       el.style.top = `${y}px`;
       layer.appendChild(el);
-      
+
       setTimeout(() => {
         if (el.parentNode) {
           el.parentNode.removeChild(el);
@@ -77,31 +80,34 @@ export const InteractionFX = () => {
       }, 950);
     }, []);
 
+    spawnTrailRef.current = spawnTrail;
+    spawnRippleRef.current = spawnRipple;
+
     const onMove = (e: PointerEvent) => {
       mx = e.clientX;
       my = e.clientY;
-      
+
       if (fine && dot) {
         dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
       }
-      
+
       const now = performance.now();
       const interval = dragging ? settingsRef.current.trailDragIntervalMs : settingsRef.current.trailIntervalMs;
-      
+
       if (now - lastTrailAt > interval) {
         lastTrailAt = now;
-        spawnTrail(mx, my, dragging ? 357 : 158);
+        spawnTrailRef.current?.(mx, my, dragging ? 357 : 158);
       }
     };
 
     const onDown = (e: PointerEvent) => {
       dragging = true;
-      spawnRipple(e.clientX, e.clientY, true);
+      spawnRippleRef.current?.(e.clientX, e.clientY, true);
       if (ring) ring.classList.add("fx-ring-active");
     };
 
     const onUp = () => {
-      if (dragging) spawnRipple(mx, my, false);
+      if (dragging) spawnRippleRef.current?.(mx, my, false);
       dragging = false;
       if (ring) ring.classList.remove("fx-ring-active");
     };
@@ -129,10 +135,10 @@ export const InteractionFX = () => {
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
     };
-  }, [settings.enabled, spawnTrail, spawnRipple]);
+  }, [settings.enabled]);
 
   if (!settings.enabled) return null;
-  
+
   return (
     <div ref={layerRef} className="fx-layer" aria-hidden>
       <div ref={ringRef} className="fx-ring" />
