@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite'
-import { nitro } from "nitro/vite"
+import react from '@vitejs/plugin-react-swc'
 
 export default defineConfig({
-  plugins: [nitro()],
+  plugins: [react()],
   server: {
-    // Nitro server configuration
+    // Development server configuration
   }
 })
