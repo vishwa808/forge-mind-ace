@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import React from "react";
 import { cn } from "@/lib/utils";
 
 type LogoSize = "sm" | "md" | "lg";
@@ -23,8 +25,8 @@ export const Logo = ({
   const { width, height } = sizeMap[size];
 
   return (
-    <Link
-      to="/"
+    <a
+      href="/"
       className={cn(
         "group inline-flex items-center gap-4 sm:gap-5",
         "transition-transform duration-300",
@@ -41,7 +43,7 @@ export const Logo = ({
           width,
           height,
           "transition-transform duration-300 group-hover:scale-105"
-        )} />
+        )} loading="lazy" />
       {(!compact && size !== "sm") && (
         <span className={cn(
           "flex flex-col leading-none",
@@ -66,6 +68,6 @@ export const Logo = ({
           </span>
         </span>
       )}
-    </Link>
+    </a>
   );
 };
