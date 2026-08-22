@@ -1,28 +1,55 @@
+"use client";
+
 import { ReactNode, useRef } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 interface MagneticProps {
   children: ReactNode;
   strength?: number;
   className?: string;
+  disabled?: boolean;
 }
 
-/** Wraps any element to add a magnetic cursor pull. */
-export const Magnetic = ({ children, strength = 0.35, className }: MagneticProps) => {
+/**
+ * Magnetic cursor effect with performance optimizations.
+ * Uses spring physics for smooth, natural movement.
+ */
+export const Magnetic = ({ 
+  children, 
+  strength = 0.3, 
+  className,
+  disabled = false 
+}: MagneticProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 200, damping: 18, mass: 0.4 });
-  const sy = useSpring(y, { stiffness: 200, damping: 18, mass: 0.4 });
+
+  // Use spring for smooth, natural movement
+  const springX = useSpring(x, {
+    stiffness: 200,
+    damping: 20,
+    mass: 0.5,
+  });
+
+  const springY = useSpring(y, {
+    stiffness: 200,
+    damping: 20,
+    mass: 0.5,
+  });
 
   const onMove = (e: React.MouseEvent) => {
-    const el = ref.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const dx = e.clientX - (r.left + r.width / 2);
-    const dy = e.clientY - (r.top + r.height / 2);
-    x.set(dx * strength);
-    y.set(dy * strength);
+    if (disabled || !ref.current) return;
+    
+    const rect = ref.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    
+    const deltaX = e.clientX - centerX;
+    const deltaY = e.clientY - centerY;
+    
+    x.set(deltaX * strength);
+    y.set(deltaY * strength);
   };
 
   const reset = () => {
@@ -35,8 +62,15 @@ export const Magnetic = ({ children, strength = 0.35, className }: MagneticProps
       ref={ref}
       onMouseMove={onMove}
       onMouseLeave={reset}
-      style={{ x: sx, y: sy, display: "inline-block" }}
-      className={className}
+      style={{ 
+        x: disabled ? 0 : springX, 
+        y: disabled ? 0 : springY,
+        display: "inline-block",
+        // Performance optimizations
+        willChange: "transform",
+        backfaceVisibility: "hidden",
+      }}
+      className={cn(className)}
     >
       {children}
     </motion.div>

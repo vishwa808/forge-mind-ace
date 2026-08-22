@@ -1,0 +1,142 @@
+"use client";
+
+import { useEffect, useRef, useCallback } from "react";
+import { useFXSettings } from "./FXSettingsContext";
+
+/**
+ * Site-wide interaction FX (cursor dot + ring, trail, ripples).
+ * Optimized with requestAnimationFrame and reduced DOM operations.
+ */
+export const InteractionFX = () => {
+  const { settings } = useFXSettings();
+  const dotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const layerRef = useRef<HTMLDivElement>(null);
+
+  const settingsRef = useRef(settings);
+  useEffect(() => { 
+    settingsRef.current = settings; 
+  }, [settings]);
+
+  useEffect(() => {
+    if (!settings.enabled) return;
+    
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+    
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    if (!fine) return; // Disable on touch devices
+
+    const dot = dotRef.current;
+    const ring = ringRef.current;
+    const layer = layerRef.current;
+
+    if (!dot || !ring || !layer) return;
+
+    let mx = window.innerWidth / 2;
+    let my = window.innerHeight / 2;
+    let rx = mx;
+    let ry = my;
+    let dragging = false;
+    let lastTrailAt = 0;
+    let rafId = 0;
+
+    const spawnTrail = useCallback((x: number, y: number, hue = 158) => {
+      const s = settingsRef.current;
+      if (!s.enabled || !layer) return;
+      
+      const el = document.createElement("span");
+      el.className = "fx-trail";
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      el.style.setProperty("--fx-hue", String(hue));
+      layer.appendChild(el);
+      
+      // Auto-remove after animation
+      setTimeout(() => {
+        if (el.parentNode) {
+          el.parentNode.removeChild(el);
+        }
+      }, settingsRef.current.trailLifetimeMs + 50);
+    }, []);
+
+    const spawnRipple = useCallback((x: number, y: number, big = false) => {
+      const s = settingsRef.current;
+      if (!s.enabled || !layer) return;
+      
+      const el = document.createElement("span");
+      el.className = big ? "fx-ripple fx-ripple-lg" : "fx-ripple";
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      layer.appendChild(el);
+      
+      setTimeout(() => {
+        if (el.parentNode) {
+          el.parentNode.removeChild(el);
+        }
+      }, 950);
+    }, []);
+
+    const onMove = (e: PointerEvent) => {
+      mx = e.clientX;
+      my = e.clientY;
+      
+      if (fine && dot) {
+        dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+      }
+      
+      const now = performance.now();
+      const interval = dragging ? settingsRef.current.trailDragIntervalMs : settingsRef.current.trailIntervalMs;
+      
+      if (now - lastTrailAt > interval) {
+        lastTrailAt = now;
+        spawnTrail(mx, my, dragging ? 357 : 158);
+      }
+    };
+
+    const onDown = (e: PointerEvent) => {
+      dragging = true;
+      spawnRipple(e.clientX, e.clientY, true);
+      if (ring) ring.classList.add("fx-ring-active");
+    };
+
+    const onUp = () => {
+      if (dragging) spawnRipple(mx, my, false);
+      dragging = false;
+      if (ring) ring.classList.remove("fx-ring-active");
+    };
+
+    const tick = () => {
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      if (ring) ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      rafId = requestAnimationFrame(tick);
+    };
+
+    // Event listeners
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+
+    // Start animation loop
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+  }, [settings.enabled, spawnTrail, spawnRipple]);
+
+  if (!settings.enabled) return null;
+  
+  return (
+    <div ref={layerRef} className="fx-layer" aria-hidden>
+      <div ref={ringRef} className="fx-ring" />
+      <div ref={dotRef} className="fx-dot" />
+    </div>
+  );
+};
