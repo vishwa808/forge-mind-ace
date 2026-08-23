@@ -1,1 +1,416 @@
-/* Remove the @layer utilities block and custom animation classes */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   A Square Innovations — Navy Trust (Editorial)
+   Deep navy base, ivory paper text, steel-blue accents.
+   Instrument Serif display + Work Sans body.
+   ============================================================ */
+
+@layer base {
+  :root {
+    --background: 222 60% 15%;
+    --foreground: 214 30% 94%;
+
+    --surface: 218 52% 20%;
+    --surface-elevated: 218 45% 25%;
+
+    --card: 218 52% 20%;
+    --card-foreground: 214 30% 94%;
+
+    --popover: 218 52% 20%;
+    --popover-foreground: 214 30% 94%;
+
+    --primary: 210 45% 43%;
+    --primary-foreground: 214 30% 96%;
+    --primary-glow: 210 55% 60%;
+
+    --secondary: 218 45% 25%;
+    --secondary-foreground: 214 30% 94%;
+
+    --muted: 218 35% 30%;
+    --muted-foreground: 214 25% 78%;
+
+    --accent: 210 45% 43%;
+    --accent-foreground: 214 30% 96%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 218 40% 34%;
+    --input: 218 40% 30%;
+    --ring: 210 55% 60%;
+
+    --radius: 0rem;
+
+    --gold: 210 45% 43%;
+    --gold-soft: 210 55% 60%;
+
+    --gradient-hero:
+      radial-gradient(ellipse at 20% 10%, hsl(210 55% 45% / 0.14), transparent 55%),
+      radial-gradient(ellipse at 80% 90%, hsl(210 45% 55% / 0.08), transparent 60%),
+      radial-gradient(ellipse at 50% 50%, hsl(222 55% 12%), hsl(222 60% 15%) 70%);
+    --gradient-primary: linear-gradient(135deg, hsl(210 45% 43%), hsl(210 55% 60%));
+    --gradient-gold-line: linear-gradient(90deg, transparent, hsl(210 55% 60% / 0.85), transparent);
+
+    --shadow-glow: 0 0 40px hsl(210 55% 55% / 0.28);
+    --shadow-elegant: 0 30px 80px -30px hsl(222 60% 4% / 0.9);
+
+    --sidebar-background: 222 60% 15%;
+    --sidebar-foreground: 214 30% 94%;
+    --sidebar-primary: 210 45% 43%;
+    --sidebar-primary-foreground: 214 30% 96%;
+    --sidebar-accent: 218 45% 25%;
+    --sidebar-accent-foreground: 214 30% 94%;
+    --sidebar-border: 218 40% 34%;
+    --sidebar-ring: 210 55% 60%;
+
+    --fx-hue: 210;
+  }
+
+  .dark { color-scheme: dark; }
+
+  /* ============================================================
+     Ivory & Steel — light editorial counterpart.
+     Ivory paper background, ink text, steel-blue accent.
+     ============================================================ */
+  .light {
+    color-scheme: light;
+
+    --background: 214 30% 94%;
+    --foreground: 222 60% 12%;
+
+    --surface: 214 25% 90%;
+    --surface-elevated: 0 0% 100%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 60% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 60% 12%;
+
+    --primary: 218 45% 28%;
+    --primary-foreground: 214 30% 96%;
+    --primary-glow: 210 55% 45%;
+
+    --secondary: 214 25% 88%;
+    --secondary-foreground: 222 60% 12%;
+
+    --muted: 214 22% 86%;
+    --muted-foreground: 218 25% 35%;
+
+    --accent: 218 45% 28%;
+    --accent-foreground: 214 30% 96%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 218 30% 72%;
+    --input: 218 25% 80%;
+    --ring: 218 45% 28%;
+
+    --gold: 218 45% 28%;
+    --gold-soft: 210 55% 45%;
+
+    --gradient-hero:
+      radial-gradient(ellipse at 20% 10%, hsl(210 55% 60% / 0.12), transparent 55%),
+      radial-gradient(ellipse at 80% 90%, hsl(218 30% 70% / 0.18), transparent 60%),
+      radial-gradient(ellipse at 50% 50%, hsl(214 30% 96%), hsl(214 30% 92%) 70%);
+    --gradient-primary: linear-gradient(135deg, hsl(218 45% 28%), hsl(210 55% 45%));
+    --gradient-gold-line: linear-gradient(90deg, transparent, hsl(218 45% 28% / 0.7), transparent);
+
+    --shadow-glow: 0 0 40px hsl(210 55% 40% / 0.20);
+    --shadow-elegant: 0 30px 60px -30px hsl(222 60% 12% / 0.25);
+
+    --sidebar-background: 214 30% 94%;
+    --sidebar-foreground: 222 60% 12%;
+    --sidebar-primary: 218 45% 28%;
+    --sidebar-primary-foreground: 214 30% 96%;
+    --sidebar-accent: 214 25% 88%;
+    --sidebar-accent-foreground: 222 60% 12%;
+    --sidebar-border: 218 30% 72%;
+    --sidebar-ring: 218 45% 28%;
+
+    --fx-hue: 210;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Work Sans', system-ui, sans-serif;
+    letter-spacing: 0.005em;
+    background-image: var(--gradient-hero);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Instrument Serif', 'Work Sans', serif;
+    @apply tracking-tight;
+    letter-spacing: -0.005em;
+    font-weight: 400;
+  }
+
+  .uppercase-wide { letter-spacing: 0.22em; text-transform: uppercase; }
+
+  ::selection { background: hsl(var(--primary) / 0.4); color: hsl(var(--background)); }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Glass surface — bespoke 0px corners. Opaque-ish to avoid expensive backdrop-blur per frame. */
+  .glass {
+    background: linear-gradient(180deg, hsl(218 50% 22% / 0.92), hsl(222 60% 14% / 0.95));
+    border: 1px solid hsl(218 40% 34% / 0.7);
+    border-radius: 0;
+  }
+
+  .glass-strong {
+    background: linear-gradient(180deg, hsl(218 50% 24% / 0.96), hsl(222 60% 14% / 0.98));
+    border: 1px solid hsl(218 40% 40% / 0.8);
+  }
+
+  .gold-line {
+    height: 1px;
+    background: var(--gradient-gold-line);
+  }
+
+  .chip {
+    @apply inline-flex items-center px-3 py-1 text-[11px] font-medium uppercase-wide;
+    border: 1px solid hsl(var(--primary) / 0.4);
+    color: hsl(var(--primary));
+    background: hsl(var(--primary) / 0.04);
+    border-radius: 0;
+  }
+
+  /* Legacy aliases — map old utility classes to new luxury system */
+  .glow-card { @apply glass relative p-6 transition-colors duration-300; }
+  .glow-card:hover { border-color: hsl(var(--primary) / 0.6); box-shadow: var(--shadow-glow); }
+  .cta-glow { transition: box-shadow .3s ease, transform .15s ease; }
+  .cta-glow:hover { box-shadow: 0 0 28px hsl(var(--primary) / 0.5); }
+  .hover-lift { transition: transform .25s ease; }
+  .hover-lift:hover { transform: translateY(-3px); }
+  .story-link { @apply relative inline-block; }
+
+  /* Laser-edge card: a 1px gold border that follows the cursor like a laser scanner. */
+  .laser-card {
+    position: relative;
+    border-radius: 0;
+    isolation: isolate;
+  }
+  .laser-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: 0;
+    background: radial-gradient(
+      180px circle at var(--mx, 50%) var(--my, 50%),
+      hsl(var(--primary) / 0.95),
+      hsl(var(--primary) / 0.15) 35%,
+      transparent 60%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity .35s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .laser-card:hover::before { opacity: 1; }
+  .laser-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      hsl(var(--primary) / 0.10),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity .35s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .laser-card:hover::after { opacity: 1; }
+
+  /* Minimalist luxury input: transparent w/ themed bottom border only */
+  .lux-field {
+    @apply block w-full bg-transparent px-0 py-3 text-base text-foreground placeholder:text-muted-foreground/60 focus:outline-none;
+    border: 0;
+    border-bottom: 1px solid hsl(var(--border));
+    border-radius: 0;
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  .lux-field:focus {
+    border-bottom-color: hsl(var(--primary));
+    box-shadow: 0 1px 0 0 hsl(var(--primary));
+  }
+
+  /* Light-mode overrides for glass + scanline + trail-blend */
+  .light .glass {
+    background: linear-gradient(180deg, hsl(0 0% 100% / 0.95), hsl(214 25% 96% / 0.95));
+    border-color: hsl(218 30% 72% / 0.7);
+    box-shadow: 0 10px 30px -20px hsl(222 60% 12% / 0.18);
+  }
+  .light .glass-strong {
+    background: linear-gradient(180deg, hsl(0 0% 100% / 0.98), hsl(214 25% 96% / 0.98));
+    border-color: hsl(218 30% 65% / 0.8);
+  }
+  .light .scanline { background: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, hsl(30 20% 10% / 0.025) 3px, hsl(30 20% 10% / 0.025) 4px); }
+  .light .fx-trail { mix-blend-mode: multiply; }
+  .light .fx-dot { mix-blend-mode: multiply; }
+  .light ::selection { background: hsl(var(--primary) / 0.25); color: hsl(var(--foreground)); }
+
+  .cta-gold {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .9rem 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: .78rem;
+    color: hsl(var(--primary-foreground));
+    background: hsl(var(--primary));
+    border: 1px solid hsl(var(--primary));
+    border-radius: 0;
+    transition: box-shadow .3s ease, background .3s ease, transform .15s ease;
+  }
+  .cta-gold:hover { box-shadow: 0 0 28px hsl(var(--primary) / 0.55); background: hsl(var(--primary-glow)); }
+
+  .cta-ghost {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .9rem 1.6rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: .78rem;
+    color: hsl(var(--foreground));
+    background: transparent;
+    border: 1px solid hsl(var(--primary) / 0.65);
+    border-radius: 0;
+    transition: border-color .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+  }
+  .cta-ghost:hover { border-color: hsl(var(--primary-glow)); background: hsl(var(--primary) / 0.14); color: hsl(var(--primary-glow)); box-shadow: 0 0 18px hsl(var(--primary) / 0.25); }
+}
+
+@layer utilities {
+  .animate-float { animation: float 8s ease-in-out infinite; }
+  .scanline {
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 3px,
+      hsl(0 0% 100% / 0.015) 3px,
+      hsl(0 0% 100% / 0.015) 4px
+    );
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ============================================================
+   Site-wide Interaction FX (kept from prior)
+   ============================================================ */
+@layer utilities {
+  .fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
+  @media (pointer: coarse) { .fx-dot, .fx-ring { display: none; } }
+
+  .fx-dot {
+    position: absolute; top: 0; left: 0; width: 6px; height: 6px;
+    margin: -3px 0 0 -3px; border-radius: 9999px;
+    background: hsl(var(--primary));
+    box-shadow: 0 0 14px hsl(var(--primary) / 0.9);
+    transition: opacity .25s ease;
+    will-change: transform; mix-blend-mode: screen;
+  }
+  .fx-ring {
+    position: absolute; top: 0; left: 0; width: 34px; height: 34px;
+    margin: -17px 0 0 -17px; border-radius: 9999px;
+    border: 1px solid hsl(var(--primary) / 0.55);
+    transition: opacity .25s ease, width .25s ease, height .25s ease;
+    will-change: transform;
+  }
+  .fx-ring.fx-ring-active {
+    width: 56px; height: 56px; margin: -28px 0 0 -28px;
+    border-color: hsl(var(--primary) / 0.9);
+  }
+
+  .fx-trail {
+    position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px;
+    border-radius: 9999px;
+    background: radial-gradient(circle,
+      hsl(var(--fx-hue, 46) 70% 55% / 0.9) 0%,
+      hsl(var(--fx-hue, 46) 70% 55% / 0) 70%);
+    animation: fx-trail-fade var(--fx-trail-lifetime, 700ms) ease-out forwards;
+    mix-blend-mode: screen;
+  }
+
+  .fx-ripple {
+    position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+    border-radius: 9999px;
+    border: 1px solid hsl(var(--primary) / 0.7);
+    animation: fx-ripple 0.7s cubic-bezier(.2,.8,.2,1) forwards;
+    --fx-ripple-target: var(--fx-ripple-size, 160px);
+  }
+  .fx-ripple-lg {
+    border-color: hsl(var(--primary) / 0.85);
+    animation-duration: 0.9s;
+    --fx-ripple-target: var(--fx-ripple-size-lg, 260px);
+  }
+}
+
+@keyframes fx-trail-fade {
+  0%   { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0;   transform: scale(0.2); }
+}
+@keyframes fx-ripple {
+  0% { width: 14px; height: 14px; margin: -7px 0 0 -7px; opacity: 0.9; }
+  100% {
+    width: var(--fx-ripple-target, 160px);
+    height: var(--fx-ripple-target, 160px);
+    margin: calc(var(--fx-ripple-target, 160px) / -2) 0 0 calc(var(--fx-ripple-target, 160px) / -2);
+    opacity: 0;
+  }
+}
+
+input, textarea, select { cursor: text; }
+button, a, [role="button"] { cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-layer, .fx-dot, .fx-ring, .fx-trail, .fx-ripple { display: none !important; }
+}
