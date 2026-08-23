@@ -48,7 +48,7 @@ export const SiteHeader = () => {
         <div className="flex items-center justify-between px-4 sm:px-6">
           <Logo size={scrolled ? "sm" : "md"} />
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
             {links.map((l) => (
               <NavLink
                 key={l.to}
@@ -66,7 +66,7 @@ export const SiteHeader = () => {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-3 lg:flex">
             <div
               className="flex items-center gap-2 border border-border/60 px-2.5 py-1.5"
               role="img"
@@ -85,7 +85,7 @@ export const SiteHeader = () => {
             </Magnetic>
           </div>
 
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             <ModeToggle />
             <span
               className="inline-flex h-10 w-10 items-center justify-center border border-border/60"
@@ -106,7 +106,7 @@ export const SiteHeader = () => {
         </div>
 
         {open && (
-          <div className="mt-2 border-t border-border/60 md:hidden">
+          <div className="mt-2 border-t border-border/60 lg:hidden">
             <nav className="flex flex-col gap-1 px-4 py-3" aria-label="Mobile">
               {links.map((l) => (
                 <NavLink
