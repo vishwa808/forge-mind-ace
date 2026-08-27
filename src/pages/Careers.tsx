@@ -4,7 +4,7 @@ import { Section } from "@/components/Section";
 import { LaserCard } from "@/components/fx/LaserCard";
 import { Magnetic } from "@/components/fx/Magnetic";
 import { Reveal } from "@/components/fx/Reveal";
-import { supabase } from "@/integrations/supabase/client";
+import { supabaseApi } from "@/integrations/supabase/client";
 import { Briefcase, MapPin, Mail } from "lucide-react";
 import { SEO } from "@/components/SEO";
 
@@ -29,16 +29,16 @@ const Careers = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    supabase
-      .from("careers_open_roles")
-      .select("id,title,department,location,employment_type,description,apply_email")
-      .eq("active", true)
-      .order("created_at", { ascending: false })
-      .then(({ data }) => {
-        setRoles((data as OpenRole[]) ?? []);
-        setLoading(false);
-      });
-  }, []);
+      supabaseApi
+        .select("careers_open_roles", {
+          columns: "id,title,department,location,employment_type,description,apply_email",
+          filter: { key: "active", value: "true" },
+        })
+        .then(({ data }) => {
+          setRoles((data as OpenRole[]) ?? []);
+          setLoading(false);
+        });
+    }, []);
 
   return (
     <>

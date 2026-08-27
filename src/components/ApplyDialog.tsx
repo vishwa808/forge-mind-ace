@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { supabaseApi } from "@/integrations/supabase/client";
 
 const schema = z.object({
   full_name: z.string().trim().min(1, "Full name is required").max(200),
@@ -39,16 +39,16 @@ export const ApplyDialog = ({ open, onOpenChange, programType, programName }: Ap
     const parsed = schema.safeParse(form);
     if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Check the form"); return; }
     setSubmitting(true);
-    const { error } = await supabase.from("program_applications").insert({
-      program_type: programType,
-      program_name: programName,
-      full_name: parsed.data.full_name,
-      email: parsed.data.email,
-      phone: parsed.data.phone || null,
-      education: parsed.data.education || null,
-      experience: parsed.data.experience || null,
-      motivation: parsed.data.motivation,
-    });
+    const { error } = await supabaseApi.insert("program_applications", {
+          program_type: programType,
+          program_name: programName,
+          full_name: parsed.data.full_name,
+          email: parsed.data.email,
+          phone: parsed.data.phone || null,
+          education: parsed.data.education || null,
+          experience: parsed.data.experience || null,
+          motivation: parsed.data.motivation,
+        });
     setSubmitting(false);
     if (error) { toast.error("Could not submit. Please try again."); return; }
     toast.success("Application received. We'll review and respond shortly.");

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { Section } from "@/components/Section";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { supabaseApi } from "@/integrations/supabase/client";
 import { site, buildWhatsAppLink } from "@/lib/site";
 import { Socials } from "@/components/Socials";
 import { SEO } from "@/components/SEO";
@@ -39,13 +39,13 @@ const Contact = () => {
       return;
     }
     setSubmitting(true);
-    const { error } = await supabase.from("contact_submissions").insert({
-      name: parsed.data.name,
-      email: parsed.data.email,
-      phone: parsed.data.phone || null,
-      inquiry_type: parsed.data.inquiry_type,
-      message: parsed.data.message,
-    });
+    const { error } = await supabaseApi.insert("contact_submissions", {
+          name: parsed.data.name,
+          email: parsed.data.email,
+          phone: parsed.data.phone || null,
+          inquiry_type: parsed.data.inquiry_type,
+          message: parsed.data.message,
+        });
     setSubmitting(false);
     if (error) {
       toast.error("Could not send. Please try again.");
