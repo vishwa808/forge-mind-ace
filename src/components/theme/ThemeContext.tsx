@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { readString, writeString } from "@/lib/safeStorage";
 
 export type ColorMode = "light" | "dark";
 const MODE_KEY = "color-mode-v2";
@@ -13,10 +14,8 @@ type Ctx = {
 const ThemeContext = createContext<Ctx | null>(null);
 
 const getInitial = (): ColorMode => {
-  try {
-    const v = localStorage.getItem(MODE_KEY) as ColorMode | null;
-    if (v === "light" || v === "dark") return v;
-  } catch { /* noop */ }
+  const v = readString(MODE_KEY, ["light", "dark"]);
+  if (v === "light" || v === "dark") return v;
   return "dark";
 };
 
@@ -33,7 +32,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 
   const setMode = (m: ColorMode) => {
     setModeState(m);
-    try { localStorage.setItem(MODE_KEY, m); } catch { /* noop */ }
+    writeString(MODE_KEY, m);
   };
   const toggleMode = () => setMode(mode === "dark" ? "light" : "dark");
 

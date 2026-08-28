@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Globe } from "lucide-react";
+import { readString, writeString } from "@/lib/safeStorage";
 
 export const CURRENCIES = [
   { code: "USD", symbol: "$", label: "USD ($)" },
@@ -18,12 +19,10 @@ export const RegionSelector = () => {
   const [timeZone, setTimeZone] = useState("UTC");
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(CURRENCY_STORAGE_KEY) as CurrencyCode;
-      if (saved && CURRENCIES.some((c) => c.code === saved)) {
-        setCurrency(saved);
-      }
-    } catch { /* noop */ }
+    const saved = readString(CURRENCY_STORAGE_KEY, CURRENCIES.map((c) => c.code));
+    if (saved) {
+      setCurrency(saved as CurrencyCode);
+    }
 
     try {
       setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC");
@@ -32,9 +31,7 @@ export const RegionSelector = () => {
 
   const handleCurrencyChange = (c: CurrencyCode) => {
     setCurrency(c);
-    try {
-      localStorage.setItem(CURRENCY_STORAGE_KEY, c);
-    } catch { /* noop */ }
+    writeString(CURRENCY_STORAGE_KEY, c);
   };
 
   return (

@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { supabaseApi } from "@/integrations/supabase/client";
+import { apiPost, ApiError, isOffline } from "@/lib/api";
 
 const schema = z.object({
   full_name: z.string().trim().min(1, "Full name is required").max(200),
@@ -39,21 +39,37 @@ export const ApplyDialog = ({ open, onOpenChange, programType, programName }: Ap
     const parsed = schema.safeParse(form);
     if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Check the form"); return; }
     setSubmitting(true);
-    const { error } = await supabaseApi.insert("program_applications", {
-          program_type: programType,
-          program_name: programName,
-          full_name: parsed.data.full_name,
-          email: parsed.data.email,
-          phone: parsed.data.phone || null,
-          education: parsed.data.education || null,
-          experience: parsed.data.experience || null,
-          motivation: parsed.data.motivation,
-        });
-    setSubmitting(false);
-    if (error) { toast.error("Could not submit. Please try again."); return; }
-    toast.success("Application received. We'll review and respond shortly.");
-    setForm({ full_name: "", email: "", phone: "", education: "", experience: "", motivation: "" });
-    onOpenChange(false);
+    try {
+      await apiPost("/api/apply", {
+        program_type: programType,
+        program_name: programName,
+        full_name: parsed.data.full_name,
+        email: parsed.data.email,
+        phone: parsed.data.phone || null,
+        education: parsed.data.education || null,
+        experience: parsed.data.experience || null,
+        motivation: parsed.data.motivation,
+      });
+      toast.success("Application received. We'll review and respond shortly.");
+      setForm({ full_name: "", email: "", phone: "", education: "", experience: "", motivation: "" });
+      onOpenChange(false);
+    } catch (error) {
+      if (error instanceof ApiError) {
+        if (error.isNetworkError) {
+          toast.error("Network error. Please check your connection and try again.");
+        } else if (error.isTimeout) {
+          toast.error("Request timed out. Please try again.");
+        } else if (error.status === 400) {
+          toast.error("Could not submit. Please check the form and try again.");
+        } else {
+          toast.error("Could not submit. Please try again.");
+        }
+      } else {
+        toast.error("Could not submit. Please try again.");
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -98,7 +114,7 @@ export const ApplyDialog = ({ open, onOpenChange, programType, programName }: Ap
 
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>Cancel</Button>
-            <Button type="submit" disabled={submitting} className="cta-glow bg-primary text-primary-foreground hover:bg-primary/90">
+            <Button type="submit" disabled={submitting || isOffline()} className="cta-glow bg-primary text-primary-foreground hover:bg-primary/90">
               {submitting ? "Submitting…" : "Submit application"}
             </Button>
           </DialogFooter>

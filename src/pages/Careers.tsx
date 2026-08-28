@@ -7,6 +7,8 @@ import { Reveal } from "@/components/fx/Reveal";
 import { supabaseApi } from "@/integrations/supabase/client";
 import { Briefcase, MapPin, Mail } from "lucide-react";
 import { SEO } from "@/components/SEO";
+import { ApiError, isOffline } from "@/lib/api";
+import { toast } from "sonner";
 
 interface OpenRole {
   id: string;
@@ -27,18 +29,35 @@ const pillars = [
 const Careers = () => {
   const [roles, setRoles] = useState<OpenRole[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-      supabaseApi
-        .select("careers_open_roles", {
+    const fetchRoles = async () => {
+      try {
+        const { data, error } = await supabaseApi.select("careers_open_roles", {
           columns: "id,title,department,location,employment_type,description,apply_email",
           filter: { key: "active", value: "true" },
-        })
-        .then(({ data }) => {
-          setRoles((data as OpenRole[]) ?? []);
-          setLoading(false);
         });
-    }, []);
+        if (error) {
+          console.error("Error fetching roles:", error);
+          setError("Failed to load open roles. Please try again later.");
+        } else {
+          setRoles((data as OpenRole[]) ?? []);
+        }
+      } catch (err) {
+        console.error("Unexpected error fetching roles:", err);
+        if (err instanceof ApiError && err.isNetworkError) {
+          setError("Network error. Please check your connection and try again.");
+        } else {
+          setError("Failed to load open roles. Please try again later.");
+        }
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchRoles();
+  }, []);
 
   return (
     <>
@@ -69,6 +88,15 @@ const Careers = () => {
       <Section eyebrow="Open Roles" title={<>Join the <span className="gradient-text">core team.</span></>}>
         {loading ? (
           <p className="text-center text-muted-foreground">Loading…</p>
+        ) : error ? (
+          <LaserCard className="mx-auto max-w-xl text-center">
+            <Briefcase className="mx-auto h-8 w-8 text-primary" />
+            <h3 className="mt-4 text-lg font-semibold">Unable to load roles</h3>
+            <p className="mt-2 text-sm text-muted-foreground">{error}</p>
+            <div className="mt-6 flex justify-center">
+              <Magnetic><Link to="/contact" className="cta-ghost">Open a Channel</Link></Magnetic>
+            </div>
+          </LaserCard>
         ) : roles.length === 0 ? (
           <LaserCard className="mx-auto max-w-xl text-center">
             <Briefcase className="mx-auto h-8 w-8 text-primary" />

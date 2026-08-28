@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, ReactNode } from "react";
+import { readStorage, writeStorage, isValidFXSettings } from "@/lib/safeStorage";
 
 export type FXSettings = {
   enabled: boolean;
@@ -38,17 +39,15 @@ const FXContext = createContext<Ctx | null>(null);
 
 export const FXSettingsProvider = ({ children }: { children: ReactNode }) => {
   const [settings, setSettings] = useState<FXSettings>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return DEFAULT_FX;
-      return { ...DEFAULT_FX, ...JSON.parse(raw) };
-    } catch {
-      return DEFAULT_FX;
+    const stored = readStorage<FXSettings>(STORAGE_KEY, isValidFXSettings);
+    if (stored) {
+      return { ...DEFAULT_FX, ...stored };
     }
+    return DEFAULT_FX;
   });
 
   useEffect(() => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(settings)); } catch { /* ignore */ }
+    writeStorage(STORAGE_KEY, settings);
     // Expose values to CSS as variables for live updates (reveal duration, ripple sizes).
     const root = document.documentElement;
     root.style.setProperty("--fx-reveal-duration", `${settings.revealDurationMs}ms`);

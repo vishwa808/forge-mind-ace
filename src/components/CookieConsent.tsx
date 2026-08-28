@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ShieldCheck, Cookie, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { readStorage, writeStorage, isValidCookieConsent } from "@/lib/safeStorage";
 
 const COOKIE_STORAGE_KEY = "asquare_cookie_consent_v1";
 
@@ -11,32 +12,25 @@ export const CookieConsent = () => {
   const [marketing, setMarketing] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(COOKIE_STORAGE_KEY);
-      if (!saved) setVisible(true);
-    } catch {
-      setVisible(true);
-    }
+    const saved = readStorage<{ essential: boolean; analytics: boolean; marketing: boolean; timestamp: number }>(COOKIE_STORAGE_KEY, isValidCookieConsent);
+    if (!saved) setVisible(true);
   }, []);
 
   const acceptAll = () => {
-    try {
-      localStorage.setItem(COOKIE_STORAGE_KEY, JSON.stringify({ essential: true, analytics: true, marketing: true, timestamp: Date.now() }));
-    } catch { /* noop */ }
+    const consent = { essential: true, analytics: true, marketing: true, timestamp: Date.now() };
+    writeStorage(COOKIE_STORAGE_KEY, consent);
     setVisible(false);
   };
 
   const acceptNecessary = () => {
-    try {
-      localStorage.setItem(COOKIE_STORAGE_KEY, JSON.stringify({ essential: true, analytics: false, marketing: false, timestamp: Date.now() }));
-    } catch { /* noop */ }
+    const consent = { essential: true, analytics: false, marketing: false, timestamp: Date.now() };
+    writeStorage(COOKIE_STORAGE_KEY, consent);
     setVisible(false);
   };
 
   const saveCustom = () => {
-    try {
-      localStorage.setItem(COOKIE_STORAGE_KEY, JSON.stringify({ essential: true, analytics, marketing, timestamp: Date.now() }));
-    } catch { /* noop */ }
+    const consent = { essential: true, analytics, marketing, timestamp: Date.now() };
+    writeStorage(COOKIE_STORAGE_KEY, consent);
     setVisible(false);
   };
 

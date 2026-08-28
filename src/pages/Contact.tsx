@@ -3,7 +3,7 @@ import { z } from "zod";
 import { Section } from "@/components/Section";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { supabaseApi } from "@/integrations/supabase/client";
+import { apiPost, ApiError, isOffline } from "@/lib/api";
 import { site, buildWhatsAppLink } from "@/lib/site";
 import { Socials } from "@/components/Socials";
 import { SEO } from "@/components/SEO";
@@ -30,29 +30,40 @@ const Contact = () => {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (form.website && form.website.trim().length > 0) {
-      return;
-    }
     const parsed = schema.safeParse(form);
     if (!parsed.success) {
       toast.error(parsed.error.issues[0]?.message ?? "Please check the form");
       return;
     }
     setSubmitting(true);
-    const { error } = await supabaseApi.insert("contact_submissions", {
-          name: parsed.data.name,
-          email: parsed.data.email,
-          phone: parsed.data.phone || null,
-          inquiry_type: parsed.data.inquiry_type,
-          message: parsed.data.message,
-        });
-    setSubmitting(false);
-    if (error) {
-      toast.error("Could not send. Please try again.");
-      return;
+    try {
+      await apiPost("/api/contact", {
+        name: parsed.data.name,
+        email: parsed.data.email,
+        phone: parsed.data.phone || null,
+        inquiry_type: parsed.data.inquiry_type,
+        message: parsed.data.message,
+        website: parsed.data.website || "",
+      });
+      toast.success("Message received. We'll be in touch shortly.");
+      setForm({ name: "", email: "", phone: "", inquiry_type: "corporate", message: "", website: "" });
+    } catch (error) {
+      if (error instanceof ApiError) {
+        if (error.isNetworkError) {
+          toast.error("Network error. Please check your connection and try again.");
+        } else if (error.isTimeout) {
+          toast.error("Request timed out. Please try again.");
+        } else if (error.status === 400) {
+          toast.error("Could not send. Please check the form and try again.");
+        } else {
+          toast.error("Could not send. Please try again.");
+        }
+      } else {
+        toast.error("Could not send. Please try again.");
+      }
+    } finally {
+      setSubmitting(false);
     }
-    toast.success("Message received. We'll be in touch shortly.");
-    setForm({ name: "", email: "", phone: "", inquiry_type: "corporate", message: "", website: "" });
   };
 
   const wa = buildWhatsAppLink(`Hi A Square — ${form.name || "I"} would like to connect about ${form.inquiry_type}.`);
@@ -107,7 +118,7 @@ const Contact = () => {
             </div>
             <div className="flex flex-col gap-3 pt-2 sm:flex-row">
               <input type="text" name="website" className="hidden" tabIndex={-1} aria-hidden="true" autoComplete="off" placeholder="Leave this field empty" />
-              <button type="submit" disabled={submitting} className="cta-gold disabled:opacity-60">
+              <button type="submit" disabled={submitting || isOffline()} className="cta-gold disabled:opacity-60">
                 {submitting ? "Transmitting…" : "Deploy Inquiry"}
               </button>
               {wa && (
