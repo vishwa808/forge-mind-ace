@@ -1,8 +1,12 @@
-/**
- * Server-side API wrapper for Supabase operations.
- * This module uses the secure `/api/supabase` endpoint which runs on the server,
- * keeping Supabase credentials safe from client-side exposure.
- */
+/** 
+ * Server-side API wrapper for Supabase operations. 
+ * This module uses the secure /api/supabase endpoint which runs on the server, 
+ * keeping Supabase credentials safe from client-side exposure. 
+ * 
+ * The wrapper now includes JWT authentication - requests must include a valid 
+ * Bearer token from a Supabase-authenticated user. 
+ * Row-level security (RLS) policies will be enforced based on the authenticated user. 
+ */ 
 
 export interface SupabaseApiConfig {
   baseUrl?: string;
@@ -37,9 +41,15 @@ export interface SupabaseResponse<T = any> {
 
 export class SupabaseApi {
   private baseUrl: string;
+  private authToken: string | null = null;
 
   constructor(config: SupabaseApiConfig = {}) {
     this.baseUrl = config.baseUrl || "/api/supabase";
+  }
+
+  /** Set the JWT auth token from a Supabase-authenticated user */
+  setAuthToken(token: string | null) {
+    this.authToken = token;
   }
 
   async select<T = any>(
@@ -48,7 +58,10 @@ export class SupabaseApi {
   ): Promise<SupabaseResponse<T[]>> {
     const response = await fetch(this.baseUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(this.authToken ? { Authorization: `Bearer ${this.authToken}` } : {}),
+      },
       body: JSON.stringify({
         table,
         operation: "select",
@@ -72,7 +85,10 @@ export class SupabaseApi {
   ): Promise<SupabaseResponse<T[]>> {
     const response = await fetch(this.baseUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(this.authToken ? { Authorization: `Bearer ${this.authToken}` } : {}),
+      },
       body: JSON.stringify({
         table,
         operation: "insert",
@@ -94,7 +110,10 @@ export class SupabaseApi {
   ): Promise<SupabaseResponse<T[]>> {
     const response = await fetch(this.baseUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(this.authToken ? { Authorization: `Bearer ${this.authToken}` } : {}),
+      },
       body: JSON.stringify({
         table,
         operation: "update",
@@ -116,7 +135,10 @@ export class SupabaseApi {
   ): Promise<SupabaseResponse<T[]>> {
     const response = await fetch(this.baseUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(this.authToken ? { Authorization: `Bearer ${this.authToken}` } : {}),
+      },
       body: JSON.stringify({
         table,
         operation: "delete",
