@@ -5,7 +5,7 @@ import { LaserCard } from "@/components/fx/LaserCard";
 import { Magnetic } from "@/components/fx/Magnetic";
 import { Reveal } from "@/components/fx/Reveal";
 import { supabase } from "@/integrations/supabase/client";
-import { Briefcase, MapPin, Mail } from "lucide-react";
+import { Briefcase, MapPin, Mail, ChevronDown } from "lucide-react";
 import { SEO } from "@/components/SEO";
 
 interface OpenRole {
@@ -27,6 +27,7 @@ const pillars = [
 const Careers = () => {
   const [roles, setRoles] = useState<OpenRole[]>([]);
   const [loading, setLoading] = useState(true);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   useEffect(() => {
     supabase
@@ -82,33 +83,58 @@ const Careers = () => {
           </LaserCard>
         ) : (
           <div className="space-y-4">
-            {roles.map((r, i) => (
-              <Reveal key={r.id} mode="rise" delay={i * 0.05}>
-                <LaserCard>
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <h3 className="text-lg font-semibold">{r.title}</h3>
-                      <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-                        {r.department && <span>{r.department}</span>}
-                        {r.location && <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" />{r.location}</span>}
-                        {r.employment_type && <span>{r.employment_type}</span>}
+            {roles.map((r, i) => {
+              const expanded = expandedId === r.id;
+              return (
+                <Reveal key={r.id} mode="rise" delay={Math.min(i, 5) * 0.05}>
+                  <LaserCard className="jd-card group">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div>
+                        <h3 className="text-lg font-semibold transition-colors duration-300 group-hover:text-primary">{r.title}</h3>
+                        <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                          {r.department && <span>{r.department}</span>}
+                          {r.location && <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" />{r.location}</span>}
+                          {r.employment_type && <span>{r.employment_type}</span>}
+                        </div>
                       </div>
+                      {r.apply_email && (
+                        <Magnetic>
+                          <a
+                            href={`mailto:${r.apply_email}?subject=${encodeURIComponent("Application: " + r.title)}`}
+                            className="cta-gold"
+                          >
+                            <Mail className="h-4 w-4" /> Apply
+                          </a>
+                        </Magnetic>
+                      )}
                     </div>
-                    {r.apply_email && (
-                      <Magnetic>
-                        <a
-                          href={`mailto:${r.apply_email}?subject=${encodeURIComponent("Application: " + r.title)}`}
-                          className="cta-gold"
-                        >
-                          <Mail className="h-4 w-4" /> Apply
-                        </a>
-                      </Magnetic>
-                    )}
-                  </div>
-                  <p className="mt-4 whitespace-pre-line text-sm text-muted-foreground">{r.description}</p>
-                </LaserCard>
-              </Reveal>
-            ))}
+
+                    {/* JD — GPU-cheap expand/collapse via CSS grid-rows trick */}
+                    <div
+                      className={`jd-body ${expanded ? "jd-open" : ""}`}
+                      onClick={() => setExpandedId(expanded ? null : r.id)}
+                      role="button"
+                      aria-expanded={expanded}
+                      tabIndex={0}
+                      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setExpandedId(expanded ? null : r.id); } }}
+                    >
+                      <p className={`whitespace-pre-line pt-4 text-sm text-muted-foreground ${expanded ? "" : "jd-clamp"}`}>
+                        {r.description}
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setExpandedId(expanded ? null : r.id)}
+                      className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary transition-opacity hover:opacity-80"
+                    >
+                      {expanded ? "Hide JD" : "Read full JD"}
+                      <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
+                    </button>
+                  </LaserCard>
+                </Reveal>
+              );
+            })}
           </div>
         )}
       </Section>
