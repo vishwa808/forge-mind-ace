@@ -159,10 +159,20 @@ export const ProjectEstimator = () => {
         </div>
 
         <Button asChild className="cta-gold">
-          <Link to={`/contact?inquiry=corporate&pillar=${selectedService}&budget=${calculatedCost}${currency}`}>
-            Request Proposal <ArrowRight className="ml-1.5 h-4 w-4" />
-          </Link>
-        </Button>
+                  <Link
+                    to={
+                      "/contact?" +
+                      new URLSearchParams({
+                        inquiry: "corporate",
+                        pillar: selectedService,
+                        budget: String(calculatedCost),
+                        currency,
+                      }).toString()
+                    }
+                  >
+                    Request Proposal <ArrowRight className="ml-1.5 h-4 w-4" />
+                  </Link>
+                </Button>
       </div>
     </LaserCard>
   );
