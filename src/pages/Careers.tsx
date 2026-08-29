@@ -5,7 +5,7 @@ import { LaserCard } from "@/components/fx/LaserCard";
 import { Magnetic } from "@/components/fx/Magnetic";
 import { Reveal } from "@/components/fx/Reveal";
 import { supabase } from "@/integrations/supabase/client";
-import { Briefcase, MapPin, Mail } from "lucide-react";
+import { Briefcase, MapPin, Mail, ChevronDown } from "lucide-react";
 import { SEO } from "@/components/SEO";
 
 interface OpenRole {
