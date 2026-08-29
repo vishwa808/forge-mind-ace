@@ -27,6 +27,7 @@ const pillars = [
 const Careers = () => {
   const [roles, setRoles] = useState<OpenRole[]>([]);
   const [loading, setLoading] = useState(true);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   useEffect(() => {
     supabase
