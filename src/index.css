@@ -139,7 +139,7 @@
 }
 
 @layer base {
-  * { @apply border-border; }
+  * { @apply border-border; border-radius: 0 !important; }
   html { scroll-behavior: smooth; }
 
   body {
