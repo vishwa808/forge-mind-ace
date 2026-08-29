@@ -40,7 +40,7 @@ export const About = () => (
       </Reveal>
 
       <Reveal>
-        <div className="rounded-2xl border border-border bg-surface/50 p-8">
+        <div className="rounded-none border border-border bg-surface/50 p-8">
           <h2 className="text-2xl font-semibold">Founder's Message</h2>
           <p className="mt-3 text-muted-foreground">
             A dedicated technologist and strategic planner driven by a commitment to excellence.
@@ -48,7 +48,7 @@ export const About = () => (
             while empowering the next generation of IT professionals.
           </p>
           <div className="mt-6 flex items-center gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <div className="flex h-12 w-12 items-center justify-center rounded-none bg-primary/10 text-primary">
               {site.founder.name.split(" ").map((n) => n[0]).join("")}
             </div>
             <div>
@@ -68,7 +68,7 @@ export const About = () => (
         { icon: ShieldCheck, title: "Reliability", desc: "Zero margin for error — every commitment is a guarantee." },
       ].map((item) => (
         <Reveal key={item.title}>
-          <div className="rounded-xl border border-border bg-surface/30 p-6">
+          <div className="rounded-none border border-border bg-surface/30 p-6">
             <item.icon className="h-8 w-8 text-primary" />
             <h3 className="mt-3 font-semibold">{item.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{item.desc}</p>
@@ -80,7 +80,7 @@ export const About = () => (
     <div className="mt-16 text-center">
       <Link
         to="/contact"
-        className="cta-gold inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+        className="cta-gold inline-flex items-center gap-2 rounded-none px-6 py-3 text-sm font-semibold"
       >
         Start a conversation
         <ArrowRight className="h-4 w-4" />

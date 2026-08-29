@@ -102,7 +102,7 @@ export const PricingTable = ({
           >
             {plan.highlighted && (
               <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/60 bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">
+                <span className="inline-flex items-center gap-1.5 rounded-none border border-primary/60 bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">
                   Most Popular
                 </span>
               </div>
