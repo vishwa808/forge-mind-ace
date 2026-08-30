@@ -1,9 +1,10 @@
-import { supabaseApi } from "./server";
+// The generic Supabase proxy has been removed for security reasons.
+// All Supabase operations should use dedicated, narrow API endpoints
+// (e.g., /api/careers/roles) that hard-code the table, allowed columns,
+// and row-ownership predicate.
+//
+// Importing the supabaseApi wrapper is no longer supported.
+// If you need to add a new Supabase operation, create a dedicated endpoint
+// in server/routes/api/ instead of using a generic proxy.
 
-// Export only the server-side API wrapper - this uses server-side Supabase credentials
-// that are NOT exposed to the client, providing secure database operations.
-export { supabaseApi };
-
-// The direct Supabase client is NOT exported to prevent exposing
-// VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to the browser.
-// Use supabaseApi for all database operations instead.
+export {};

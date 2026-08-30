@@ -13,7 +13,7 @@ test.describe('Critical User Journey: Project Estimate & Contact', () => {
     await expect(page).toHaveURL(/\/$/);
 
     // 2. Navigate to Services page via header link
-    await page.getByRole('link', { name: 'Services' }).click();
+    await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Services' }).click();
     await expect(page).toHaveURL(/\/services/);
     await page.waitForLoadState('networkidle');
 

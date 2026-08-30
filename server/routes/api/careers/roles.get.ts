@@ -59,17 +59,3 @@ export default defineHandler(async (event) => {
     throw createError({ statusCode: 500, statusMessage: "Database operation failed", cause: error });
   }
 });
-
-// Helper to get request headers
-function getRequestHeaders(event: any) {
-  const headers: Record<string, string> = {};
-  // Nitros event.headers is an array of [key, value] tuples
-  if (Array.isArray(event.headers)) {
-    for (const [key, value] of event.headers) {
-      headers[key.toLowerCase()] = value;
-    }
-  } else if (typeof event.headers === "object" && event.headers !== null) {
-    Object.assign(headers, event.headers);
-  }
-  return headers;
-}

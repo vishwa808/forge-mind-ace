@@ -4,11 +4,9 @@ import { Section } from "@/components/Section";
 import { LaserCard } from "@/components/fx/LaserCard";
 import { Magnetic } from "@/components/fx/Magnetic";
 import { Reveal } from "@/components/fx/Reveal";
-import { supabaseApi } from "@/integrations/supabase/client";
 import { Briefcase, MapPin, Mail } from "lucide-react";
 import { SEO } from "@/components/SEO";
-import { ApiError, isOffline } from "@/lib/api";
-import { toast } from "sonner";
+import { ApiError } from "@/lib/api";
 
 interface OpenRole {
   id: string;
@@ -34,19 +32,28 @@ const Careers = () => {
   useEffect(() => {
     const fetchRoles = async () => {
       try {
-        const { data, error } = await supabaseApi.select("careers_open_roles", {
-          columns: "id,title,department,location,employment_type,description,apply_email",
-          filter: { key: "active", value: "true" },
+        const response = await fetch("/api/careers/roles", {
+          headers: {
+            "Content-Type": "application/json",
+          },
         });
-        if (error) {
-          console.error("Error fetching roles:", error);
+
+        if (!response.ok) {
+          setError("Failed to load open roles. Please try again later.");
+          return;
+        }
+
+        const result = await response.json();
+
+        if (result.error) {
+          console.error("Error fetching roles:", result.error);
           setError("Failed to load open roles. Please try again later.");
         } else {
-          setRoles((data as OpenRole[]) ?? []);
+          setRoles((result.data as OpenRole[]) ?? []);
         }
       } catch (err) {
         console.error("Unexpected error fetching roles:", err);
-        if (err instanceof ApiError && err.isNetworkError) {
+        if (err instanceof ApiError) {
           setError("Network error. Please check your connection and try again.");
         } else {
           setError("Failed to load open roles. Please try again later.");
