@@ -192,7 +192,7 @@ const Home = () => {
                     <span className="border-b-2 border-foreground pb-1 text-xs font-bold uppercase tracking-[0.3em]">
                       Explore Curriculum
                     </span>
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-foreground transition-colors group-hover:bg-foreground group-hover:text-background">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-none border border-foreground transition-colors group-hover:bg-foreground group-hover:text-background">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </Link>
