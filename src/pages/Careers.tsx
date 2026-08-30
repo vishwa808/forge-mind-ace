@@ -33,7 +33,7 @@ const Careers = () => {
     useEffect(() => {
       const fetchRoles = async () => {
         try {
-          const response = await fetch("/api/careers/roles", {
+          const response = await fetch("/api/careers/open-roles", {
             headers: {
               "Content-Type": "application/json",
             },
