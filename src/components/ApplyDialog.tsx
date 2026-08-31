@@ -15,6 +15,10 @@ const schema = z.object({
   education: z.string().trim().max(500).optional().or(z.literal("")),
   experience: z.string().trim().max(2000).optional().or(z.literal("")),
   motivation: z.string().trim().min(10, "Tell us a bit more (min 10 chars)").max(5000),
+  // Honeypot field - must be empty for valid submission
+  website: z.string().optional().refine((val) => val === "" || val === undefined, {
+    message: "Spam protection failed",
+  }),
 });
 
 type FormState = z.infer<typeof schema>;
@@ -27,12 +31,12 @@ interface ApplyDialogProps {
 }
 
 export const ApplyDialog = ({ open, onOpenChange, programType, programName }: ApplyDialogProps) => {
-  const [form, setForm] = useState<FormState>({
-    full_name: "", email: "", phone: "", education: "", experience: "", motivation: "",
+  const [form, setForm] = useState<FormState & { website?: string }>({
+    full_name: "", email: "", phone: "", education: "", experience: "", motivation: "", website: "",
   });
   const [submitting, setSubmitting] = useState(false);
 
-  const update = <K extends keyof FormState>(k: K, v: FormState[K]) => setForm((f) => ({ ...f, [k]: v }));
+  const update = <K extends keyof (FormState & { website?: string })>(k: K, v: (FormState & { website?: string })[K]) => setForm((f) => ({ ...f, [k]: v }));
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,9 +53,10 @@ export const ApplyDialog = ({ open, onOpenChange, programType, programName }: Ap
         education: parsed.data.education || null,
         experience: parsed.data.experience || null,
         motivation: parsed.data.motivation,
+        website: parsed.data.website || "",
       });
       toast.success("Application received. We'll review and respond shortly.");
-      setForm({ full_name: "", email: "", phone: "", education: "", experience: "", motivation: "" });
+      setForm({ full_name: "", email: "", phone: "", education: "", experience: "", motivation: "", website: "" });
       onOpenChange(false);
     } catch (error) {
       if (error instanceof ApiError) {
@@ -111,6 +116,19 @@ export const ApplyDialog = ({ open, onOpenChange, programType, programName }: Ap
             <Label htmlFor="motivation">Why this program? *</Label>
             <Textarea id="motivation" rows={4} value={form.motivation} onChange={(e) => update("motivation", e.target.value)} maxLength={5000} required />
           </div>
+
+          {/* Honeypot field - hidden from users, filled by bots */}
+          <input
+            type="text"
+            name="website"
+            className="hidden"
+            tabIndex={-1}
+            aria-hidden="true"
+            autoComplete="off"
+            placeholder="Leave this field empty"
+            value={form.website}
+            onChange={(e) => update("website", e.target.value)}
+          />
 
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>Cancel</Button>
