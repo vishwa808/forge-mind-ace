@@ -58,8 +58,8 @@ const PrivacyPolicy = () => {
           </ul>
           <p className="mt-4 text-xs">
             To exercise your privacy rights, email our Data Governance Officer at{" "}
-            <a href={`mailto:${site.contact.email}`} className="text-primary hover:underline font-medium">
-              {site.contact.email}
+            <a href={`mailto:${site.contact.canonicalEmail}`} className="text-primary hover:underline font-medium">
+              {site.contact.canonicalEmail}
             </a>.
           </p>
         </LaserCard>

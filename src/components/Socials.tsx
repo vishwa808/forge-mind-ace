@@ -4,14 +4,14 @@ import { site, buildWhatsAppLink } from "@/lib/site";
 type Item = { label: string; href: string; Icon: typeof Linkedin };
 
 const buildItems = (): Item[] => {
-  const items: Item[] = [];
-  if (site.social.linkedin) items.push({ label: "LinkedIn", href: site.social.linkedin, Icon: Linkedin });
-  if (site.social.instagram) items.push({ label: "Instagram", href: site.social.instagram, Icon: Instagram });
-  if (site.social.x) items.push({ label: "X", href: site.social.x, Icon: Twitter });
-  const wa = buildWhatsAppLink("Hi A Square Innovations, I'd like to connect.");
-  if (wa) items.push({ label: "WhatsApp", href: wa, Icon: MessageCircle });
-  if (site.contact.email) items.push({ label: "Email", href: `mailto:${site.contact.email}`, Icon: Mail });
-  return items;
+const items: Item[] = [];
+if (site.social.linkedin) items.push({ label: "LinkedIn", href: site.social.linkedin, Icon: Linkedin });
+if (site.social.instagram) items.push({ label: "Instagram", href: site.social.instagram, Icon: Instagram });
+if (site.social.x) items.push({ label: "X", href: site.social.x, Icon: Twitter });
+const wa = buildWhatsAppLink("Hi A Square Innovations, I'd like to connect.");
+if (wa) items.push({ label: "WhatsApp", href: wa, Icon: MessageCircle });
+if (site.contact.canonicalEmail) items.push({ label: "Email", href: `mailto:${site.contact.canonicalEmail}`, Icon: Mail });
+return items;
 };
 
 interface SocialsProps {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { z } from "zod";
 import { Section } from "@/components/Section";
 import { Label } from "@/components/ui/label";
@@ -8,6 +8,24 @@ import { site, buildWhatsAppLink } from "@/lib/site";
 import { Socials } from "@/components/Socials";
 import { SEO } from "@/components/SEO";
 import { Mail, Phone, MapPin, MessageCircle, Clock, Linkedin } from "lucide-react";
+
+// Known inquiry types for validation
+const VALID_INQUIRY_TYPES = ["corporate", "student", "other"] as const;
+
+// Known services for pillar validation
+const VALID_PILLARS = ["fullstack", "cloud", "cyber", "talent"] as const;
+
+// Known currencies for validation
+const VALID_CURRENCIES = ["USD", "EUR", "GBP", "INR", "AED"] as const;
+
+// Query parameter schema for validation
+const queryParamsSchema = z.object({
+  inquiry: z.enum(VALID_INQUIRY_TYPES).optional(),
+  pillar: z.enum(VALID_PILLARS).optional(),
+  budget: z.string().optional(),
+  currency: z.enum(VALID_CURRENCIES).optional(),
+  plan: z.string().optional(),
+});
 
 const schema = z.object({
   name: z.string().trim().min(1, "Name is required").max(200),
@@ -22,11 +40,71 @@ type FormState = z.infer<typeof schema>;
 
 const Contact = () => {
   const [form, setForm] = useState<FormState & { website?: string }>({
-    name: "", email: "", phone: "", inquiry_type: "corporate", message: "", website: "",
+    name: "",
+    email: "",
+    phone: "",
+    inquiry_type: "corporate",
+    message: "",
+    website: "",
   });
   const [submitting, setSubmitting] = useState(false);
 
-  const update = <K extends keyof (FormState & { website?: string })>(k: K, v: (FormState & { website?: string })[K]) => setForm((f) => ({ ...f, [k]: v }));
+  // Read and validate query parameters on mount
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const rawParams = {
+      inquiry: params.get("inquiry") || undefined,
+      pillar: params.get("pillar") || undefined,
+      budget: params.get("budget") || undefined,
+      currency: params.get("currency") || undefined,
+      plan: params.get("plan") || undefined,
+    };
+
+    const parsed = queryParamsSchema.safeParse(rawParams);
+
+    // If inquiry type is valid, pre-fill it
+    if (parsed.success && parsed.data.inquiry) {
+      setForm((f) => ({ ...f, inquiry_type: parsed.data.inquiry! }));
+    }
+
+    // Build a contextual message from project estimator or plan params
+    if (parsed.success) {
+      let contextualMessage = "";
+      if (parsed.data.pillar) {
+        const pillarNames: Record<string, string> = {
+          fullstack: "Full-Stack Custom App",
+          cloud: "Cloud & DevOps Architecture",
+          cyber: "Cybersecurity & Hardening",
+          talent: "Talent Pipeline / Corporate Internship",
+        };
+        contextualMessage += `I'm interested in ${pillarNames[parsed.data.pillar] || parsed.data.pillar}`;
+        if (parsed.data.budget) {
+          contextualMessage += ` (estimated budget: ${parsed.data.currency || "USD"} ${Number(parsed.data.budget).toLocaleString()})`;
+        }
+        contextualMessage += ".\n\n";
+      }
+      if (parsed.data.plan) {
+        const planNames: Record<string, string> = {
+          starter: "Starter",
+          professional: "Professional",
+          enterprise: "Enterprise",
+        };
+        if (contextualMessage) {
+          contextualMessage += `I'm interested in the ${planNames[parsed.data.plan] || parsed.data.plan} plan.\n\n`;
+        }
+      }
+      if (contextualMessage && contextualMessage.length > 0) {
+        setForm((f) => ({ ...f, message: contextualMessage }));
+      }
+    }
+    // Clean up URL parameters after reading (optional, for cleaner UX)
+    // Note: We don't clean up the URL to preserve browser back/forward navigation
+  }, []);
+
+  const update = <K extends keyof (FormState & { website?: string })>(
+    k: K,
+    v: (FormState & { website?: string })[K]
+  ) => setForm((f) => ({ ...f, [k]: v }));
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -66,7 +144,22 @@ const Contact = () => {
     }
   };
 
-  const wa = buildWhatsAppLink(`Hi A Square — ${form.name || "I"} would like to connect about ${form.inquiry_type}.`);
+  const wa = buildWhatsAppLink(
+    `Hi A Square — ${form.name || "I"} would like to connect about ${form.inquiry_type}.`
+  );
+
+  // Build Gmail compose URL using URLSearchParams for safety
+  const gmailComposeUrl = (() => {
+    const canonicalEmail = site.contact.canonicalEmail || site.contact.email?.split(",")[0]?.trim() || "";
+    if (!canonicalEmail) return null;
+    const params = new URLSearchParams({
+      view: "cm",
+      fs: "1",
+      to: canonicalEmail,
+      su: "Inquiry from website",
+    });
+    return `https://mail.google.com/mail/?${params.toString()}`;
+  })();
 
   return (
     <>
@@ -130,9 +223,9 @@ const Contact = () => {
           </form>
 
           <aside className="space-y-4">
-            {site.contact.email && (
+            {site.contact.canonicalEmail && (
               <a
-                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.contact.email)}&su=${encodeURIComponent("Inquiry from website")}`}
+                href={gmailComposeUrl || "#"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="glow-card group flex items-center gap-4 p-6 transition-all hover:border-primary hover:shadow-[0_0_28px_hsl(var(--primary)/0.30)]"
@@ -147,7 +240,7 @@ const Contact = () => {
                 </span>
                 <span className="min-w-0">
                   <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Open in Gmail</p>
-                  <p className="truncate text-base font-semibold text-foreground">{site.contact.email}</p>
+                  <p className="truncate text-base font-semibold text-foreground">{site.contact.canonicalEmail}</p>
                   <p className="mt-0.5 text-xs text-muted-foreground">One-tap compose — reply within 1 business day.</p>
                 </span>
               </a>
@@ -208,10 +301,10 @@ const Contact = () => {
                   <MapPin className="mt-0.5 h-4 w-4 text-primary" />
                   <span>{site.contact.address ? `${site.contact.address}, ${site.city}` : `${site.city}, ${site.country}`}</span>
                 </li>
-                {site.contact.email && (
+                {site.contact.canonicalEmail && (
                   <li className="flex items-start gap-3">
                     <Mail className="mt-0.5 h-4 w-4 text-primary" />
-                    <a className="hover:text-foreground" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+                    <a className="hover:text-foreground" href={`mailto:${site.contact.canonicalEmail}`}>{site.contact.canonicalEmail}</a>
                   </li>
                 )}
                 {site.contact.phone && (

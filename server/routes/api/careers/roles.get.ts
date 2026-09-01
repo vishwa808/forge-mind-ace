@@ -1,5 +1,4 @@
-import { defineHandler } from "nitro";
-import { createError, getRequestHeaders } from "nitro/h3";
+import { defineHandler, getRequestHeaders } from "nitro/h3";
 import { createClient } from "@supabase/supabase-js";
 
 export default defineHandler(async (event) => {
@@ -37,11 +36,13 @@ export default defineHandler(async (event) => {
   }
 
   try {
-    // Fetch only active careers open roles with specific columns
+    // Fetch careers open roles with specific columns
+    // RLS will enforce: authenticated users can only see active roles
+    // Admins (via internal.has_role) can see all roles
     const { data, error, count } = await supabase
       .from("careers_open_roles")
-      .select("id,title,department,location,employment_type,description,apply_email")
-      .eq("active", true);
+      .select("id, title, department, location, employment_type, description, apply_email, active, created_at")
+      .order("created_at", { ascending: false });
 
     if (error) {
       throw createError({ statusCode: 500, statusMessage: "Failed to fetch careers data", cause: error });

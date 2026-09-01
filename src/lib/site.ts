@@ -8,6 +8,9 @@ export const site = {
 
   // Leave blank until provided. UI hides any field that is empty.
   contact: {
+    // Canonical email for all public-facing contact forms and mailto links
+    canonicalEmail: "asquareinnovationsinfo@gmail.com",
+    // Legacy comma-separated list for backward compatibility (not used in new code)
     email: "asquareinnovationsinfo@gmail.com,hr@asquareinnovation.in",
     phone: "+91 63830 83336",
     whatsapp: "916383083336", // E.164 without "+"

@@ -1,8 +1,8 @@
-import { defineEventHandler, getRequestIP, createError } from "nitro/h3";
+import { defineEventHandler, getRequestIP, getRequestURL, createError } from "nitro/h3";
 
 /**
- * Simple in-memory rate limiter for Nitro server routes.
- * Tracks requests per IP address within a sliding time window.
+ * In-memory rate limiter for Nitro server routes.
+ * Tracks requests per key (IP or IP+user) within a sliding time window.
  *
  * NOTE: In-memory storage is sufficient for single-instance deployments.
  * For multi-instance (e.g. Vercel Edge), use a shared store like Redis.
@@ -37,17 +37,23 @@ export interface RateLimitConfig {
   windowMs: number;
   /** Message returned when rate limit is exceeded */
   message?: string;
+  /** Optional prefix to namespace the limit (e.g. route path) */
+  prefix?: string;
 }
 
 /**
  * Enforces a rate limit on the current request.
  * Throws a 429 error if the limit is exceeded.
+ * Returns the remaining count and reset time for response headers.
  */
-export function enforceRateLimit(event: any, config: RateLimitConfig): void {
+export function enforceRateLimit(
+  event: any,
+  config: RateLimitConfig
+): { remaining: number; resetAt: number } {
   cleanup();
 
   const ip = getRequestIP(event, { xForwardedFor: true }) || "unknown";
-  const key = `${config.windowMs}:${ip}`;
+  const key = `${config.prefix || "global"}:${ip}`;
   const now = Date.now();
 
   const entry = store.get(key);
@@ -56,28 +62,38 @@ export function enforceRateLimit(event: any, config: RateLimitConfig): void {
       throw createError({
         statusCode: 429,
         statusMessage: config.message || "Too many requests. Please try again later.",
+        data: {
+          retryAfter: Math.ceil((entry.resetAt - now) / 1000),
+        },
       });
     }
     entry.count++;
   } else {
     store.set(key, { count: 1, resetAt: now + config.windowMs });
   }
+
+  const current = store.get(key)!;
+  return {
+    remaining: Math.max(0, config.max - current.count),
+    resetAt: current.resetAt,
+  };
 }
 
 /**
- * Nitro middleware that applies rate limiting to specified paths.
- * Usage: place in server/middleware/ and configure paths.
+ * Nitro middleware that applies rate limiting to public form endpoints.
+ * Separate limits for contact and apply forms.
  */
 export default defineEventHandler((event) => {
   const url = getRequestURL(event);
   const path = url.pathname;
 
-  // Rate limit contact and apply endpoints
+  // Rate limit public form endpoints
   if (path === "/api/contact" || path === "/api/apply") {
     enforceRateLimit(event, {
       max: 5,
       windowMs: 10 * 60_000, // 5 submissions per 10 minutes per IP
       message: "Too many submissions. Please wait before trying again.",
+      prefix: path,
     });
   }
 });

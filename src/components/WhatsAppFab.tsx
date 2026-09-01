@@ -4,7 +4,7 @@ import { buildWhatsAppLink, site } from "@/lib/site";
 
 export const WhatsAppFab = () => {
   const wa = buildWhatsAppLink("Hello A Square — I'd like to open a partnership conversation.");
-  const href = wa || `mailto:${site.contact.email || "hello@asquare.dev"}`;
+  const href = wa || `mailto:${site.contact.canonicalEmail || site.contact.email?.split(",")[0] || "hello@asquare.dev"}`;
 
   return (
     <div className="fixed bottom-6 right-6 z-50">

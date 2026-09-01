@@ -55,13 +55,13 @@ export const SiteFooter = () => (
               </a>
             </li>
           )}
-          {site.contact.email && (
+          {site.contact.canonicalEmail && (
             <li>
               <a
-                href={`mailto:${site.contact.email}?subject=Inquiry%20from%20website`}
+                href={`mailto:${site.contact.canonicalEmail}?subject=Inquiry%20from%20website`}
                 className="flex items-center gap-2 break-all hover:text-foreground"
               >
-                <Mail className="h-4 w-4 text-primary" /> {site.contact.email}
+                <Mail className="h-4 w-4 text-primary" /> {site.contact.canonicalEmail}
               </a>
             </li>
           )}

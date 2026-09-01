@@ -1,21 +1,20 @@
-import { defineHandler } from "nitro";
-import { createError } from "nitro/h3";
+import { defineHandler, getRequestHeaders } from "nitro/h3";
 import { createClient } from "@supabase/supabase-js";
 
 export default defineHandler(async (event) => {
   const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
 
-  if (!supabaseUrl || !supabaseServiceRoleKey) {
-    throw createError({ statusCode: 500, statusMessage: "Server configuration not available" });
+  if (!supabaseUrl || !supabaseAnonKey) {
+    throw createError({ statusCode: 500, statusMessage: "Supabase configuration not available" });
   }
 
-  // Use service role key — bypasses RLS so anonymous visitors can read active roles
-  const supabase = createClient(supabaseUrl, supabaseServiceRoleKey);
+  // Create Supabase client with anon key — RLS enforces active=true only
+  const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
   const { data, error } = await supabase
     .from("careers_open_roles")
-    .select("id,title,department,location,employment_type,description,apply_email")
+    .select("id, title, department, location, employment_type, description, apply_email")
     .eq("active", true)
     .order("created_at", { ascending: false });
 

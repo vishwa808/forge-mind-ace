@@ -39,6 +39,12 @@ test.describe('Critical User Journey: Project Estimate & Contact', () => {
     await expect(page).toHaveURL(/\/contact/);
     await page.waitForLoadState('networkidle');
 
+    // 8a. Dismiss the cookie banner so it doesn't intercept clicks
+    const acceptAll = page.getByRole('button', { name: /Accept All/i });
+    if (await acceptAll.isVisible().catch(() => false)) {
+      await acceptAll.click();
+    }
+
     // 9. Fill out the contact form
     await page.getByLabel('Full name *').fill('Test User');
     await page.getByLabel('Email *').fill('test@example.com');

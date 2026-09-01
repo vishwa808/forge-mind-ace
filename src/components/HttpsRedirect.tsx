@@ -1,10 +1,23 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
+/**
+ * Safely redirect to HTTPS if not already on HTTPS.
+ * Only runs on client-side and only for non-localhost domains.
+ * Uses window.location.replace to avoid adding to history.
+ */
 export const HttpsRedirect = () => {
   useEffect(() => {
-    // Redirect to HTTPS if not already on HTTPS
-    if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') {
-      window.location.href = window.location.href.replace('http://', 'https://');
+    // Only redirect on client-side for production domains
+    if (
+      typeof window !== "undefined" &&
+      window.location.protocol !== "https:" &&
+      window.location.hostname !== "localhost" &&
+      window.location.hostname !== "127.0.0.1"
+    ) {
+      // Use replace to avoid adding the HTTP version to history
+      window.location.replace(
+        window.location.href.replace(/^http:/, "https:")
+      );
     }
   }, []);
 

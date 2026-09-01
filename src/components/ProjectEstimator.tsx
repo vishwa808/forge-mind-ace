@@ -10,12 +10,12 @@ const SERVICES_RATES = [
   { id: "cloud", label: "Cloud & DevOps Architecture", baseUsd: 3200, timeWeeks: 4 },
   { id: "cyber", label: "Cybersecurity & Hardening", baseUsd: 2800, timeWeeks: 3 },
   { id: "talent", label: "Talent Pipeline / Corporate Internship", baseUsd: 2000, timeWeeks: 4 },
-];
+] as const;
 
 const MULTIPLIERS = {
   team: { standard: 1.0, dedicated: 1.55, enterprise: 2.2 },
   timeline: { relaxed: 0.95, standard: 1.0, expedited: 1.35 },
-};
+} as const;
 
 const CURRENCY_RATES = {
   USD: { symbol: "$", factor: 1.0 },
@@ -23,14 +23,58 @@ const CURRENCY_RATES = {
   GBP: { symbol: "£", factor: 0.79 },
   INR: { symbol: "₹", factor: 86.5 },
   AED: { symbol: "د.إ", factor: 3.67 },
-};
+} as const;
 
+type ServiceId = (typeof SERVICES_RATES)[number]["id"];
+type TeamSize = keyof typeof MULTIPLIERS.team;
+type Timeline = keyof typeof MULTIPLIERS.timeline;
 type CurrencyCode = keyof typeof CURRENCY_RATES;
 
+// Allowlists for validation
+const VALID_SERVICES: ServiceId[] = SERVICES_RATES.map((s) => s.id);
+const VALID_TEAM_SIZES: TeamSize[] = Object.keys(MULTIPLIERS.team) as TeamSize[];
+const VALID_TIMELINES: Timeline[] = Object.keys(MULTIPLIERS.timeline) as Timeline[];
+const VALID_CURRENCIES: CurrencyCode[] = Object.keys(CURRENCY_RATES) as CurrencyCode[];
+
+function validateService(value: string): ServiceId {
+  if (VALID_SERVICES.includes(value as ServiceId)) {
+    return value as ServiceId;
+  }
+  return "fullstack"; // safe default
+}
+
+function validateTeamSize(value: string): TeamSize {
+  if (VALID_TEAM_SIZES.includes(value as TeamSize)) {
+    return value as TeamSize;
+  }
+  return "standard"; // safe default
+}
+
+function validateTimeline(value: string): Timeline {
+  if (VALID_TIMELINES.includes(value as Timeline)) {
+    return value as Timeline;
+  }
+  return "standard"; // safe default
+}
+
+function validateCurrency(value: string): CurrencyCode {
+  if (VALID_CURRENCIES.includes(value as CurrencyCode)) {
+    return value as CurrencyCode;
+  }
+  return "USD"; // safe default
+}
+
+function validateBudget(value: number): number {
+  if (Number.isFinite(value) && value > 0) {
+    return Math.round(value);
+  }
+  return 0; // safe default
+}
+
 export const ProjectEstimator = () => {
-  const [selectedService, setSelectedService] = useState("fullstack");
-  const [teamSize, setTeamSize] = useState<keyof typeof MULTIPLIERS.team>("standard");
-  const [timeline, setTimeline] = useState<keyof typeof MULTIPLIERS.timeline>("standard");
+  const [selectedService, setSelectedService] = useState<ServiceId>("fullstack");
+  const [teamSize, setTeamSize] = useState<TeamSize>("standard");
+  const [timeline, setTimeline] = useState<Timeline>("standard");
   const [currency, setCurrency] = useState<CurrencyCode>("USD");
 
   const service = SERVICES_RATES.find((s) => s.id === selectedService) || SERVICES_RATES[0];
@@ -38,6 +82,22 @@ export const ProjectEstimator = () => {
 
   const rawUsd = service.baseUsd * MULTIPLIERS.team[teamSize] * MULTIPLIERS.timeline[timeline];
   const calculatedCost = Math.round(rawUsd * rate.factor);
+
+  // Build contact URL with validated parameters using URLSearchParams
+  const contactUrl = (() => {
+    const validatedService = validateService(selectedService);
+    const validatedCurrency = validateCurrency(currency);
+    const validatedBudget = validateBudget(calculatedCost);
+
+    const params = new URLSearchParams({
+      inquiry: "corporate",
+      pillar: validatedService,
+      budget: String(validatedBudget),
+      currency: validatedCurrency,
+    });
+
+    return `/contact?${params.toString()}`;
+  })();
 
   return (
     <LaserCard className="space-y-6">
@@ -57,12 +117,12 @@ export const ProjectEstimator = () => {
           <select
             id="estimator-currency"
             value={currency}
-            onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+            onChange={(e) => setCurrency(validateCurrency(e.target.value))}
             className="rounded border border-border bg-surface px-2 py-1 font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
             aria-label="Select currency"
           >
-            {Object.keys(CURRENCY_RATES).map((c) => (
-              <option key={c} value={c}>{c} ({CURRENCY_RATES[c as CurrencyCode].symbol})</option>
+            {VALID_CURRENCIES.map((c) => (
+              <option key={c} value={c}>{c} ({CURRENCY_RATES[c].symbol})</option>
             ))}
           </select>
         </div>
@@ -77,7 +137,7 @@ export const ProjectEstimator = () => {
               <button
                 key={s.id}
                 type="button"
-                onClick={() => setSelectedService(s.id)}
+                onClick={() => setSelectedService(validateService(s.id))}
                 className={`flex w-full items-center justify-between border p-2.5 text-left text-xs transition-all ${
                   selectedService === s.id
                     ? "border-primary bg-primary/10 text-foreground font-medium"
@@ -103,7 +163,7 @@ export const ProjectEstimator = () => {
               <button
                 key={t.id}
                 type="button"
-                onClick={() => setTeamSize(t.id as any)}
+                onClick={() => setTeamSize(validateTeamSize(t.id))}
                 className={`flex w-full flex-col border p-2.5 text-left text-xs transition-all ${
                   teamSize === t.id
                     ? "border-primary bg-primary/10 text-foreground font-medium"
@@ -129,7 +189,7 @@ export const ProjectEstimator = () => {
               <button
                 key={tl.id}
                 type="button"
-                onClick={() => setTimeline(tl.id as any)}
+                onClick={() => setTimeline(validateTimeline(tl.id))}
                 className={`flex w-full flex-col border p-2.5 text-left text-xs transition-all ${
                   timeline === tl.id
                     ? "border-primary bg-primary/10 text-foreground font-medium"
@@ -159,20 +219,10 @@ export const ProjectEstimator = () => {
         </div>
 
         <Button asChild className="cta-gold">
-                  <Link
-                    to={
-                      "/contact?" +
-                      new URLSearchParams({
-                        inquiry: "corporate",
-                        pillar: selectedService,
-                        budget: String(calculatedCost),
-                        currency,
-                      }).toString()
-                    }
-                  >
-                    Request Proposal <ArrowRight className="ml-1.5 h-4 w-4" />
-                  </Link>
-                </Button>
+          <Link to={contactUrl}>
+            Request Proposal <ArrowRight className="ml-1.5 h-4 w-4" />
+          </Link>
+        </Button>
       </div>
     </LaserCard>
   );
