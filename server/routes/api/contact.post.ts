@@ -3,6 +3,7 @@ import { readBody, createError } from "nitro/h3";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { verifyTurnstile } from "../lib/captcha";
+import { sendContactFormEmail } from "../lib/email";
 
 // Known inquiry types for the contact form
 const VALID_INQUIRY_TYPES = ["corporate", "student", "other"] as const;
@@ -94,6 +95,15 @@ export default defineHandler(async (event) => {
         statusMessage: "Failed to submit contact form",
       });
     }
+
+    // Send notification email — failures are logged but never block the response.
+    await sendContactFormEmail({
+      name,
+      email,
+      phone: phone || null,
+      inquiry_type,
+      message,
+    });
 
     return {
       success: true,

@@ -4,6 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { verifyTurnstile } from "../lib/captcha";
 import { enforceRateLimit } from "../../middleware/rate-limit";
+import { sendJobApplicationEmail } from "../lib/email";
 
 // Known program types from the application content
 const VALID_PROGRAM_TYPES = ["internship", "course", "ambassador"] as const;
@@ -150,6 +151,20 @@ export default defineHandler(async (event) => {
         statusMessage: "Failed to submit application",
       });
     }
+
+    // Send notification email — failures are logged but never block the response.
+    // The DB record above is the source of truth; an email outage must not
+    // cause the user's submission to be reported as failed.
+    await sendJobApplicationEmail({
+      full_name,
+      email,
+      phone: phone || null,
+      education: education || null,
+      experience: experience || null,
+      motivation,
+      program_type,
+      program_name,
+    });
 
     return {
       success: true,
