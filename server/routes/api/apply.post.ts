@@ -5,6 +5,7 @@ import { z } from "zod";
 import { verifyTurnstile } from "../lib/captcha";
 import { enforceRateLimit } from "../../middleware/rate-limit";
 import { sendJobApplicationEmail } from "../lib/email";
+import { validateOrigin, setOriginVaryHeader } from "../lib/csrf";
 
 // Known program types from the application content
 const VALID_PROGRAM_TYPES = ["internship", "course", "ambassador"] as const;
@@ -62,6 +63,11 @@ const applicationSchema = z
   );
 
 export default defineHandler(async (event) => {
+  // CSRF guard: reject cross-origin requests from untrusted origins
+  const originError = validateOrigin(event);
+  if (originError) throw originError;
+  setOriginVaryHeader(event);
+
   try {
     // Enforce per-IP rate limit: 5 submissions / 10 minutes
     enforceRateLimit(event, {

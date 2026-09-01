@@ -4,6 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { verifyTurnstile } from "../lib/captcha";
 import { sendContactFormEmail } from "../lib/email";
+import { validateOrigin, setOriginVaryHeader } from "../lib/csrf";
 
 // Known inquiry types for the contact form
 const VALID_INQUIRY_TYPES = ["corporate", "student", "other"] as const;
@@ -32,6 +33,11 @@ const contactFormSchema = z
   .strict(); // Reject any unknown fields
 
 export default defineHandler(async (event) => {
+  // CSRF guard: reject cross-origin requests from untrusted origins
+  const originError = validateOrigin(event);
+  if (originError) throw originError;
+  setOriginVaryHeader(event);
+
   try {
     const body = await readBody(event);
 
