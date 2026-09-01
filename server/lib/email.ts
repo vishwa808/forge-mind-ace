@@ -28,6 +28,23 @@ function escapeHtml(value: string | undefined | null): string {
     .replace(/'/g, "&#39;");
 }
 
+/**
+ * Strip characters that could break a raw email header if a downstream
+ * provider ever mishandled them. Replaces CR/LF/tab and other ASCII
+ * control chars (except space) with a single space, then collapses
+ * runs of whitespace. Used as defense-in-depth for Subject lines that
+ * embed user-supplied values; the Resend API already rejects header
+ * injection, but this keeps the contract safe regardless of provider.
+ */
+function sanitizeHeaderValue(value: string | undefined | null): string {
+  if (value === undefined || value === null) return "";
+  return String(value)
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\x00-\x1F\x7F]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function formatDateTime(): string {
   return new Date().toISOString();
 }
@@ -166,7 +183,7 @@ export async function sendJobApplicationEmail(
     return { ok: true, skipped: true, reason: "client_unavailable" };
   }
 
-  const subject = `NEW JOB APPLICATION – ${data.program_name} – ${data.full_name}`.slice(0, 250);
+  const subject = `NEW JOB APPLICATION – ${sanitizeHeaderValue(data.program_name)} – ${sanitizeHeaderValue(data.full_name)}`.slice(0, 250);
 
   try {
     const { data: sent, error } = await client.emails.send({
@@ -207,7 +224,7 @@ export async function sendContactFormEmail(
     return { ok: true, skipped: true, reason: "client_unavailable" };
   }
 
-  const subject = `NEW CONTACT FORM SUBMISSION – ${data.name}`.slice(0, 250);
+  const subject = `NEW CONTACT FORM SUBMISSION – ${sanitizeHeaderValue(data.name)}`.slice(0, 250);
 
   try {
     const { data: sent, error } = await client.emails.send({
