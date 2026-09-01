@@ -15,10 +15,9 @@ const schema = z.object({
   education: z.string().trim().max(500).optional().or(z.literal("")),
   experience: z.string().trim().max(2000).optional().or(z.literal("")),
   motivation: z.string().trim().min(10, "Tell us a bit more (min 10 chars)").max(5000),
-  // Honeypot field - must be empty for valid submission
-  website: z.string().optional().refine((val) => val === "" || val === undefined, {
-    message: "Spam protection failed",
-  }),
+  // Honeypot field — must be empty string for valid submission.
+  // The hidden <input> sends it as "" by default; bots fill it in.
+  website: z.string().optional(),
 });
 
 type FormState = z.infer<typeof schema>;

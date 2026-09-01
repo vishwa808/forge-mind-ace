@@ -2,9 +2,12 @@ import { MessageCircle } from "lucide-react";
 import { Magnetic } from "./fx/Magnetic";
 import { buildWhatsAppLink, site } from "@/lib/site";
 
+// Canonical contact email — never constructed from comma-split fallbacks
+const CONTACT_EMAIL = site.contact.canonicalEmail ?? "hello@asquare.dev";
+
 export const WhatsAppFab = () => {
   const wa = buildWhatsAppLink("Hello A Square — I'd like to open a partnership conversation.");
-  const href = wa || `mailto:${site.contact.canonicalEmail || site.contact.email?.split(",")[0] || "hello@asquare.dev"}`;
+  const href = wa || `mailto:${CONTACT_EMAIL}`;
 
   return (
     <div className="fixed bottom-6 right-6 z-50">

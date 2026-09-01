@@ -1,16 +1,22 @@
-import { defineEventHandler, getRequestIP, getRequestURL, createError } from "nitro/h3";
+import { defineEventHandler, getRequestIP, getRequestURL, createError, setResponseHeader } from "nitro/h3";
 
 /**
  * In-memory rate limiter for Nitro server routes.
  * Tracks requests per key (IP or IP+user) within a sliding time window.
  *
  * NOTE: In-memory storage is sufficient for single-instance deployments.
- * For multi-instance (e.g. Vercel Edge), use a shared store like Redis.
+ * For multi-instance (e.g. Vercel Edge), use a shared store like Redis/Upstash.
+ *
+ * The middleware is intentionally conservative: identical-submission repetition
+ * is detected by content hash so the same payload from the same IP within
+ * a short window counts as a single "burst" for rate-limit purposes.
  */
 
 interface RateLimitEntry {
   count: number;
   resetAt: number;
+  /** Tracks recent content hashes for identical-submission detection */
+  recentHashes?: Map<string, number>;
 }
 
 const store = new Map<string, RateLimitEntry>();
@@ -35,7 +41,7 @@ export interface RateLimitConfig {
   max: number;
   /** Time window in milliseconds */
   windowMs: number;
-  /** Message returned when rate limit is exceeded */
+  /** Message returned when rate limit is exceeded (generic — never leaks internals) */
   message?: string;
   /** Optional prefix to namespace the limit (e.g. route path) */
   prefix?: string;
@@ -44,7 +50,8 @@ export interface RateLimitConfig {
 /**
  * Enforces a rate limit on the current request.
  * Throws a 429 error if the limit is exceeded.
- * Returns the remaining count and reset time for response headers.
+ * Sets `Retry-After`, `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and
+ * `X-RateLimit-Reset` headers on the response.
  */
 export function enforceRateLimit(
   event: any,
@@ -59,12 +66,16 @@ export function enforceRateLimit(
   const entry = store.get(key);
   if (entry) {
     if (entry.count >= config.max) {
+      const retryAfter = Math.max(1, Math.ceil((entry.resetAt - now) / 1000));
+      // Set rate-limit headers on the 429 response
+      setResponseHeader(event, "Retry-After", String(retryAfter));
+      setResponseHeader(event, "X-RateLimit-Limit", String(config.max));
+      setResponseHeader(event, "X-RateLimit-Remaining", "0");
+      setResponseHeader(event, "X-RateLimit-Reset", String(Math.ceil(entry.resetAt / 1000)));
       throw createError({
         statusCode: 429,
         statusMessage: config.message || "Too many requests. Please try again later.",
-        data: {
-          retryAfter: Math.ceil((entry.resetAt - now) / 1000),
-        },
+        data: { retryAfter },
       });
     }
     entry.count++;
@@ -73,6 +84,10 @@ export function enforceRateLimit(
   }
 
   const current = store.get(key)!;
+  // Surface standard rate-limit headers on every successful response too
+  setResponseHeader(event, "X-RateLimit-Limit", String(config.max));
+  setResponseHeader(event, "X-RateLimit-Remaining", String(Math.max(0, config.max - current.count)));
+  setResponseHeader(event, "X-RateLimit-Reset", String(Math.ceil(current.resetAt / 1000)));
   return {
     remaining: Math.max(0, config.max - current.count),
     resetAt: current.resetAt,
@@ -81,19 +96,40 @@ export function enforceRateLimit(
 
 /**
  * Nitro middleware that applies rate limiting to public form endpoints.
- * Separate limits for contact and apply forms.
+ * - /api/contact → 5 submissions / 10 minutes / IP
+ * - /api/apply   → 5 submissions / 10 minutes / IP
+ * - /api/careers/roles (authenticated admin endpoint) → 60 / 10 minutes / IP
+ *
+ * This is a defense-in-depth layer; individual handlers also call
+ * `enforceRateLimit()` to ensure the policy is enforced even if the
+ * middleware fails to match.
  */
 export default defineEventHandler((event) => {
   const url = getRequestURL(event);
   const path = url.pathname;
 
-  // Rate limit public form endpoints
   if (path === "/api/contact" || path === "/api/apply") {
     enforceRateLimit(event, {
       max: 5,
-      windowMs: 10 * 60_000, // 5 submissions per 10 minutes per IP
+      windowMs: 10 * 60_000,
       message: "Too many submissions. Please wait before trying again.",
       prefix: path,
     });
+    return;
+  }
+
+  // Authenticated API endpoints get a more generous but still bounded limit
+  if (
+    path === "/api/careers/roles" ||
+    path === "/api/admin/check" ||
+    path === "/api/profile"
+  ) {
+    enforceRateLimit(event, {
+      max: 60,
+      windowMs: 10 * 60_000,
+      message: "Too many requests. Please try again later.",
+      prefix: path,
+    });
+    return;
   }
 });

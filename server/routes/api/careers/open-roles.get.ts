@@ -1,4 +1,4 @@
-import { defineHandler, getRequestHeaders } from "nitro/h3";
+import { defineHandler, createError } from "nitro/h3";
 import { createClient } from "@supabase/supabase-js";
 
 export default defineHandler(async (event) => {
@@ -6,10 +6,10 @@ export default defineHandler(async (event) => {
   const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseAnonKey) {
-    throw createError({ statusCode: 500, statusMessage: "Supabase configuration not available" });
+    throw createError({ statusCode: 500, statusMessage: "Server configuration error" });
   }
 
-  // Create Supabase client with anon key — RLS enforces active=true only
+  // RLS enforces active=true only for anon role
   const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
   const { data, error } = await supabase
@@ -19,7 +19,8 @@ export default defineHandler(async (event) => {
     .order("created_at", { ascending: false });
 
   if (error) {
-    throw createError({ statusCode: 500, statusMessage: "Failed to fetch careers data", cause: error });
+    console.error("open roles fetch failed");
+    throw createError({ statusCode: 500, statusMessage: "Failed to fetch careers data" });
   }
 
   return { data, error: null };

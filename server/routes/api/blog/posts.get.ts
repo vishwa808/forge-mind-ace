@@ -1,4 +1,4 @@
-import { defineHandler } from "nitro";
+import { defineHandler, createError } from "nitro/h3";
 import { createClient } from "@supabase/supabase-js";
 
 export default defineHandler(async (event) => {
@@ -6,10 +6,10 @@ export default defineHandler(async (event) => {
   const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseAnonKey) {
-    throw createError({ statusCode: 500, statusMessage: "Supabase configuration not available" });
+    throw createError({ statusCode: 500, statusMessage: "Server configuration error" });
   }
 
-  // Create Supabase client with anon key — RLS enforces published=true only
+  // RLS enforces published=true only for anon role
   const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
   const { data, error } = await supabase
@@ -19,7 +19,9 @@ export default defineHandler(async (event) => {
     .order("published_at", { ascending: false });
 
   if (error) {
-    throw createError({ statusCode: 500, statusMessage: "Failed to fetch blog posts", cause: error });
+    // Safe server-side logging without exposing DB internals to the client
+    console.error("blog posts fetch failed");
+    throw createError({ statusCode: 500, statusMessage: "Failed to fetch blog posts" });
   }
 
   return { data, error: null };

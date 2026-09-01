@@ -150,7 +150,7 @@ const Contact = () => {
 
   // Build Gmail compose URL using URLSearchParams for safety
   const gmailComposeUrl = (() => {
-    const canonicalEmail = site.contact.canonicalEmail || site.contact.email?.split(",")[0]?.trim() || "";
+    const canonicalEmail = site.contact.canonicalEmail || "";
     if (!canonicalEmail) return null;
     const params = new URLSearchParams({
       view: "cm",

@@ -1,4 +1,4 @@
-import { defineHandler, getRequestHeaders } from "nitro/h3";
+import { defineHandler, getRequestHeaders, createError } from "nitro/h3";
 import { createClient } from "@supabase/supabase-js";
 
 export default defineHandler(async (event) => {
@@ -16,7 +16,7 @@ export default defineHandler(async (event) => {
   const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseAnonKey) {
-    throw createError({ statusCode: 500, statusMessage: "Supabase configuration not available" });
+    throw createError({ statusCode: 500, statusMessage: "Server configuration error" });
   }
 
   // Create Supabase client with user's token for RLS enforcement

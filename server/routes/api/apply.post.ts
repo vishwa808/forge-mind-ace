@@ -2,6 +2,8 @@ import { defineHandler, getRequestIP } from "nitro";
 import { readBody, createError } from "nitro/h3";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
+import { verifyTurnstile } from "../lib/captcha";
+import { enforceRateLimit } from "../../middleware/rate-limit";
 
 // Known program types from the application content
 const VALID_PROGRAM_TYPES = ["internship", "course", "ambassador"] as const;
@@ -14,8 +16,7 @@ const PROGRAM_ALLOWLIST = {
   ambassador: ["A Square Ambassador Program"],
 } as const;
 
-// Known program names
-type ProgramName = (typeof PROGRAM_ALLOWLIST)[keyof typeof PROGRAM_ALLOWLIST][number];
+const HONEYPOT_FIELD = "website";
 
 // Validation schema with strict mode to reject unknown fields
 const applicationSchema = z
@@ -32,22 +33,46 @@ const applicationSchema = z
       .trim()
       .min(1, "Program name is required")
       .max(200),
+    // Honeypot field - must be empty
+    [HONEYPOT_FIELD]: z.string().optional(),
+    // Optional Turnstile token from client
+    "cf-turnstile-response": z.string().optional(),
+    "turnstile-token": z.string().optional(),
+    "__cf_challenge": z.string().optional(),
   })
+  .strict() // Reject any unknown fields
+  .refine(
+    (data) => {
+      // Honeypot must be empty/undefined
+      const hp = (data as Record<string, unknown>)[HONEYPOT_FIELD];
+      if (typeof hp === "string" && hp.length > 0) return false;
+      return true;
+    },
+    { message: "Spam protection failed", path: [HONEYPOT_FIELD] }
+  )
   .refine(
     (data) => {
       // program_name must be valid for the given program_type
-      const allowed = PROGRAM_ALLOWLIST[data.program_type as keyof typeof PROGRAM_ALLOWLIST];
-      return allowed ? allowed.includes(data.program_name) : false;
+      const allowed =
+        PROGRAM_ALLOWLIST[data.program_type as keyof typeof PROGRAM_ALLOWLIST];
+      return allowed ? allowed.includes(data.program_name as never) : false;
     },
     { message: "Invalid program name for selected program type", path: ["program_name"] }
-  )
-  .strict(); // Reject any unknown fields
+  );
 
 export default defineHandler(async (event) => {
   try {
+    // Enforce per-IP rate limit: 5 submissions / 10 minutes
+    enforceRateLimit(event, {
+      max: 5,
+      windowMs: 10 * 60_000,
+      message: "Too many applications. Please wait before trying again.",
+      prefix: "/api/apply",
+    });
+
     const body = await readBody(event);
 
-    // Validate form data strictly - rejects unknown fields
+    // Validate form data strictly - rejects unknown fields and honeypot
     const parsed = applicationSchema.safeParse(body);
     if (!parsed.success) {
       throw createError({
@@ -67,14 +92,31 @@ export default defineHandler(async (event) => {
       program_name,
     } = parsed.data;
 
-    // Get client IP for rate limiting context (already enforced by middleware)
+    // Verify Turnstile CAPTCHA token (skipped if TURNSTILE_SECRET_KEY is not configured)
+    const turnstileToken =
+      (body as Record<string, unknown>)["cf-turnstile-response"] ||
+      (body as Record<string, unknown>)["turnstile-token"] ||
+      (body as Record<string, unknown>)["__cf_challenge"] ||
+      undefined;
+    const captchaValid = await verifyTurnstile(turnstileToken as string | undefined);
+    if (!captchaValid) {
+      throw createError({
+        statusCode: 400,
+        statusMessage: "Invalid form submission",
+      });
+    }
+
+    // Get client IP for logging context (no PII in logs)
     const ip = getRequestIP(event, { xForwardedFor: true }) || "unknown";
 
-    // Use service role key for bypassing RLS on public application form
+    // Use service role key for inserting into program_applications.
+    // The service-role key remains server-side only; it is never sent to the client.
     const supabaseUrl = process.env.SUPABASE_URL;
     const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
     if (!supabaseUrl || !supabaseServiceRoleKey) {
+      // Safe server-side logging - no PII
+      console.error("Application form: server configuration missing");
       throw createError({
         statusCode: 500,
         statusMessage: "Server configuration error",
@@ -113,8 +155,8 @@ export default defineHandler(async (event) => {
       success: true,
       message: "Application submitted successfully",
     };
-  } catch (error) {
-    if (error.statusCode) {
+  } catch (error: any) {
+    if (error?.statusCode) {
       // Re-throw Nitro errors as-is
       throw error;
     }
