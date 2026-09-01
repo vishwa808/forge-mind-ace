@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { NavLink, Link } from "react-router-dom";
-import { Award, Menu, X } from "lucide-react";
+import { Award, KeyRound, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ModeToggle } from "./theme/ModeToggle";
 import { Magnetic } from "./fx/Magnetic";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/components/AuthProvider";
 
 const links = [
   { to: "/", label: "Home" },
@@ -15,6 +16,7 @@ const links = [
 ];
 
 export const SiteHeader = () => {
+  const { session, isAdmin } = useAuth();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -78,6 +80,13 @@ export const SiteHeader = () => {
               </span>
             </div>
             <ModeToggle />
+            <Link
+              to={isAdmin ? "/admin" : "/login"}
+              className="inline-flex items-center gap-2 px-2 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-primary"
+            >
+              <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
+              {session ? "Control room" : "Operator login"}
+            </Link>
             <Magnetic>
               <Link to="/contact" className="cta-gold">
                 Execute Now
@@ -124,6 +133,10 @@ export const SiteHeader = () => {
                   {l.label}
                 </NavLink>
               ))}
+              <Link to={isAdmin ? "/admin" : "/login"} onClick={() => setOpen(false)} className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground hover:text-primary">
+                <KeyRound className="h-4 w-4" aria-hidden="true" />
+                {session ? "Control room" : "Operator login"}
+              </Link>
               <Link to="/contact" onClick={() => setOpen(false)} className="cta-gold mt-2 self-start">
                 Execute Now
               </Link>
