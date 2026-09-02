@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { Button as SpinnerButton } from "@/components/Button";
 import { toast } from "sonner";
 import { apiPost, ApiError, isOffline } from "@/lib/api";
 
@@ -131,9 +132,9 @@ export const ApplyDialog = ({ open, onOpenChange, programType, programName }: Ap
 
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>Cancel</Button>
-            <Button type="submit" disabled={submitting || isOffline()} className="cta-glow bg-primary text-primary-foreground hover:bg-primary/90">
-              {submitting ? "Submitting…" : "Submit application"}
-            </Button>
+            <SpinnerButton type="submit" disabled={submitting || isOffline()} loading={submitting} className="bg-primary text-primary-foreground hover:bg-primary/90">
+              Submit application
+            </SpinnerButton>
           </DialogFooter>
         </form>
       </DialogContent>

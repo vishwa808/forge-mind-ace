@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { Award, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ModeToggle } from "./theme/ModeToggle";
-import { Magnetic } from "./fx/Magnetic";
+import { Magnetic } from "@/components/fx/Magnetic";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -24,6 +24,23 @@ export const SiteHeader = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Close menu on route change
+  useEffect(() => {
+    if (open) setOpen(false);
+  }, [location.pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Trap focus and prevent body scroll when menu is open
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
+
+  const toggleMenu = useCallback(() => setOpen((v) => !v), []);
 
   return (
     <div className="sticky top-3 z-50 px-3 sm:top-5 sm:px-6">
@@ -56,8 +73,8 @@ export const SiteHeader = () => {
                 end={l.to === "/"}
                 className={({ isActive }) =>
                   cn(
-                    "px-3 py-2 text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-foreground",
-                    isActive && "text-primary"
+                    "nav-active-indicator group relative px-3 py-2 text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-foreground",
+                    isActive && "is-active text-primary"
                   )
                 }
               >
@@ -95,18 +112,37 @@ export const SiteHeader = () => {
               <Award className="h-5 w-5 text-gold" aria-hidden="true" />
             </span>
             <button
-              className="inline-flex h-10 w-10 items-center justify-center border border-border"
+              className="inline-flex h-10 w-10 items-center justify-center border border-border transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
+              aria-controls="mobile-menu"
+              onClick={toggleMenu}
             >
-              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              <span className="sr-only">{open ? "Close" : "Open"} menu</span>
+              <span className="relative flex h-5 w-5 items-center justify-center">
+                <Menu
+                  className={cn(
+                    "absolute h-5 w-5 transition-all duration-300",
+                    open ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"
+                  )}
+                />
+                <X
+                  className={cn(
+                    "absolute h-5 w-5 transition-all duration-300",
+                    open ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0"
+                  )}
+                />
+              </span>
             </button>
           </div>
         </div>
 
+        {/* Animated mobile menu */}
         {open && (
-          <div className="mt-2 border-t border-border/60 lg:hidden">
+          <div
+            id="mobile-menu"
+            className="nav-mobile-menu mt-2 border-t border-border/60 lg:hidden"
+          >
             <nav className="flex flex-col gap-1 px-4 py-3" aria-label="Mobile">
               {links.map((l) => (
                 <NavLink
@@ -116,7 +152,7 @@ export const SiteHeader = () => {
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
                     cn(
-                      "px-3 py-2 text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground hover:text-foreground",
+                      "nav-active-indicator is-active px-3 py-2 text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-foreground",
                       isActive && "text-primary"
                     )
                   }
@@ -124,7 +160,11 @@ export const SiteHeader = () => {
                   {l.label}
                 </NavLink>
               ))}
-              <Link to="/contact" onClick={() => setOpen(false)} className="cta-gold mt-2 self-start">
+              <Link
+                to="/contact"
+                onClick={() => setOpen(false)}
+                className="cta-gold mt-2 self-start"
+              >
                 Execute Now
               </Link>
             </nav>

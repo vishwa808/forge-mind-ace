@@ -4,6 +4,7 @@ import { Section } from "@/components/Section";
 import { LaserCard } from "@/components/fx/LaserCard";
 import { Magnetic } from "@/components/fx/Magnetic";
 import { Reveal } from "@/components/fx/Reveal";
+import { RoleCardSkeleton } from "@/components/fx/SkeletonCards";
 import { ApplyDialog } from "@/components/ApplyDialog";
 import { Briefcase, MapPin, Mail, ChevronDown, ArrowRight } from "lucide-react";
 import { SEO } from "@/components/SEO";
@@ -374,7 +375,11 @@ const Careers = () => {
       {/* ── Open Roles (from Supabase) ──────────────────────────────────── */}
       <Section eyebrow="Open Roles" title={<>Join the <span className="gradient-text">core team.</span></>}>
         {loading ? (
-          <p className="text-center text-muted-foreground">Loading…</p>
+          <div className="space-y-4">
+            {[1, 2, 3].map((i) => (
+              <RoleCardSkeleton key={i} />
+            ))}
+          </div>
         ) : error ? (
           <LaserCard className="mx-auto max-w-xl text-center">
             <Briefcase className="mx-auto h-8 w-8 text-primary" />

@@ -1,8 +1,9 @@
 "use client";
 
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { motion, Variants } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { ScrollReveal } from "@/components/fx/ScrollReveal";
 
 type Mode = "rise" | "blur" | "split" | "unfold";
 
@@ -13,9 +14,9 @@ interface RevealProps {
   className?: string;
   /** Use IntersectionObserver instead of Framer Motion's whileInView (default: false) */
   useIO?: boolean;
-  /** Trigger threshold for IntersectionObserver (0-1) */
+  /** Trigger threshold (0-1) */
   threshold?: number;
-  /** Duration in ms, overrides Framer default */
+  /** Duration in seconds, overrides Framer default */
   duration?: number;
 }
 
@@ -57,10 +58,18 @@ const variants: Record<Mode, Variants> = {
   },
 };
 
+const dirMap: Record<Mode, "up" | "down" | "left" | "right"> = {
+  rise: "up",
+  blur: "up",
+  split: "left",
+  unfold: "up",
+};
+
 /**
- * Animated reveal component using Framer Motion's whileInView.
- * Automatically disables complex animations when prefers-reduced-motion is active.
- * Uses GPU-friendly properties (transform, opacity, filter).
+ * Animated reveal component.
+ * Uses Framer Motion's whileInView by default (GPU-friendly: opacity, transform, filter).
+ * Falls back to IntersectionObserver when `useIO` is true.
+ * Automatically reduces animations when `prefers-reduced-motion` is active.
  */
 export const Reveal = ({
   children,
@@ -71,23 +80,13 @@ export const Reveal = ({
   threshold,
   duration,
 }: RevealProps) => {
-  // Detect reduced motion preference
-  const [prefersReduced, setPrefersReduced] = useReducedMotion();
-
+  const prefersReduced = useReducedMotion();
   const activeVariants = prefersReduced ? reducedVariants : variants;
   const dur = duration ?? 0.8;
 
   if (useIO) {
-    // Fallback: use IntersectionObserver-based ScrollReveal
-    const { ScrollReveal: SR } = require("@/components/fx/ScrollReveal");
-    const dirMap: Record<Mode, "up" | "down" | "left" | "right"> = {
-      rise: "up",
-      blur: "up",
-      split: "left",
-      unfold: "up",
-    };
     return (
-      <SR
+      <ScrollReveal
         className={className}
         direction={dirMap[mode]}
         delay={delay * 1000}
@@ -95,7 +94,7 @@ export const Reveal = ({
         threshold={threshold ?? 0.15}
       >
         {children}
-      </SR>
+      </ScrollReveal>
     );
   }
 
@@ -103,10 +102,7 @@ export const Reveal = ({
     <motion.div
       initial="hidden"
       whileInView="show"
-      viewport={{
-        once: true,
-        amount: threshold ?? 0.25,
-      }}
+      viewport={{ once: true, amount: threshold ?? 0.25 }}
       variants={activeVariants[mode]}
       transition={{ delay, duration: dur }}
       className={cn(className)}
@@ -116,22 +112,22 @@ export const Reveal = ({
   );
 };
 
-/** Hook that returns true if the user prefers reduced motion */
+/** Returns true when the user has requested reduced motion via OS/browser settings. */
 function useReducedMotion(): boolean {
   const [prefersReduced, setPrefersReduced] = useState(() =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    typeof window !== "undefined"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false
   );
 
-  // Only attach listener in browser environment
   if (typeof window !== "undefined") {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const handler = (e: MediaQueryListEvent) => setPrefersReduced(e.matches);
     mq.addEventListener("change", handler);
-    // Note: cleanup handled at component level by useEffect in the component using this hook.
-    // For this hook, we don't need to clean up since it just returns a boolean.
+    return prefersReduced;
   }
 
-  return prefersReduced;
+  return false;
 }
 
 export default Reveal;

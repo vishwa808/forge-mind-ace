@@ -211,8 +211,10 @@ const Contact = () => {
             </div>
             <div className="flex flex-col gap-3 pt-2 sm:flex-row">
               <input type="text" name="website" className="hidden" tabIndex={-1} aria-hidden="true" autoComplete="off" placeholder="Leave this field empty" />
-              <button type="submit" disabled={submitting || isOffline()} className="cta-gold disabled:opacity-60">
-                {submitting ? "Transmitting…" : "Deploy Inquiry"}
+              <button type="submit" disabled={submitting || isOffline()} className="cta-gold relative disabled:opacity-60">
+                {submitting && <span className="btn-spinner" aria-hidden="true" />}
+                <span className={submitting ? "invisible" : ""}>Deploy Inquiry</span>
+                {submitting && <span className="absolute inset-0 flex items-center justify-center text-primary-foreground">Transmitting…</span>}
               </button>
               {wa && (
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="cta-ghost">
