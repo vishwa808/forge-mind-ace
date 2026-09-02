@@ -59,8 +59,7 @@ export const LaserCard = ({
       onMouseLeave={handleMouseLeave}
       className={cn(
         "laser-card glass relative overflow-hidden p-6 sm:p-8",
-        "transition-all duration-300",
-        "will-change: transform, opacity",
+        "card-hover",
         className
       )}
       style={{

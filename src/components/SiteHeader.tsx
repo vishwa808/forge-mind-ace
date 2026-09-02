@@ -19,10 +19,25 @@ export const SiteHeader = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    // Throttled scroll detection — only triggers a re-render when the boolean
+    // actually changes (threshold = 24px). Uses rAF to batch state updates.
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        setScrolled((prev) => {
+          const next = window.scrollY > 24;
+          return next === prev ? prev : next;
+        });
+      });
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   // Close menu on route change

@@ -1,5 +1,5 @@
 import { Routes, Route, useLocation } from "react-router-dom";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Layout } from "./components/Layout";
 import { HttpsRedirect } from "./components/HttpsRedirect";
@@ -16,15 +16,34 @@ const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 /**
+ * Hook: subscribes to the prefers-reduced-motion media query, with proper cleanup.
+ */
+function usePrefersReducedMotion(): boolean {
+  const [reduced, setReduced] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const handler = (e: MediaQueryListEvent) => setReduced(e.matches);
+    setReduced(mq.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
+  return reduced;
+}
+
+/**
  * Page transition wrapper.
  * Uses a subtle fade + slide-up to avoid jarring cuts between routes.
- * Duration is intentionally short (250ms) so it never blocks navigation.
+ * Duration is intentionally short (~250ms) so it never blocks navigation.
  * Respects prefers-reduced-motion by collapsing to an instant transition.
  */
 const PageTransition = ({ children }: { children: React.ReactNode }) => {
-  const reduced =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = usePrefersReducedMotion();
 
   if (reduced) {
     return <>{children}</>;

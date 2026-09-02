@@ -94,7 +94,7 @@ export const PricingTable = ({
           <div
             key={plan.name}
             className={cn(
-              "relative flex flex-col rounded-none border transition-all duration-300",
+              "card-hover relative flex flex-col rounded-none border",
               plan.highlighted
                 ? "border-primary bg-surface/80 shadow-[0_0_40px_hsl(var(--primary)/0.15)]"
                 : "border-border/60 bg-surface/40 hover:border-primary/40",

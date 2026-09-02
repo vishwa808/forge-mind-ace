@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { motion, Variants } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { ScrollReveal } from "@/components/fx/ScrollReveal";
@@ -66,6 +66,33 @@ const dirMap: Record<Mode, "up" | "down" | "left" | "right"> = {
 };
 
 /**
+ * Returns true when the user has requested reduced motion via OS/browser settings.
+ * Properly cleans up the listener on unmount.
+ */
+function useReducedMotion(): boolean {
+  const [prefersReduced, setPrefersReduced] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const handler = (e: MediaQueryListEvent) => setPrefersReduced(e.matches);
+
+    // Sync with current value
+    setPrefersReduced(mq.matches);
+
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
+  return prefersReduced;
+}
+
+/**
  * Animated reveal component.
  * Uses Framer Motion's whileInView by default (GPU-friendly: opacity, transform, filter).
  * Falls back to IntersectionObserver when `useIO` is true.
@@ -110,24 +137,6 @@ export const Reveal = ({
       {children}
     </motion.div>
   );
-};
-
-/** Returns true when the user has requested reduced motion via OS/browser settings. */
-function useReducedMotion(): boolean {
-  const [prefersReduced, setPrefersReduced] = useState(() =>
-    typeof window !== "undefined"
-      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      : false
-  );
-
-  if (typeof window !== "undefined") {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const handler = (e: MediaQueryListEvent) => setPrefersReduced(e.matches);
-    mq.addEventListener("change", handler);
-    return prefersReduced;
-  }
-
-  return false;
 }
 
 export default Reveal;

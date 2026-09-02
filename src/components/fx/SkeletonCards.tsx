@@ -7,6 +7,9 @@ interface SkeletonCardProps {
   lines?: number;
 }
 
+/** Stable line widths — no Math.random() to avoid hydration mismatch. */
+const LINE_WIDTHS = ["95%", "80%", "90%", "70%", "85%"] as const;
+
 /**
  * Skeleton card shown during async data fetching.
  * Uses shimmer animation with zero layout shift.
@@ -25,7 +28,7 @@ export const SkeletonCard = ({ className, lines = 3 }: SkeletonCardProps) => {
         <div
           key={i}
           className="skeleton h-4 rounded"
-          style={{ width: `${70 + Math.random() * 30}%` }}
+          style={{ width: LINE_WIDTHS[i % LINE_WIDTHS.length] }}
         />
       ))}
     </div>
