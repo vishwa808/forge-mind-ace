@@ -31,17 +31,17 @@ export const SiteFooter = () => (
       <div>
         <h3 className="mb-3 text-sm font-semibold text-foreground">Explore</h3>
         <ul className="space-y-2 text-sm text-muted-foreground">
-          <li><Link className="link-underline hover:text-foreground" to="/about">About</Link></li>
-          <li><Link className="link-underline hover:text-foreground" to="/services">Services</Link></li>
-          <li><Link className="link-underline hover:text-foreground" to="/academy">Academy</Link></li>
-          <li><Link className="link-underline hover:text-foreground" to="/careers">Careers</Link></li>
-          <li><Link className="link-underline hover:text-foreground" to="/contact">Contact</Link></li>
+          <li><Link className="hover:text-foreground" to="/about">About</Link></li>
+          <li><Link className="hover:text-foreground" to="/services">Services</Link></li>
+          <li><Link className="hover:text-foreground" to="/academy">Academy</Link></li>
+          <li><Link className="hover:text-foreground" to="/careers">Careers</Link></li>
+          <li><Link className="hover:text-foreground" to="/contact">Contact</Link></li>
         </ul>
 
         <h3 className="mb-3 mt-6 text-sm font-semibold text-foreground">Governance</h3>
         <ul className="space-y-2 text-xs text-muted-foreground">
-          <li><Link className="link-underline hover:text-foreground flex items-center gap-1" to="/privacy"><ShieldCheck className="h-3 w-3 text-primary" /> Privacy Policy</Link></li>
-          <li><Link className="link-underline hover:text-foreground" to="/terms">Terms of Service</Link></li>
+          <li><Link className="hover:text-foreground flex items-center gap-1" to="/privacy"><ShieldCheck className="h-3 w-3 text-primary" /> Privacy Policy</Link></li>
+          <li><Link className="hover:text-foreground" to="/terms">Terms of Service</Link></li>
         </ul>
       </div>
 

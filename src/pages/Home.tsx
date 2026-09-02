@@ -19,24 +19,9 @@ const Home = () => {
 
       {/* HERO SECTION */}
       <section className="relative min-h-[92vh] overflow-hidden border-b border-primary/20 px-6 py-24 md:px-16 lg:px-20">
-        {/* Subtle decorative accent — top-right corner */}
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="absolute top-0 right-0 hidden h-full w-1/2 border-l border-primary/10 lg:block" />
           <div className="absolute top-1/2 left-0 h-px w-full bg-primary/10" />
-          {/* Decorative floating accent — top-right */}
-          <div className="absolute right-12 top-20 hidden lg:block">
-            <div className="float-slower relative">
-              <div className="absolute inset-0 h-32 w-32 -rotate-45 animate-pulse-soft rounded-full border border-primary/20" />
-              <div className="absolute left-6 top-6 h-16 w-16 -rotate-12 rounded-full border border-primary/30 opacity-60" />
-            </div>
-          </div>
-          {/* Bottom-left subtle grid accent */}
-          <div className="absolute bottom-8 left-8 hidden lg:block">
-            <div className="float-slow relative">
-              <div className="h-20 w-20 border border-primary/20" />
-              <div className="absolute inset-2 border border-primary/10" />
-            </div>
-          </div>
         </div>
 
         <div className="relative z-10 mx-auto flex min-h-[76vh] max-w-7xl flex-col justify-center">
@@ -67,7 +52,7 @@ const Home = () => {
                 <Magnetic>
                   <Link
                     to="/contact"
-                    className="card-lift inline-flex items-center gap-4 bg-foreground px-10 py-5 text-sm font-medium uppercase tracking-[0.18em] text-background transition-colors duration-300 hover:bg-primary-glow"
+                    className="inline-flex items-center gap-4 bg-foreground px-10 py-5 text-sm font-medium uppercase tracking-[0.18em] text-background transition-colors duration-300 hover:bg-primary-glow"
                   >
                     Initiate Project
                     <ArrowRight className="h-4 w-4" />
@@ -115,7 +100,7 @@ const Home = () => {
               return (
                 <Reveal key={svc.title} mode="rise" delay={i * 0.08}>
                   <article
-                    className={`card-hover h-full p-10 transition-colors duration-500 sm:p-12 ${inverted ? "bg-foreground text-background" : "border-b border-border/60 hover:bg-surface lg:border-b-0"}`}
+                    className={`h-full p-10 transition-colors duration-500 sm:p-12 ${inverted ? "bg-foreground text-background" : "border-b border-border/60 hover:bg-surface lg:border-b-0"}`}
                   >
                     <span
                       className={`font-serif text-5xl italic ${inverted ? "text-background/60" : "text-primary-glow"}`}
