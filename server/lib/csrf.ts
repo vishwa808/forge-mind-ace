@@ -2,16 +2,26 @@ import { getRequestHeader, setResponseHeader, createError } from "nitro/h3";
 
 /**
  * Allowed origins for CSRF protection on public JSON endpoints.
- * - Production: asquareinnovations.in
+ * - Production: asquareinnovations.in and www.asquareinnovations.in
  * - Development: localhost on common dev ports
+ * - Preview: Vercel preview URLs (*.vercel.app)
  */
 const ALLOWED_ORIGINS = new Set([
   "https://asquareinnovations.in",
+  "https://www.asquareinnovations.in",
   // Local development origins
   "http://localhost:3000",
   "http://localhost:5173",
   "http://localhost:4173",
 ]);
+
+/**
+ * Checks if the origin matches Vercel preview patterns.
+ * Accepts any *.vercel.app subdomain for preview environments.
+ */
+function isVercelPreviewOrigin(origin: string): boolean {
+  return /^https:\/\/[^.]+\.vercel\.app$/.test(origin);
+}
 
 /**
  * CSRF guard for JSON POST endpoints.
@@ -35,14 +45,20 @@ export function validateOrigin(event: any): ReturnType<typeof createError> | nul
     return null;
   }
 
-  if (!ALLOWED_ORIGINS.has(origin)) {
-    return createError({
-      statusCode: 403,
-      statusMessage: "Forbidden",
-    });
+  // Check exact matches first
+  if (ALLOWED_ORIGINS.has(origin)) {
+    return null;
   }
 
-  return null;
+  // Check for Vercel preview origins
+  if (isVercelPreviewOrigin(origin)) {
+    return null;
+  }
+
+  return createError({
+    statusCode: 403,
+    statusMessage: "Forbidden",
+  });
 }
 
 /**
