@@ -54,7 +54,7 @@ export const ApplyDialog = ({ open, onOpenChange, programType, programName }: Ap
         motivation: parsed.data.motivation,
         website: parsed.data.website || "",
       });
-      toast.success("Application received. We'll review and respond shortly.");
+      toast.success("Thank you! Your application has been submitted successfully. Our team will review your details and contact you if required.");
       setForm({ full_name: "", email: "", phone: "", education: "", experience: "", motivation: "", website: "" });
       onOpenChange(false);
     } catch (error) {

@@ -123,7 +123,7 @@ const Contact = () => {
         message: parsed.data.message,
         website: parsed.data.website || "",
       });
-      toast.success("Message received. We'll be in touch shortly.");
+      toast.success("Thank you for contacting A² Innovations. Your message has been received successfully.");
       setForm({ name: "", email: "", phone: "", inquiry_type: "corporate", message: "", website: "" });
     } catch (error) {
       if (error instanceof ApiError) {

@@ -8,7 +8,9 @@ import { Resend } from "resend";
 // cannot influence the destination (no header injection vector).
 // -----------------------------------------------------------------------
 
-const TO_EMAIL = "asquareinnovationsinfo@gmail.com";
+// Recipient email address for notifications. Defaults to the production
+// inbox but can be overridden per environment via NOTIFY_EMAIL env var.
+const TO_EMAIL = process.env.NOTIFY_EMAIL || "asquareinnovationsinfo@gmail.com";
 
 let resendClient: Resend | null = null;
 function getClient(): Resend | null {
@@ -53,6 +55,30 @@ function isEmailConfigured(): boolean {
   return Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
 }
 
+/**
+ * Normalize an email address for use in email headers.
+ * - Lowercases the domain part
+ * - Strips display-name syntax (e.g., "Foo <foo@bar.com>" -> "foo@bar.com")
+ * - Trims whitespace
+ * This reduces the chance of malformed-but-syntactically-valid addresses
+ * being delivered as reply-to targets.
+ */
+function normalizeEmailForHeader(email: string): string {
+  if (!email || typeof email !== "string") return email;
+  
+  // Strip display-name syntax: "Name <email@domain.com>" -> "email@domain.com"
+  const match = email.match(/<([^>]+)>$/);
+  const normalized = match ? match[1] : email;
+  
+  // Lowercase the domain part
+  const [localPart, domainPart] = normalized.split("@");
+  if (domainPart) {
+    return `${localPart}@${domainPart.toLowerCase()}`;
+  }
+  
+  return normalized.trim();
+}
+
 interface JobApplicationEmailInput {
   full_name: string;
   email: string;
@@ -82,16 +108,11 @@ function buildJobApplicationHtml(data: JobApplicationEmailInput): string {
 
   const rows = fields
     .map(
-      ([label, value]) => `
-        <tr>
-          <td style="padding:6px 12px;font-weight:600;color:#475569;width:160px;border-bottom:1px solid #e2e8f0;vertical-align:top;">${escapeHtml(label)}</td>
-          <td style="padding:6px 12px;border-bottom:1px solid #e2e8f0;vertical-align:top;">${escapeHtml(value) || "<em style=\\"color:#94a3b8\\">Not provided</em>"}</td>
-        </tr>`
+      ([label, value]) => `\n        <tr>\n          <td style="padding:6px 12px;font-weight:600;color:#475569;width:160px;border-bottom:1px solid #e2e8f0;vertical-align:top;">${escapeHtml(label)}</td>\n          <td style="padding:6px 12px;border-bottom:1px solid #e2e8f0;vertical-align:top;">${escapeHtml(value) || "<em style=\\"color:#94a3b8\\">Not provided</em>"}</td>\n        </tr>`
     )
     .join("");
 
-  return `
-    <div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;color:#0f172a;">
+  return `\n    <div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;color:#0f172a;">
       <div style="background:#0f172a;color:#f8fafc;padding:20px 24px;text-align:center;">
         <h1 style="margin:0;font-size:18px;letter-spacing:0.08em;">A² INNOVATIONS</h1>
         <p style="margin:6px 0 0;font-size:14px;opacity:0.85;">NEW JOB APPLICATION</p>
@@ -130,16 +151,11 @@ function buildContactFormHtml(data: ContactFormEmailInput): string {
 
   const rows = fields
     .map(
-      ([label, value]) => `
-        <tr>
-          <td style="padding:6px 12px;font-weight:600;color:#475569;width:160px;border-bottom:1px solid #e2e8f0;vertical-align:top;">${escapeHtml(label)}</td>
-          <td style="padding:6px 12px;border-bottom:1px solid #e2e8f0;vertical-align:top;">${escapeHtml(value) || "<em style=\\"color:#94a3b8\\">Not provided</em>"}</td>
-        </tr>`
+      ([label, value]) => `\n        <tr>\n          <td style="padding:6px 12px;font-weight:600;color:#475569;width:160px;border-bottom:1px solid #e2e8f0;vertical-align:top;">${escapeHtml(label)}</td>\n          <td style="padding:6px 12px;border-bottom:1px solid #e2e8f0;vertical-align:top;">${escapeHtml(value) || "<em style=\\"color:#94a3b8\\">Not provided</em>"}</td>\n        </tr>`
     )
     .join("");
 
-  return `
-    <div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;color:#0f172a;">
+  return `\n    <div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;color:#0f172a;">
       <div style="background:#0f172a;color:#f8fafc;padding:20px 24px;text-align:center;">
         <h1 style="margin:0;font-size:18px;letter-spacing:0.08em;">A² INNOVATIONS</h1>
         <p style="margin:6px 0 0;font-size:14px;opacity:0.85;">NEW CONTACT FORM SUBMISSION</p>
@@ -190,7 +206,7 @@ export async function sendJobApplicationEmail(
       from: process.env.EMAIL_FROM as string,
       to: [TO_EMAIL],
       // Hard-coded recipient — user input never reaches the headers.
-      replyTo: data.email,
+      replyTo: normalizeEmailForHeader(data.email),
       subject,
       html: buildJobApplicationHtml(data),
     });
@@ -230,7 +246,7 @@ export async function sendContactFormEmail(
     const { data: sent, error } = await client.emails.send({
       from: process.env.EMAIL_FROM as string,
       to: [TO_EMAIL],
-      replyTo: data.email,
+      replyTo: normalizeEmailForHeader(data.email),
       subject,
       html: buildContactFormHtml(data),
     });
