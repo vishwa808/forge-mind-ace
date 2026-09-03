@@ -4,6 +4,7 @@ import { Layout } from "./components/Layout";
 import { HttpsRedirect } from "./components/HttpsRedirect";
 import { AuthProvider } from "./components/AuthProvider";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { ThemeProvider } from "./components/theme/ThemeContext";
 
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
@@ -20,12 +21,13 @@ const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 function App() {
   return (
     <AuthProvider>
-      <HttpsRedirect />
-      <Suspense fallback={null}>
-        <Routes>
+      <ThemeProvider>
+        <HttpsRedirect />
+        <Suspense fallback={null}>
+          <Routes>
           <Route path="/login" element={<Login />} />
           <Route
-            path="/admin"
+            path="/admin/*"
             element={
               <ProtectedRoute>
                 <AdminDashboard />
@@ -43,8 +45,9 @@ function App() {
             <Route path="/terms" element={<TermsOfService />} />
             <Route path="*" element={<NotFound />} />
           </Route>
-        </Routes>
-      </Suspense>
+          </Routes>
+        </Suspense>
+      </ThemeProvider>
     </AuthProvider>
   );
 }
