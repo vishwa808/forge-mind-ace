@@ -1,10 +1,8 @@
-// The generic Supabase proxy has been removed for security reasons.
-// All Supabase operations should use dedicated, narrow API endpoints
-// (e.g., /api/careers/roles) that hard-code the table, allowed columns,
-// and row-ownership predicate.
-//
-// Importing the supabaseApi wrapper is no longer supported.
-// If you need to add a new Supabase operation, create a dedicated endpoint
-// in server/routes/api/ instead of using a generic proxy.
+import { createClient } from "@supabase/supabase-js";
 
-export {};
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL ?? "";
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY ?? "";
+
+// Client-side Supabase instance for auth and row-level-security-gated reads only.
+// Never expose the service role key or perform privileged operations from the browser.
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
