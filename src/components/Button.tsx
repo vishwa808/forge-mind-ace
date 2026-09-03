@@ -11,7 +11,7 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<string, string> = {
   primary:
-    "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-[0_0_20px_hsl(var(--primary)/0.30)] active:scale-[0.97]",
+    "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-[0_0_20px_hsl(var(--primary)/0.30)] hover:-translate-y-0.5 active:scale-[0.97]",
   secondary:
     "bg-secondary text-secondary-foreground hover:bg-secondary/80 active:scale-[0.97]",
   ghost:

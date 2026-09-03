@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link, useLocation } from "react-router-dom";
 import { Award, KeyRound, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ModeToggle } from "./theme/ModeToggle";
@@ -17,6 +17,7 @@ const links = [
 
 export const SiteHeader = () => {
   const { session, isAdmin } = useAuth();
+  const location = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -30,7 +31,7 @@ export const SiteHeader = () => {
   // Close menu on route change
   useEffect(() => {
     if (open) setOpen(false);
-  }, [location.pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [location.pathname, open]);
 
   // Trap focus and prevent body scroll when menu is open
   useEffect(() => {
@@ -75,7 +76,7 @@ export const SiteHeader = () => {
                 end={l.to === "/"}
                 className={({ isActive }) =>
                   cn(
-                    "nav-active-indicator group relative px-3 py-2 text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-foreground",
+                    "nav-active-indicator group relative px-3 py-2 text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm",
                     isActive && "is-active text-primary"
                   )
                 }
@@ -161,7 +162,7 @@ export const SiteHeader = () => {
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
                     cn(
-                      "nav-active-indicator is-active px-3 py-2 text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-foreground",
+                      "nav-active-indicator is-active px-3 py-2 text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm",
                       isActive && "text-primary"
                     )
                   }
