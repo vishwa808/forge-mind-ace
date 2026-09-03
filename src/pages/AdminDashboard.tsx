@@ -46,7 +46,7 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/components/AuthProvider";
 import { useLuxuryTheme } from "@/components/theme/ThemeContext";
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/client";
 import { site } from "@/lib/site";
 
 type ContactStatus = "new" | "in_progress" | "resolved" | "archived";
@@ -126,11 +126,13 @@ const AdminDashboard = () => {
   const [saving, setSaving] = useState(false);
 
   const loadData = async () => {
+    const sb = getSupabase();
+    if (!sb) { toast.error("Database not configured."); setLoading(false); return; }
     setLoading(true);
     const [openingResult, leadResult, roleResult] = await Promise.all([
-      supabase.from("careers_open_roles").select("*").order("created_at", { ascending: false }),
-      supabase.from("contact_submissions").select("*").order("created_at", { ascending: false }),
-      supabase.from("user_roles").select("*").order("created_at", { ascending: false }),
+      sb.from("careers_open_roles").select("*").order("created_at", { ascending: false }),
+      sb.from("contact_submissions").select("*").order("created_at", { ascending: false }),
+      sb.from("user_roles").select("*").order("created_at", { ascending: false }),
     ]);
     if (openingResult.error || leadResult.error || roleResult.error) toast.error("Some portal data could not be loaded.");
     setOpenings((openingResult.data as Opening[]) ?? []);
@@ -157,9 +159,11 @@ const AdminDashboard = () => {
       employment_type: opening.employment_type?.trim() || null,
       apply_email: opening.apply_email?.trim() || null,
     };
+    const sb = getSupabase();
+    if (!sb) { toast.error("Database not configured."); setSaving(false); return; }
     const result = editingId
-      ? await supabase.from("careers_open_roles").update(payload).eq("id", editingId)
-      : await supabase.from("careers_open_roles").insert(payload);
+      ? await sb.from("careers_open_roles").update(payload).eq("id", editingId)
+      : await sb.from("careers_open_roles").insert(payload);
     setSaving(false);
     if (result.error) { toast.error(result.error.message); return; }
     toast.success(editingId ? "Opening updated." : "Opening published.");
@@ -169,29 +173,37 @@ const AdminDashboard = () => {
   };
 
   const deleteOpening = async (id: string) => {
+    const sb = getSupabase();
+    if (!sb) return;
     if (!window.confirm("Remove this opening from the careers pipeline?")) return;
-    const { error } = await supabase.from("careers_open_roles").delete().eq("id", id);
+    const { error } = await sb.from("careers_open_roles").delete().eq("id", id);
     if (error) { toast.error(error.message); return; }
     toast.success("Opening removed.");
     await loadData();
   };
 
   const toggleOpening = async (item: Opening) => {
-    const { error } = await supabase.from("careers_open_roles").update({ active: !item.active }).eq("id", item.id);
+    const sb = getSupabase();
+    if (!sb) return;
+    const { error } = await sb.from("careers_open_roles").update({ active: !item.active }).eq("id", item.id);
     if (error) { toast.error(error.message); return; }
     setOpenings((items) => items.map((current) => current.id === item.id ? { ...current, active: !item.active } : current));
   };
 
   const updateLead = async (id: string, patch: Partial<Pick<Lead, "status" | "admin_notes">>) => {
-    const { error } = await supabase.from("contact_submissions").update(patch).eq("id", id);
+    const sb = getSupabase();
+    if (!sb) return;
+    const { error } = await sb.from("contact_submissions").update(patch).eq("id", id);
     if (error) { toast.error(error.message); return; }
     setLeads((items) => items.map((lead) => lead.id === id ? { ...lead, ...patch } : lead));
     toast.success("Lead updated.");
   };
 
   const deleteLead = async (id: string) => {
+    const sb = getSupabase();
+    if (!sb) return;
     if (!window.confirm("Delete this lead permanently?")) return;
-    const { error } = await supabase.from("contact_submissions").delete().eq("id", id);
+    const { error } = await sb.from("contact_submissions").delete().eq("id", id);
     if (error) { toast.error(error.message); return; }
     setLeads((items) => items.filter((lead) => lead.id !== id));
     toast.success("Lead deleted.");
@@ -201,7 +213,9 @@ const AdminDashboard = () => {
     event.preventDefault();
     const userId = newUserId.trim();
     if (!userId) { toast.error("Enter a user ID."); return; }
-    const { error } = await supabase.from("user_roles").insert({ user_id: userId, role: newRole });
+    const sb = getSupabase();
+    if (!sb) { toast.error("Database not configured."); return; }
+    const { error } = await sb.from("user_roles").insert({ user_id: userId, role: newRole });
     if (error) { toast.error(error.message); return; }
     setNewUserId("");
     toast.success("Role assigned.");

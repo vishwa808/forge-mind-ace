@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { SEO } from "@/components/SEO";
 import { Logo } from "@/components/Logo";
 import { useAuth } from "@/components/AuthProvider";
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/client";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -23,6 +23,11 @@ const Login = () => {
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const supabase = getSupabase();
+    if (!supabase) {
+      toast.error("Authentication is not configured. Please contact support.");
+      return;
+    }
     setSubmitting(true);
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     setSubmitting(false);

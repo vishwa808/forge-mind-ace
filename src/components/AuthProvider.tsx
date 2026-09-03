@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Session, User } from "@supabase/supabase-js";
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/client";
 
 type AuthContextValue = {
   session: Session | null;
@@ -19,6 +19,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
 
   const refreshRole = async () => {
+    const supabase = getSupabase();
+    if (!supabase) {
+      setIsAdmin(false);
+      return;
+    }
     const { data: userData } = await supabase.auth.getUser();
     const currentUser = userData.user;
 
@@ -38,6 +43,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   useEffect(() => {
+    const supabase = getSupabase();
+    if (!supabase) {
+      // Supabase not configured — bail out gracefully so the app still renders.
+      setLoading(false);
+      return;
+    }
+
     let mounted = true;
 
     const initialise = async () => {
@@ -79,7 +91,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       isAdmin,
       loading,
       signOut: async () => {
-        await supabase.auth.signOut();
+        const sb = getSupabase();
+        if (sb) await sb.auth.signOut();
       },
       refreshRole,
     }),
