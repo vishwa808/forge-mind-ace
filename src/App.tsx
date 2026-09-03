@@ -4,6 +4,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Layout } from "./components/Layout";
 import { HttpsRedirect } from "./components/HttpsRedirect";
 import { PageLoader } from "./components/fx/PageLoader";
+import { AuthProvider } from "./components/AuthProvider";
+import { ProtectedRoute } from "./components/ProtectedRoute";
+import { ThemeProvider } from "./components/theme/ThemeContext";
 
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
@@ -14,6 +17,8 @@ const Contact = lazy(() => import("./pages/Contact"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const Login = lazy(() => import("./pages/Login"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 
 /**
  * Page transition wrapper.
@@ -46,89 +51,100 @@ function App() {
   const location = useLocation();
 
   return (
-    <>
-      <HttpsRedirect />
-      <Suspense fallback={<PageLoader />}>
-        <AnimatePresence mode="wait" initial={false}>
-          <Routes location={location} key={location.pathname}>
-            <Route element={<Layout />}>
+    <AuthProvider>
+      <ThemeProvider>
+        <HttpsRedirect />
+        <Suspense fallback={<PageLoader />}>
+          <AnimatePresence mode="wait" initial={false}>
+            <Routes location={location} key={location.pathname}>
+              <Route path="/login" element={<Login />} />
               <Route
-                path="/"
+                path="/admin/*"
                 element={
-                  <PageTransition>
-                    <Home />
-                  </PageTransition>
+                  <ProtectedRoute>
+                    <AdminDashboard />
+                  </ProtectedRoute>
                 }
               />
-              <Route
-                path="/about"
-                element={
-                  <PageTransition>
-                    <About />
-                  </PageTransition>
-                }
-              />
-              <Route
-                path="/services"
-                element={
-                  <PageTransition>
-                    <Services />
-                  </PageTransition>
-                }
-              />
-              <Route
-                path="/academy"
-                element={
-                  <PageTransition>
-                    <Academy />
-                  </PageTransition>
-                }
-              />
-              <Route
-                path="/careers"
-                element={
-                  <PageTransition>
-                    <Careers />
-                  </PageTransition>
-                }
-              />
-              <Route
-                path="/contact"
-                element={
-                  <PageTransition>
-                    <Contact />
-                  </PageTransition>
-                }
-              />
-              <Route
-                path="/privacy"
-                element={
-                  <PageTransition>
-                    <PrivacyPolicy />
-                  </PageTransition>
-                }
-              />
-              <Route
-                path="/terms"
-                element={
-                  <PageTransition>
-                    <TermsOfService />
-                  </PageTransition>
-                }
-              />
-              <Route
-                path="*"
-                element={
-                  <PageTransition>
-                    <NotFound />
-                  </PageTransition>
-                }
-              />
-            </Route>
-          </Routes>
-        </AnimatePresence>
-      </Suspense>
-    </>
+              <Route element={<Layout />}>
+                <Route
+                  path="/"
+                  element={
+                    <PageTransition>
+                      <Home />
+                    </PageTransition>
+                  }
+                />
+                <Route
+                  path="/about"
+                  element={
+                    <PageTransition>
+                      <About />
+                    </PageTransition>
+                  }
+                />
+                <Route
+                  path="/services"
+                  element={
+                    <PageTransition>
+                      <Services />
+                    </PageTransition>
+                  }
+                />
+                <Route
+                  path="/academy"
+                  element={
+                    <PageTransition>
+                      <Academy />
+                    </PageTransition>
+                  }
+                />
+                <Route
+                  path="/careers"
+                  element={
+                    <PageTransition>
+                      <Careers />
+                    </PageTransition>
+                  }
+                />
+                <Route
+                  path="/contact"
+                  element={
+                    <PageTransition>
+                      <Contact />
+                    </PageTransition>
+                  }
+                />
+                <Route
+                  path="/privacy"
+                  element={
+                    <PageTransition>
+                      <PrivacyPolicy />
+                    </PageTransition>
+                  }
+                />
+                <Route
+                  path="/terms"
+                  element={
+                    <PageTransition>
+                      <TermsOfService />
+                    </PageTransition>
+                  }
+                />
+                <Route
+                  path="*"
+                  element={
+                    <PageTransition>
+                      <NotFound />
+                    </PageTransition>
+                  }
+                />
+              </Route>
+            </Routes>
+          </AnimatePresence>
+        </Suspense>
+      </ThemeProvider>
+    </AuthProvider>
   );
 }
 

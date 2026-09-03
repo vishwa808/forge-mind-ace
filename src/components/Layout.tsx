@@ -6,7 +6,6 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { InteractionFX } from "./InteractionFX";
 import { FXSettingsProvider } from "./fx/FXSettingsContext";
-import { ThemeProvider } from "./theme/ThemeContext";
 import { ParallaxBackdrop } from "./fx/ParallaxBackdrop";
 import { WhatsAppFab } from "./WhatsAppFab";
 import { CookieConsent } from "./CookieConsent";
@@ -31,9 +30,7 @@ const LayoutInner = () => {
 };
 
 export const Layout = () => (
-  <ThemeProvider>
-    <FXSettingsProvider>
-      <LayoutInner />
-    </FXSettingsProvider>
-  </ThemeProvider>
+  <FXSettingsProvider>
+    <LayoutInner />
+  </FXSettingsProvider>
 );
