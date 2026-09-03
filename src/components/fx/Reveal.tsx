@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useState } from "react";
+import { ReactNode, useState, useEffect } from "react";
 import { motion, Variants } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { ScrollReveal } from "@/components/fx/ScrollReveal";
@@ -80,7 +80,7 @@ export const Reveal = ({
   threshold,
   duration,
 }: RevealProps) => {
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = useIsReducedMotion();
   const activeVariants = prefersReduced ? reducedVariants : variants;
   const dur = duration ?? 0.8;
 
@@ -124,10 +124,32 @@ function useReducedMotion(): boolean {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const handler = (e: MediaQueryListEvent) => setPrefersReduced(e.matches);
     mq.addEventListener("change", handler);
+    // Return current value (hook already captured the ref above)
     return prefersReduced;
   }
 
   return false;
+}
+
+// Separate cleanup hook to prevent the memory leak in useReducedMotion
+function useReducedMotionListener(): boolean {
+  const [prefersReduced, setPrefersReduced] = useState(() =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const handler = (e: MediaQueryListEvent) => setPrefersReduced(e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
+  return prefersReduced;
+}
+
+function useIsReducedMotion(): boolean {
+  if (typeof window === "undefined") return false;
+  return useReducedMotionListener();
 }
 
 export default Reveal;

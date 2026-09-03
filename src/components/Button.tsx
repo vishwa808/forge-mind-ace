@@ -11,15 +11,15 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<string, string> = {
   primary:
-    "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-[0_0_20px_hsl(var(--primary)/0.30)] active:scale-[0.98]",
+    "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-[0_0_20px_hsl(var(--primary)/0.30)] active:scale-[0.97]",
   secondary:
-    "bg-secondary text-secondary-foreground hover:bg-secondary/80 active:scale-[0.98]",
+    "bg-secondary text-secondary-foreground hover:bg-secondary/80 active:scale-[0.97]",
   ghost:
-    "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground active:scale-[0.98]",
+    "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground active:scale-[0.97]",
   outline:
-    "border border-border bg-transparent text-foreground hover:bg-muted hover:border-primary/50 active:scale-[0.98]",
+    "border border-border bg-transparent text-foreground hover:bg-muted hover:border-primary/50 active:scale-[0.97]",
   danger:
-    "bg-destructive text-destructive-foreground hover:bg-destructive/90 active:scale-[0.98]",
+    "bg-destructive text-destructive-foreground hover:bg-destructive/90 active:scale-[0.97]",
 };
 
 const sizeClasses: Record<string, string> = {
@@ -50,10 +50,10 @@ export const Button = forwardRef<HTMLButtonElement, Props>(
         ref={ref}
         disabled={disabled || loading}
         className={cn(
-          // Base styles
+          // Base styles — narrow transitions to transform + colors for smooth 60fps
           "relative inline-flex items-center justify-center gap-2",
           "rounded-md font-medium uppercase tracking-[0.12em]",
-          "transition-all duration-200 ease-out",
+          "transition-[transform,background-color,color,border-color,box-shadow] duration-200 ease-out will-change-transform",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
           "disabled:pointer-events-none disabled:opacity-50",
           // Variant

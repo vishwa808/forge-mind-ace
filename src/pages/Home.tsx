@@ -100,7 +100,7 @@ const Home = () => {
               return (
                 <Reveal key={svc.title} mode="rise" delay={i * 0.08}>
                   <article
-                    className={`h-full p-10 transition-colors duration-500 sm:p-12 ${inverted ? "bg-foreground text-background" : "border-b border-border/60 hover:bg-surface lg:border-b-0"}`}
+                    className={`card-hover h-full p-10 transition-colors duration-500 sm:p-12 ${inverted ? "bg-foreground text-background" : "border-b border-border/60 hover:bg-surface lg:border-b-0"}`}
                   >
                     <span
                       className={`font-serif text-5xl italic ${inverted ? "text-background/60" : "text-primary-glow"}`}
