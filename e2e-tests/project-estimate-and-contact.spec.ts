@@ -59,7 +59,7 @@ test.describe('Critical User Journey: Project Estimate & Contact', () => {
     await page.getByRole('button', { name: 'Deploy Inquiry' }).click();
 
     // 12. Wait for the success toast (Sonner toast appears at bottom-right)
-    const successToast = page.getByText('Message received. We\'ll be in touch shortly.');
-    await expect(successToast).toBeVisible({ timeout: 10000 });
+        const successToast = page.getByText(/Your message has been received successfully/);
+        await expect(successToast).toBeVisible({ timeout: 10000 });
   });
 });
