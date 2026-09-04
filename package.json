@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "build:prod": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "playwright test --config playwright-dyad.config.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

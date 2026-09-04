@@ -224,7 +224,9 @@ const AdminDashboard = () => {
 
   const removeRole = async (role: Role) => {
     if (!window.confirm(`Remove ${role.role} access for this user?`)) return;
-    const { error } = await supabase.from("user_roles").delete().eq("id", role.id);
+    const sb = getSupabase();
+    if (!sb) return;
+    const { error } = await sb.from("user_roles").delete().eq("id", role.id);
     if (error) { toast.error(error.message); return; }
     setRoles((items) => items.filter((item) => item.id !== role.id));
     await refreshRole();
