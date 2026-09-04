@@ -22,7 +22,16 @@ export const SiteHeader = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          setScrolled(window.scrollY > 24);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -49,7 +58,7 @@ export const SiteHeader = () => {
     <div className="sticky top-3 z-50 px-3 sm:top-5 sm:px-6">
       <header
         className={cn(
-          "relative mx-auto w-full max-w-7xl transition-all duration-500 ease-out",
+          "relative mx-auto w-full max-w-7xl transition-[padding,box-shadow,background] duration-400 ease-out",
           "glass",
           scrolled ? "py-1.5" : "py-3"
         )}

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/fx/Reveal";
 import { Magnetic } from "@/components/fx/Magnetic";
+import { CinematicHero } from "@/components/fx/CinematicHero";
 import { ComplianceBadges } from "@/components/ComplianceBadges";
 import { Testimonials } from "@/components/Testimonials";
 import { services, programs } from "@/lib/content";
@@ -31,31 +32,39 @@ const Home = () => {
             </span>
           </Reveal>
 
-          <Reveal mode="blur" delay={0.1}>
-            <h1 className="font-serif text-6xl italic leading-[0.9] text-foreground sm:text-8xl lg:text-[10rem]">
-              Forge the Mind.
-              <br />
-              <span className="ml-3 md:ml-24">Rule the Machine.</span>
-            </h1>
-          </Reveal>
+          <CinematicHero
+            eyebrowDelay={0.1}
+            baseDelay={0.2}
+            lineDelay={0.3}
+            lines={[
+              {
+                text: "Forge the Mind.",
+                className: "font-serif text-6xl italic leading-[0.9] text-foreground sm:text-8xl lg:text-[10rem]",
+              },
+              {
+                text: "Rule the Machine.",
+                className: "font-serif text-6xl italic leading-[0.9] text-foreground sm:text-8xl lg:text-[10rem] ml-3 md:ml-24",
+              },
+            ]}
+          />
 
           <div className="mt-14 flex flex-col justify-between gap-10 md:flex-row md:items-end">
-            <Reveal mode="rise" delay={0.3}>
+            <Reveal mode="rise" delay={0.6}>
               <p className="max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
                 An elite IT services and high-performance tech training collective. We build
                 the architecture of tomorrow by mastering the logic of today.
               </p>
             </Reveal>
 
-            <Reveal mode="rise" delay={0.4}>
+            <Reveal mode="rise" delay={0.75}>
               <div className="flex flex-col gap-5">
                 <Magnetic>
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-4 bg-foreground px-10 py-5 text-sm font-medium uppercase tracking-[0.18em] text-background transition-colors duration-300 hover:bg-primary-glow"
+                    className="group inline-flex items-center gap-4 bg-foreground px-10 py-5 text-sm font-medium uppercase tracking-[0.18em] text-background transition-colors duration-300 hover:bg-primary-glow"
                   >
                     Initiate Project
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </Magnetic>
                 <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-primary-glow">

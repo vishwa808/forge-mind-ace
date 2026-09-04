@@ -259,17 +259,30 @@
   .laser-card:hover::after { opacity: 1; }
 
   /* Minimalist luxury input: transparent w/ themed bottom border only */
-  .lux-field {
-    @apply block w-full bg-transparent px-0 py-3 text-base text-foreground placeholder:text-muted-foreground/60 focus:outline-none;
-    border: 0;
-    border-bottom: 1px solid hsl(var(--border));
-    border-radius: 0;
-    transition: border-color .25s ease, box-shadow .25s ease;
-  }
-  .lux-field:focus {
-    border-bottom-color: hsl(var(--primary));
-    box-shadow: 0 1px 0 0 hsl(var(--primary));
-  }
+    .lux-field {
+      @apply block w-full bg-transparent px-0 py-3 text-base text-foreground placeholder:text-muted-foreground/60 focus:outline-none;
+      border: 0;
+      border-bottom: 1px solid hsl(var(--border));
+      border-radius: 0;
+      transition: border-color .35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow .35s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform .35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lux-field:hover:not(:focus) {
+      border-bottom-color: hsl(var(--primary) / 0.55);
+    }
+    .lux-field:focus {
+      border-bottom-color: hsl(var(--primary));
+      box-shadow: 0 1px 0 0 hsl(var(--primary));
+      transform: translateY(-1px);
+    }
+    .lux-field::placeholder {
+      transition: color .25s ease, transform .25s ease;
+    }
+    .lux-field:focus::placeholder {
+      color: hsl(var(--muted-foreground) / 0.35);
+      transform: translateX(4px);
+    }
 
   /* Light-mode overrides for glass + scanline + trail-blend */
   .light .glass {

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { z } from "zod";
+import { motion } from "framer-motion";
 import { Section } from "@/components/Section";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";

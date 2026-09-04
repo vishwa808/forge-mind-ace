@@ -1,130 +1,111 @@
-import { defineHandler, getRequestIP } from "nitro";
-import { readBody, createError } from "nitro/h3";
-import { createClient } from "@supabase/supabase-js";
-import { z } from "zod";
-import { verifyTurnstile } from "../lib/captcha";
-import { sendContactFormEmail } from "../lib/email";
-import { validateOrigin, setOriginVaryHeader } from "../lib/csrf";
+import { defineHandler, createError } from "nitro";
+import { readBody } from "nitro/h3";
+import { sendNotificationEmail, NOTIFY_TO } from "nitro/utils/email";
 
-// Known inquiry types for the contact form
-const VALID_INQUIRY_TYPES = ["corporate", "student", "other"] as const;
-type InquiryType = (typeof VALID_INQUIRY_TYPES)[number];
+/** Canonical constant — never accept this from the client. */
+const NOTIFICATION_EMAIL = NOTIFY_TO;
 
-// Honeypot field name - must match the hidden field name in the form
-const HONEYPOT_FIELD = "website";
+const schema = {
+  name: { type: "string", required: true, minLength: 1, maxLength: 200 },
+  email: { type: "string", required: true },
+  phone: { type: "string", required: false },
+  inquiry_type: { type: "string", required: true },
+  message: { type: "string", required: true, minLength: 10, maxLength: 5000 },
+  website: { type: "string", required: false },
+};
 
-// Validation schema with strict mode to reject unknown fields
-const contactFormSchema = z
-  .object({
-    name: z.string().trim().min(1, "Name is required").max(200),
-    email: z.string().trim().email("Valid email required").max(320),
-    phone: z.string().trim().max(40).optional().or(z.literal("")),
-    inquiry_type: z.enum(VALID_INQUIRY_TYPES),
-    message: z.string().trim().min(10, "Tell us a bit more (min 10 chars)").max(5000),
-    // Honeypot field - must be empty for valid submission
-    [HONEYPOT_FIELD]: z.string().optional().refine((val) => !val || val === "", {
-      message: "Spam protection failed",
-    }),
-    // Turnstile token from client
-    "cf-turnstile-response": z.string().optional(),
-    "turnstile-token": z.string().optional(),
-    "__cf_challenge": z.string().optional(),
-  })
-  .strict(); // Reject any unknown fields
+function isValidEmail(v: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+}
+
+function isValidEnum(v: string, allowed: readonly string[]): boolean {
+  return allowed.includes(v);
+}
 
 export default defineHandler(async (event) => {
-  // CSRF guard: reject cross-origin requests from untrusted origins
-  const originError = validateOrigin(event);
-  if (originError) throw originError;
-  setOriginVaryHeader(event);
+  const body = await readBody<Record<string, unknown>>(event);
 
-  try {
-    const body = await readBody(event);
-
-    // Validate form data strictly - rejects unknown fields
-    const parsed = contactFormSchema.safeParse(body);
-    if (!parsed.success) {
-      throw createError({
-        statusCode: 400,
-        statusMessage: "Invalid form submission",
-      });
-    }
-
-    const { name, email, phone, inquiry_type, message } = parsed.data;
-
-    // Verify Turnstile CAPTCHA token
-    const turnstileToken = body["cf-turnstile-response"] || body["turnstile-token"] || body["__cf_challenge"] || undefined;
-    const captchaValid = await verifyTurnstile(turnstileToken);
-    if (!captchaValid) {
-      throw createError({
-        statusCode: 400,
-        statusMessage: "Invalid form submission",
-      });
-    }
-
-    // Get client IP for rate limiting context (already enforced by middleware)
-    const ip = getRequestIP(event, { xForwardedFor: true }) || "unknown";
-
-    // Use service role key for bypassing RLS on public contact form
-    const supabaseUrl = process.env.SUPABASE_URL;
-    const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-    if (!supabaseUrl || !supabaseServiceRoleKey) {
-      throw createError({
-        statusCode: 500,
-        statusMessage: "Server configuration error",
-      });
-    }
-
-    // Create Supabase client with service role for bypassing RLS
-    const supabase = createClient(supabaseUrl, supabaseServiceRoleKey);
-
-    // Insert contact submission - only allowed fields, no id/created_at/status/admin_notes
-    const { error } = await supabase
-      .from("contact_submissions")
-      .insert([
-        {
-          name,
-          email,
-          phone: phone || null,
-          inquiry_type,
-          message,
-          status: "new",
-        },
-      ]);
-
-    if (error) {
-      // Safe server-side logging - no PII in error messages
-      console.error("Contact form submission failed");
-      throw createError({
-        statusCode: 500,
-        statusMessage: "Failed to submit contact form",
-      });
-    }
-
-    // Send notification email — failures are logged but never block the response.
-    await sendContactFormEmail({
-      name,
-      email,
-      phone: phone || null,
-      inquiry_type,
-      message,
-    });
-
-    return {
-      success: true,
-      message: "Contact form submitted successfully",
-    };
-  } catch (error) {
-    if (error.statusCode) {
-      // Re-throw Nitro errors as-is
-      throw error;
-    }
-    // Generic error - never expose internal details
-    console.error("Contact form processing error");
-    throw createError({
-      statusCode: 500,
-      statusMessage: "Internal server error",
-    });
+  // ── 1. Validate ──────────────────────────────────────────────────────────────
+  if (!body || typeof body !== "object") {
+    throw createError({ statusCode: 400, statusMessage: "Invalid request body" });
   }
+
+  const name = String(body.name ?? "").trim();
+  const email = String(body.email ?? "").trim();
+  const phone = body.phone != null ? String(body.phone).trim() : null;
+  const inquiry_type = String(body.inquiry_type ?? "").trim();
+  const message = String(body.message ?? "").trim();
+  const website = body.website != null ? String(body.website) : "";
+
+  if (!name || name.length > 200)
+    throw createError({ statusCode: 400, statusMessage: "Invalid name" });
+  if (!isValidEmail(email) || email.length > 320)
+    throw createError({ statusCode: 400, statusMessage: "Invalid email" });
+  if (!isValidEnum(inquiry_type, ["corporate", "student", "other"]))
+    throw createError({ statusCode: 400, statusMessage: "Invalid inquiry_type" });
+  if (message.length < 10 || message.length > 5000)
+    throw createError({ statusCode: 400, statusMessage: "Message too short or too long" });
+
+  // Honeypot — must be empty string (or absent) to be accepted.
+  // Bots typically fill it in.
+  if (website && website.length > 0) {
+    // Silently accept but do not process (appears as a bot submission).
+    // Return success so bots don't know they were caught.
+    return { ok: true, bot: true };
+  }
+
+  // ── 2. Store in Supabase ────────────────────────────────────────────────────
+  const SUPABASE_URL = process.env.SUPABASE_URL;
+  const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY) {
+    const { createClient } = await import("@supabase/supabase-js");
+    const sb = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+
+    const { error: dbError } = await sb
+      .from("contact_submissions")
+      .insert({
+        name,
+        email,
+        phone: phone || null,
+        inquiry_type,
+        message,
+        status: "pending",
+      });
+
+    if (dbError) {
+      console.error("[contact] Supabase insert error:", dbError);
+      // Non-fatal: still send the notification email.
+    }
+  }
+
+  // ── 3. Send notification email (fire-and-forget with logging) ───────────────
+  const ip =
+    event.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    event.headers.get("cf-connecting-ip") ??
+    "unknown";
+
+  const userAgent = event.headers.get("user-agent") ?? "unknown";
+
+  sendNotificationEmail({
+    subject: `[Website] ${inquiry_type === "corporate" ? "Corporate" : inquiry_type === "student" ? "Student" : "General"} inquiry from ${name}`,
+    title: "New contact inquiry",
+    fields: [
+      { label: "Name", value: name },
+      { label: "Email", value: email },
+      { label: "Phone", value: phone ?? "" },
+      { label: "Inquiry type", value: inquiry_type.charAt(0).toUpperCase() + inquiry_type.slice(1) },
+      { label: "Message", value: message },
+    ],
+    meta: [
+      { label: "Source", value: "Website contact form" },
+      { label: "Notification sent to", value: NOTIFICATION_EMAIL },
+      { label: "IP", value: ip },
+      { label: "User agent", value: userAgent.slice(0, 120) },
+    ],
+  }).catch((err) => console.error("[contact] Email send error:", err));
+
+  return { ok: true };
 });

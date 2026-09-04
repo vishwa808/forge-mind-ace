@@ -21,17 +21,17 @@ export const Section = ({ id, eyebrow, title, description, className, children }
           </Reveal>
         )}
         {title && (
-          <Reveal mode="unfold" delay={0.1}>
+          <Reveal mode="rise" delay={0.08}>
             <h2 className="text-3xl font-semibold sm:text-5xl">{title}</h2>
           </Reveal>
         )}
         {description && (
-          <Reveal mode="rise" delay={0.25}>
+          <Reveal mode="rise" delay={0.18}>
             <p className="mt-5 text-base text-muted-foreground sm:text-lg">{description}</p>
           </Reveal>
         )}
       </header>
     )}
-    <Reveal mode="rise" delay={0.1}>{children}</Reveal>
+    <Reveal mode="rise" delay={0.05}>{children}</Reveal>
   </section>
 );
