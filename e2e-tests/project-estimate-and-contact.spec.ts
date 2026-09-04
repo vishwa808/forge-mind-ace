@@ -39,19 +39,23 @@ test.describe('Critical User Journey: Project Estimate & Contact', () => {
     await expect(page).toHaveURL(/\/contact/);
     await page.waitForLoadState('networkidle');
 
-    // 8a. Dismiss the cookie banner so it doesn't intercept clicks
-    const cookieBanner = page.getByRole('complementary', { name: 'Cookie preferences' });
-    if (await cookieBanner.isVisible({ timeout: 2000 }).catch(() => false)) {
+    // 8a. Dismiss the cookie banner FIRST so it doesn't intercept clicks
+    // The banner appears as a complementary landmark; wait for it then click Accept All
+    try {
       const acceptAll = page.getByRole('button', { name: /Accept All/i });
-      if (await acceptAll.isVisible().catch(() => false)) {
-        await acceptAll.click();
-        await cookieBanner.waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
-      }
+      await acceptAll.waitFor({ state: 'visible', timeout: 5000 });
+      await acceptAll.click();
+      // Wait for the banner to be hidden so it doesn't block form interactions
+      const cookieBanner = page.getByRole('complementary', { name: 'Cookie preferences' });
+      await cookieBanner.waitFor({ state: 'hidden', timeout: 5000 });
+    } catch {
+      // Banner may not be present; continue
     }
 
-    // 9. Fill out the contact form
+    // 9. Fill out the contact form with a unique email to avoid identical-submission rate limiting
+    const uniqueEmail = `test-${Date.now()}@example.com`;
     await page.getByLabel('Full name *').fill('Test User');
-    await page.getByLabel('Email *').fill('test@example.com');
+    await page.getByLabel('Email *').fill(uniqueEmail);
     await page.getByLabel('Inquiry type *').selectOption('corporate');
     await page.getByLabel('Message *').fill('This is a test message from Playwright.');
 
@@ -59,52 +63,44 @@ test.describe('Critical User Journey: Project Estimate & Contact', () => {
     const honeypot = page.locator('input[name="website"]');
     await expect(honeypot).toHaveValue('');
 
-    // 11. Submit the form
+    // 11. Set up response listener BEFORE clicking submit so we can verify the API response
+    const responsePromise = page.waitForResponse(
+      (resp) => resp.url().includes('/api/contact') && resp.request().method() === 'POST',
+      { timeout: 15000 }
+    );
+
+    // 12. Submit the form
     const submitBtn = page.getByRole('button', { name: 'Deploy Inquiry' });
     await submitBtn.click();
 
-    // 12. Wait for the submission to complete — button should leave submitting state
-    // Wait up to 15s for either success toast, error toast, or button returning to idle
-    const submissionDone = async () => {
-      const btn = page.getByRole('button', { name: 'Deploy Inquiry' });
-      const disabled = await btn.getAttribute('disabled');
-      return disabled === null;
+    // 13. Wait for the API response and verify it succeeded
+    const response = await responsePromise;
+    expect(response.status(), 'Contact API should return 2xx status').toBeLessThan(300);
+
+    // 14. After successful response, the form should be cleared and a success toast shown
+    // Either the success toast appears OR the form fields get cleared (both indicate success)
+    const successToast = page.getByText(/Your message has been received successfully|Thank you for contacting/i);
+    const formCleared = async () => {
+      const nameField = page.getByLabel('Full name *');
+      const value = await nameField.inputValue();
+      return value === '';
     };
 
-    // Check for a toast notification (either success or error) after submission
-    const toastAppears = async (): Promise<boolean> => {
-      // Check for success toast
-      const successToast = page.getByText(/Your message has been received successfully|Thank you for contacting/i);
-      if (await successToast.isVisible({ timeout: 1000 }).catch(() => false)) return true;
-
-      // Check for error toast
-      const errorToast = page.getByText(/Could not send|Network error|try again/i);
-      if (await errorToast.isVisible({ timeout: 1000 }).catch(() => false)) return true;
-
-      return false;
-    };
-
-    // Wait up to 15s for either a toast or the button to return to idle
-    const deadline = Date.now() + 15000;
-    let toastSeen = false;
+    // Wait up to 10s for either the success toast OR the form being cleared
+    const deadline = Date.now() + 10000;
+    let success = false;
     while (Date.now() < deadline) {
-      if (await toastAppears()) {
-        toastSeen = true;
+      if (await successToast.isVisible({ timeout: 200 }).catch(() => false)) {
+        success = true;
         break;
       }
-      if (await submissionDone()) break;
-      await page.waitForTimeout(500);
+      if (await formCleared()) {
+        success = true;
+        break;
+      }
+      await page.waitForTimeout(200);
     }
 
-    // Either a toast was shown OR the button returned to idle (form was processed)
-    expect(toastSeen || await submissionDone()).toBeTruthy();
-
-    // If a toast appeared, verify it's the success one
-    const successToast = page.getByText(/Your message has been received successfully|Thank you for contacting/i);
-    const errorToast = page.getByText(/Could not send|Network error|try again/i);
-    const hasSuccess = await successToast.isVisible({ timeout: 500 }).catch(() => false);
-    const hasError = await errorToast.isVisible({ timeout: 500 }).catch(() => false);
-    // Success toast should be visible if submission succeeded; error is acceptable for test env issues
-    expect(hasSuccess || hasError).toBeTruthy();
+    expect(success, 'After successful submission, either the success toast or a cleared form should be visible').toBe(true);
   });
 });
