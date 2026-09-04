@@ -9,6 +9,7 @@ import { FXSettingsProvider } from "./fx/FXSettingsContext";
 import { ParallaxBackdrop } from "./fx/ParallaxBackdrop";
 import { WhatsAppFab } from "./WhatsAppFab";
 import { CookieConsent } from "./CookieConsent";
+import { PageTransition } from "./PageTransition";
 
 const LayoutInner = () => {
   const { pathname } = useLocation();
@@ -20,7 +21,9 @@ const LayoutInner = () => {
       <InteractionFX />
       <SiteHeader />
       <main className="flex-1">
-        <Outlet />
+        <PageTransition>
+          <Outlet />
+        </PageTransition>
       </main>
       <SiteFooter />
       <WhatsAppFab />
