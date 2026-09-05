@@ -1,94 +1,95 @@
 "use client";
 
-import { ReactNode } from "react";
+import { useState, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-interface CinematicHeroProps {
-  /** Array of words or lines to animate in sequence */
-  lines: Array<{ text: string; className?: string }>;
-  eyebrow?: ReactNode;
-  eyebrowDelay?: number;
+interface HeroLine {
+  text: string;
   className?: string;
-  /** Base delay before the first line (default: 0.1s) */
+}
+
+interface CinematicHeroProps {
+  /** Headline lines to display */
+  lines: HeroLine[];
+  /** Delay before the eyebrow label appears */
+  eyebrowDelay?: number;
+  /** Base delay before text animation starts */
   baseDelay?: number;
-  /** Delay between each line (default: 0.15s) */
+  /** Stagger delay between each line */
   lineDelay?: number;
+  /** CSS class(es) for the wrapper */
+  className?: string;
 }
 
 /**
- * Cinematic word-by-word hero title reveal.
- * Each line animates in word-by-word with a smooth stagger.
- * Respects prefers-reduced-motion by showing content immediately.
+ * CinematicHero — premium multi-line headline animation.
+ *
+ * Each line clips from the bottom with a blur that clears as it rises,
+ * creating the "typewriter-from-fog" effect. Fully GPU-composited via
+ * transform/opacity/filter so it never blocks the main thread.
+ *
+ * Respects `prefers-reduced-motion`: lines become instantly visible.
  */
 export const CinematicHero = ({
   lines,
-  eyebrow,
-  eyebrowDelay = 0,
+  eyebrowDelay = 0.1,
+  baseDelay = 0.2,
+  lineDelay = 0.3,
   className,
-  baseDelay = 0.1,
-  lineDelay = 0.15,
 }: CinematicHeroProps) => {
+  const [mounted, setMounted] = useState(false);
   const prefersReduced = useReducedMotion();
+
+  useEffect(() => { setMounted(true); }, []);
+
+  if (!mounted) {
+    // SSR / pre-hydration: render static text to avoid layout flash
+    return (
+      <div className={cn("space-y-2", className)}>
+        {lines.map((line, i) => (
+          <p key={i} className={line.className}>
+            {line.text}
+          </p>
+        ))}
+      </div>
+    );
+  }
 
   if (prefersReduced) {
     return (
-      <div className={cn("space-y-1", className)}>
-        {eyebrow && <div>{eyebrow}</div>}
-        {lines.map((line, li) => (
-          <h1 key={li} className={line.className}>
+      <div className={cn("space-y-2", className)}>
+        {lines.map((line, i) => (
+          <p key={i} className={line.className}>
             {line.text}
-          </h1>
+          </p>
         ))}
       </div>
     );
   }
 
   return (
-    <div className={cn("space-y-1", className)}>
-      {eyebrow && (
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: eyebrowDelay, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {eyebrow}
-        </motion.div>
-      )}
-
-      {lines.map((line, li) => {
-        const words = line.text.trim().split(/\s+/);
-        const lineDelayTotal = baseDelay + eyebrowDelay + li * lineDelay;
-
+    <div className={cn("space-y-2", className)}>
+      {lines.map((line, i) => {
+        const delay = baseDelay + i * lineDelay;
         return (
-          <motion.h1
-            key={li}
-            className={cn("inline-block", line.className)}
-            initial="hidden"
-            animate="visible"
+          <div
+            key={i}
+            className="overflow-hidden"
           >
-            {words.map((word, wi) => (
-              <motion.span
-                key={wi}
-                className="inline-block mr-[0.28em]"
-                variants={{
-                  hidden: { opacity: 0, y: 18, filter: "blur(6px)" },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    filter: "blur(0px)",
-                    transition: {
-                      duration: 0.65,
-                      delay: lineDelayTotal + wi * 0.06,
-                      ease: [0.22, 1, 0.36, 1],
-                    },
-                  },
-                }}
-              >
-                {word}
-              </motion.span>
-            ))}
-          </motion.h1>
+            <motion.p
+              initial={{ y: "100%", opacity: 0, filter: "blur(16px)" }}
+              animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+              transition={{
+                duration: 1.1,
+                delay,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className={line.className}
+            >
+              {line.text}
+            </motion.p>
+          </div>
         );
       })}
     </div>
