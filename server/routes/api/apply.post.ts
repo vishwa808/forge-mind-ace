@@ -1,9 +1,9 @@
 import { defineHandler, createError } from "nitro";
 import { readBody } from "nitro/h3";
-import { sendNotificationEmail, NOTIFY_TO } from "nitro/utils/email";
+import { sendNotificationEmail } from "~~/server/utils/email";
 
 /** Canonical constant — never accept this from the client. */
-const NOTIFICATION_EMAIL = NOTIFY_TO;
+const NOTIFICATION_EMAIL = "asquareinnovationsinfo@gmail.com";
 
 function isValidEmail(v: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -105,11 +105,10 @@ export default defineHandler(async (event) => {
     ],
     meta: [
       { label: "Source", value: "Website application form" },
-      { label: "Notification sent to", value: NOTIFICATION_EMAIL },
       { label: "IP", value: ip },
       { label: "User agent", value: userAgent.slice(0, 120) },
     ],
-  }).catch((err) => console.error("[apply] Email send error:", err));
+  }).catch((err: unknown) => console.error("[apply] Email send error:", err));
 
   return { ok: true };
 });

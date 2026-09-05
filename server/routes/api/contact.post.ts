@@ -1,9 +1,9 @@
 import { defineHandler, createError } from "nitro";
 import { readBody } from "nitro/h3";
-import { sendNotificationEmail, NOTIFY_TO } from "nitro/utils/email";
+import { sendNotificationEmail } from "~~/server/utils/email";
 
 /** Canonical constant — never accept this from the client. */
-const NOTIFICATION_EMAIL = NOTIFY_TO;
+const NOTIFICATION_EMAIL = "asquareinnovationsinfo@gmail.com";
 
 const schema = {
   name: { type: "string", required: true, minLength: 1, maxLength: 200 },
@@ -90,6 +90,7 @@ export default defineHandler(async (event) => {
   const userAgent = event.headers.get("user-agent") ?? "unknown";
 
   sendNotificationEmail({
+    to: NOTIFICATION_EMAIL,
     subject: `[Website] ${inquiry_type === "corporate" ? "Corporate" : inquiry_type === "student" ? "Student" : "General"} inquiry from ${name}`,
     title: "New contact inquiry",
     fields: [
@@ -105,7 +106,7 @@ export default defineHandler(async (event) => {
       { label: "IP", value: ip },
       { label: "User agent", value: userAgent.slice(0, 120) },
     ],
-  }).catch((err) => console.error("[contact] Email send error:", err));
+  }).catch((err: unknown) => console.error("[contact] Email send error:", err));
 
   return { ok: true };
 });
