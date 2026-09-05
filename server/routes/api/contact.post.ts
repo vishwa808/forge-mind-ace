@@ -1,6 +1,6 @@
-import { defineHandler, createError } from "nitro";
-import { readBody } from "nitro/h3";
-import { sendNotificationEmail } from "~~/server/utils/email";
+import { defineHandler } from "nitro";
+import { readBody, createError } from "nitro/h3";
+import { sendNotificationEmail } from "../../utils/email";
 
 /** Canonical constant — never accept this from the client. */
 const NOTIFICATION_EMAIL = "asquareinnovationsinfo@gmail.com";
