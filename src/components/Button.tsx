@@ -2,11 +2,13 @@
 
 import { ButtonHTMLAttributes, forwardRef } from "react";
 import { cn } from "@/lib/utils";
+import { Magnetic } from "@/components/fx/Magnetic";
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "ghost" | "outline" | "danger";
   size?: "sm" | "md" | "lg";
   loading?: boolean;
+  magnetic?: boolean;
 }
 
 const variantClasses: Record<string, string> = {
@@ -31,6 +33,8 @@ const sizeClasses: Record<string, string> = {
 /**
  * Polished button with micro-interactions, loading state, and proper a11y.
  * Uses transform + opacity only for smooth 60fps animation.
+ *
+ * Primary-variant buttons are wrapped in Magnetic for a premium feel.
  */
 export const Button = forwardRef<HTMLButtonElement, Props>(
   (
@@ -39,13 +43,14 @@ export const Button = forwardRef<HTMLButtonElement, Props>(
       variant = "primary",
       size = "md",
       loading = false,
+      magnetic = false,
       disabled,
       className,
       ...props
     },
     ref
   ) => {
-    return (
+    const inner = (
       <button
         ref={ref}
         disabled={disabled || loading}
@@ -75,6 +80,14 @@ export const Button = forwardRef<HTMLButtonElement, Props>(
         <span className={loading ? "invisible" : ""}>{children}</span>
       </button>
     );
+
+    // Only apply magnetic when explicitly requested to avoid invalid HTML
+    // (wrapping a <button> in a <div> breaks form semantics and a11y).
+    if (magnetic) {
+      return <Magnetic>{inner}</Magnetic>;
+    }
+
+    return inner;
   }
 );
 

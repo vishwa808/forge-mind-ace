@@ -9,6 +9,7 @@ import { site, buildWhatsAppLink } from "@/lib/site";
 import { Socials } from "@/components/Socials";
 import { SEO } from "@/components/SEO";
 import { Mail, Phone, MapPin, MessageCircle, Clock, Linkedin } from "lucide-react";
+import { AnimatedField } from "@/components/AnimatedField";
 
 // Known inquiry types for validation
 const VALID_INQUIRY_TYPES = ["corporate", "student", "other"] as const;
@@ -98,8 +99,6 @@ const Contact = () => {
         setForm((f) => ({ ...f, message: contextualMessage }));
       }
     }
-    // Clean up URL parameters after reading (optional, for cleaner UX)
-    // Note: We don't clean up the URL to preserve browser back/forward navigation
   }, []);
 
   const update = <K extends keyof (FormState & { website?: string })>(
@@ -176,24 +175,26 @@ const Contact = () => {
         description="Tell us about your engagement, application or partnership. We respond within one business day."
       >
         <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
-          <form onSubmit={onSubmit} className="glass space-y-8 p-6 sm:p-10">
+          <motion.form
+            onSubmit={onSubmit}
+            className="glass space-y-8 p-6 sm:p-10"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div className="grid gap-8 sm:grid-cols-2">
-              <div>
-                <Label htmlFor="name" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Full name *</Label>
+              <AnimatedField label="Full name *" delay={0}>
                 <input id="name" className="lux-field" value={form.name} onChange={(e) => update("name", e.target.value)} maxLength={200} required />
-              </div>
-              <div>
-                <Label htmlFor="email" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Email *</Label>
+              </AnimatedField>
+              <AnimatedField label="Email *" delay={0.05}>
                 <input id="email" type="email" className="lux-field" value={form.email} onChange={(e) => update("email", e.target.value)} maxLength={320} required />
-              </div>
+              </AnimatedField>
             </div>
             <div className="grid gap-8 sm:grid-cols-2">
-              <div>
-                <Label htmlFor="phone" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Phone</Label>
+              <AnimatedField label="Phone" delay={0.1}>
                 <input id="phone" className="lux-field" value={form.phone} onChange={(e) => update("phone", e.target.value)} maxLength={40} />
-              </div>
-              <div>
-                <Label htmlFor="inquiry_type" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Inquiry type *</Label>
+              </AnimatedField>
+              <AnimatedField label="Inquiry type *" delay={0.15}>
                 <select
                   id="inquiry_type"
                   className="lux-field"
@@ -204,12 +205,11 @@ const Contact = () => {
                   <option value="student">Student / Academy</option>
                   <option value="other">Other</option>
                 </select>
-              </div>
+              </AnimatedField>
             </div>
-            <div>
-              <Label htmlFor="message" className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Message *</Label>
+            <AnimatedField label="Message *" delay={0.2} className="w-full">
               <textarea id="message" rows={5} className="lux-field resize-none" value={form.message} onChange={(e) => update("message", e.target.value)} maxLength={5000} required />
-            </div>
+            </AnimatedField>
             <div className="flex flex-col gap-3 pt-2 sm:flex-row">
               <input type="text" name="website" className="hidden" tabIndex={-1} aria-hidden="true" autoComplete="off" placeholder="Leave this field empty" />
               <button type="submit" disabled={submitting || isOffline()} className="cta-gold relative disabled:opacity-60">
@@ -223,15 +223,18 @@ const Contact = () => {
                 </a>
               )}
             </div>
-          </form>
+          </motion.form>
 
           <aside className="space-y-4">
             {site.contact.canonicalEmail && (
-              <a
+              <motion.a
                 href={gmailComposeUrl || "#"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="glow-card group flex items-center gap-4 p-6 transition-all hover:border-primary hover:shadow-[0_0_28px_hsl(var(--primary)/0.30)]"
+                initial={{ opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               >
                 <span
                   className="flex h-12 w-12 shrink-0 items-center justify-center border border-border bg-surface/60 text-primary transition-colors group-hover:border-primary group-hover:bg-primary/10"
@@ -246,15 +249,18 @@ const Contact = () => {
                   <p className="truncate text-base font-semibold text-foreground">{site.contact.canonicalEmail}</p>
                   <p className="mt-0.5 text-xs text-muted-foreground">One-tap compose — reply within 1 business day.</p>
                 </span>
-              </a>
+              </motion.a>
             )}
 
             {site.social.linkedin && (
-              <a
+              <motion.a
                 href={site.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="glow-card group flex items-center gap-4 p-6 transition-all hover:border-primary hover:shadow-[0_0_28px_hsl(var(--primary)/0.30)]"
+                initial={{ opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
               >
                 <span
                   className="flex h-12 w-12 shrink-0 items-center justify-center border border-border bg-surface/60 text-primary transition-colors group-hover:border-primary group-hover:bg-primary/10"
@@ -267,15 +273,18 @@ const Contact = () => {
                   <p className="truncate text-base font-semibold text-foreground">A Square Innovations</p>
                   <p className="mt-0.5 text-xs text-muted-foreground">Corporate updates, partnerships & hires.</p>
                 </span>
-              </a>
+              </motion.a>
             )}
 
             {buildWhatsAppLink("Hi A Square Innovations, I'd like to connect.") && (
-              <a
+              <motion.a
                 href={buildWhatsAppLink("Hi A Square Innovations, I'd like to connect.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="glow-card group flex items-center gap-4 p-6 transition-all hover:border-primary hover:shadow-[0_0_28px_hsl(var(--primary)/0.30)]"
+                initial={{ opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               >
                 <span
                   className="flex h-12 w-12 shrink-0 items-center justify-center border border-border bg-surface/60 text-primary transition-colors group-hover:border-primary group-hover:bg-primary/10"
@@ -288,16 +297,26 @@ const Contact = () => {
                   <p className="truncate text-base font-semibold text-foreground">{site.contact.phone}</p>
                   <p className="mt-0.5 text-xs text-muted-foreground">Direct chat — typically replies within minutes.</p>
                 </span>
-              </a>
+              </motion.a>
             )}
 
-            <div className="glow-card p-6">
+            <motion.div
+              className="glow-card p-6"
+              initial={{ opacity: 0, x: 16 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            >
               <p className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Follow the signal</p>
               <h3 className="mt-1 text-lg font-semibold">Official channels</h3>
               <div className="mt-4"><Socials /></div>
-            </div>
+            </motion.div>
 
-            <div className="glow-card p-6">
+            <motion.div
+              className="glow-card p-6"
+              initial={{ opacity: 0, x: 16 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            >
               <h3 className="text-lg font-semibold">Headquarters</h3>
               <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
                 <li className="flex items-start gap-3">
@@ -321,16 +340,21 @@ const Contact = () => {
                   <span>{site.contact.workingHours}</span>
                 </li>
               </ul>
-            </div>
+            </motion.div>
 
-            <div className="glow-card p-6">
+            <motion.div
+              className="glow-card p-6"
+              initial={{ opacity: 0, x: 16 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            >
               <h3 className="text-lg font-semibold">What to expect</h3>
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                 <li>• Response within one business day</li>
                 <li>• Confidential discovery conversation</li>
                 <li>• Clear next steps with no obligation</li>
               </ul>
-            </div>
+            </motion.div>
           </aside>
         </div>
       </Section>

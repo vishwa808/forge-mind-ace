@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, ShieldCheck } from "lucide-react";
 import { Logo } from "./Logo";
 import { Socials } from "./Socials";
@@ -82,14 +83,20 @@ export const SiteFooter = () => (
       </Reveal>
     </div>
 
-    <div className="border-t border-border">
+    <motion.div
+      className="border-t border-border"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-muted-foreground sm:flex-row">
         <p>© {new Date().getFullYear()} {site.legalName}. All rights reserved.</p>
         <div className="flex gap-4 text-[11px]">
-          <Link to="/privacy" className="hover:underline">Privacy</Link>
-          <Link to="/terms" className="hover:underline">Terms</Link>
+          <Link to="/privacy" className="hover:underline transition-colors hover:text-foreground">Privacy</Link>
+          <Link to="/terms" className="hover:underline transition-colors hover:text-foreground">Terms</Link>
         </div>
       </div>
-    </div>
+    </motion.div>
   </footer>
 );

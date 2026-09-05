@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Award, KeyRound, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ModeToggle } from "./theme/ModeToggle";
@@ -20,6 +21,8 @@ export const SiteHeader = () => {
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const prefersReduced = useReducedMotion();
 
   useEffect(() => {
     let ticking = false;
@@ -27,6 +30,11 @@ export const SiteHeader = () => {
       if (!ticking) {
         requestAnimationFrame(() => {
           setScrolled(window.scrollY > 24);
+          // Cap the progress at the height of the viewport so the bar never overshoots
+          const doc = document.documentElement;
+          const max = Math.max(1, (doc.scrollHeight || 0) - window.innerHeight);
+          const p = Math.min(1, Math.max(0, window.scrollY / max));
+          setScrollProgress(p);
           ticking = false;
         });
         ticking = true;
@@ -58,7 +66,7 @@ export const SiteHeader = () => {
     <div className="sticky top-3 z-50 px-3 sm:top-5 sm:px-6">
       <header
         className={cn(
-          "relative mx-auto w-full max-w-7xl transition-[padding,box-shadow,background] duration-400 ease-out",
+          "relative mx-auto w-full max-w-7xl transition-[padding,box-shadow,background,border-color] duration-500 ease-out",
           "glass",
           scrolled ? "py-1.5" : "py-3"
         )}
@@ -74,6 +82,17 @@ export const SiteHeader = () => {
           style={{ background: "linear-gradient(90deg, transparent, hsl(var(--primary) / 0.9), transparent)" }}
           aria-hidden
         />
+
+        {/* Subtle scroll-progress indicator on the very top edge of the bar */}
+        {!prefersReduced && (
+          <motion.span
+            aria-hidden
+            className="pointer-events-none absolute left-0 right-0 top-0 h-px origin-left bg-primary/70"
+            style={{ scaleX: scrollProgress }}
+            transition={{ duration: 0.15, ease: "linear" }}
+          />
+        )}
+
         <div className="flex items-center justify-between px-4 sm:px-6">
           <Logo size={scrolled ? "sm" : "md"} />
 
@@ -156,39 +175,76 @@ export const SiteHeader = () => {
           </div>
         </div>
 
-        {/* Animated mobile menu */}
-        {open && (
-          <div
-            id="mobile-menu"
-            className="nav-mobile-menu mt-2 border-t border-border/60 lg:hidden"
-          >
-            <nav className="flex flex-col gap-1 px-4 py-3" aria-label="Mobile">
-              {links.map((l) => (
-                <NavLink
-                  key={l.to}
-                  to={l.to}
-                  end={l.to === "/"}
-                  onClick={() => setOpen(false)}
-                  className={({ isActive }) =>
-                    cn(
-                      "nav-active-indicator is-active px-3 py-2 text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm",
-                      isActive && "text-primary"
-                    )
-                  }
+        {/* Animated mobile menu with staggered link reveal */}
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              key="mobile-menu"
+              id="mobile-menu"
+              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
+              animate={prefersReduced ? { opacity: 1 } : { opacity: 1, height: "auto" }}
+              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden lg:hidden"
+            >
+              <nav
+                className="flex flex-col gap-1 border-t border-border/60 px-4 py-3"
+                aria-label="Mobile"
+              >
+                {links.map((l, i) => (
+                  <motion.div
+                    key={l.to}
+                    initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: 0.35,
+                      delay: prefersReduced ? 0 : 0.05 + i * 0.045,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    <NavLink
+                      to={l.to}
+                      end={l.to === "/"}
+                      onClick={() => setOpen(false)}
+                      className={({ isActive }) =>
+                        cn(
+                          "nav-active-indicator is-active block px-3 py-2 text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm",
+                          isActive && "text-primary"
+                        )
+                      }
+                    >
+                      {l.label}
+                    </NavLink>
+                  </motion.div>
+                ))}
+                <motion.div
+                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.35, delay: prefersReduced ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  {l.label}
-                </NavLink>
-              ))}
-              <Link to={isAdmin ? "/admin" : "/login"} onClick={() => setOpen(false)} className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground hover:text-primary">
-                <KeyRound className="h-4 w-4" aria-hidden="true" />
-                {session ? "Control room" : "Operator login"}
-              </Link>
-              <Link to="/contact" onClick={() => setOpen(false)} className="cta-gold mt-2 self-start">
-                Execute Now
-              </Link>
-            </nav>
-          </div>
-        )}
+                  <Link
+                    to={isAdmin ? "/admin" : "/login"}
+                    onClick={() => setOpen(false)}
+                    className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground hover:text-primary"
+                  >
+                    <KeyRound className="h-4 w-4" aria-hidden="true" />
+                    {session ? "Control room" : "Operator login"}
+                  </Link>
+                </motion.div>
+                <motion.div
+                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: prefersReduced ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="mt-2 self-start"
+                >
+                  <Link to="/contact" onClick={() => setOpen(false)} className="cta-gold">
+                    Execute Now
+                  </Link>
+                </motion.div>
+              </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
     </div>
   );

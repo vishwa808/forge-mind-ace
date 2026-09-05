@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Button as SpinnerButton } from "@/components/Button";
 import { toast } from "sonner";
 import { apiPost, ApiError, isOffline } from "@/lib/api";
+import { AnimatedField } from "@/components/AnimatedField";
 
 const schema = z.object({
   full_name: z.string().trim().min(1, "Full name is required").max(200),
@@ -88,35 +89,35 @@ export const ApplyDialog = ({ open, onOpenChange, programType, programName }: Ap
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={onSubmit} className="space-y-4">
+        <motion.form
+          onSubmit={onSubmit}
+          className="space-y-4"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3 }}
+        >
           <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <Label htmlFor="full_name">Full name *</Label>
-              <Input id="full_name" value={form.full_name} onChange={(e) => update("full_name", e.target.value)} maxLength={200} required />
-            </div>
-            <div>
-              <Label htmlFor="email">Email *</Label>
-              <Input id="email" type="email" value={form.email} onChange={(e) => update("email", e.target.value)} maxLength={320} required />
-            </div>
+            <AnimatedField label="Full name *">
+              <Input id="full_name" className="lux-field" value={form.full_name} onChange={(e) => update("full_name", e.target.value)} maxLength={200} required />
+            </AnimatedField>
+            <AnimatedField label="Email *">
+              <Input id="email" type="email" className="lux-field" value={form.email} onChange={(e) => update("email", e.target.value)} maxLength={320} required />
+            </AnimatedField>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <Label htmlFor="phone">Phone</Label>
-              <Input id="phone" value={form.phone} onChange={(e) => update("phone", e.target.value)} maxLength={40} />
-            </div>
-            <div>
-              <Label htmlFor="education">Education</Label>
-              <Input id="education" placeholder="e.g. B.Tech CSE, 3rd year" value={form.education} onChange={(e) => update("education", e.target.value)} maxLength={500} />
-            </div>
+            <AnimatedField label="Phone">
+              <Input id="phone" className="lux-field" value={form.phone} onChange={(e) => update("phone", e.target.value)} maxLength={40} />
+            </AnimatedField>
+            <AnimatedField label="Education">
+              <Input id="education" className="lux-field" placeholder="e.g. B.Tech CSE, 3rd year" value={form.education} onChange={(e) => update("education", e.target.value)} maxLength={500} />
+            </AnimatedField>
           </div>
-          <div>
-            <Label htmlFor="experience">Experience / Projects</Label>
-            <Textarea id="experience" rows={3} value={form.experience} onChange={(e) => update("experience", e.target.value)} maxLength={2000} />
-          </div>
-          <div>
-            <Label htmlFor="motivation">Why this program? *</Label>
-            <Textarea id="motivation" rows={4} value={form.motivation} onChange={(e) => update("motivation", e.target.value)} maxLength={5000} required />
-          </div>
+          <AnimatedField label="Experience / Projects">
+            <Textarea id="experience" className="lux-field resize-none" rows={3} value={form.experience} onChange={(e) => update("experience", e.target.value)} maxLength={2000} />
+          </AnimatedField>
+          <AnimatedField label="Why this program? *">
+            <Textarea id="motivation" className="lux-field resize-none" rows={4} value={form.motivation} onChange={(e) => update("motivation", e.target.value)} maxLength={5000} required />
+          </AnimatedField>
 
           {/* Honeypot field - hidden from users, filled by bots */}
           <input
@@ -137,7 +138,7 @@ export const ApplyDialog = ({ open, onOpenChange, programType, programName }: Ap
               Submit application
             </SpinnerButton>
           </DialogFooter>
-        </form>
+        </motion.form>
       </DialogContent>
     </Dialog>
   );
