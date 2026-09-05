@@ -101,10 +101,7 @@ const Contact = () => {
     }
   }, []);
 
-  const update = <K extends keyof (FormState & { website?: string })>(
-    k: K,
-    v: (FormState & { website?: string })[K]
-  ) => setForm((f) => ({ ...f, [k]: v }));
+  const update = <K extends keyof (FormState & { website?: string })>(k: K, v: (FormState & { website?: string })[K]) => setForm((f) => ({ ...f, [k]: v }));
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -183,18 +180,18 @@ const Contact = () => {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="grid gap-8 sm:grid-cols-2">
-              <AnimatedField label="Full name *" delay={0}>
+              <AnimatedField label="Full name *">
                 <input id="name" className="lux-field" value={form.name} onChange={(e) => update("name", e.target.value)} maxLength={200} required />
               </AnimatedField>
-              <AnimatedField label="Email *" delay={0.05}>
+              <AnimatedField label="Email *">
                 <input id="email" type="email" className="lux-field" value={form.email} onChange={(e) => update("email", e.target.value)} maxLength={320} required />
               </AnimatedField>
             </div>
             <div className="grid gap-8 sm:grid-cols-2">
-              <AnimatedField label="Phone" delay={0.1}>
+              <AnimatedField label="Phone">
                 <input id="phone" className="lux-field" value={form.phone} onChange={(e) => update("phone", e.target.value)} maxLength={40} />
               </AnimatedField>
-              <AnimatedField label="Inquiry type *" delay={0.15}>
+              <AnimatedField label="Inquiry type *">
                 <select
                   id="inquiry_type"
                   className="lux-field"
@@ -207,7 +204,7 @@ const Contact = () => {
                 </select>
               </AnimatedField>
             </div>
-            <AnimatedField label="Message *" delay={0.2} className="w-full">
+            <AnimatedField label="Message *">
               <textarea id="message" rows={5} className="lux-field resize-none" value={form.message} onChange={(e) => update("message", e.target.value)} maxLength={5000} required />
             </AnimatedField>
             <div className="flex flex-col gap-3 pt-2 sm:flex-row">

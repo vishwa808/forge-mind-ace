@@ -1,6 +1,6 @@
 "use client";
 
-import React, { ReactNode, useState, isValidElement, ReactElement } from "react";
+import { ReactNode, useState, useRef, useEffect, cloneElement, isValidElement, ReactElement } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -23,8 +23,7 @@ interface AnimatedFieldProps {
  *   - A thin gold underline animates in beneath the input on focus.
  *   - On blur, the underline slides out in the opposite direction.
  *
- * No cloneElement is used — focus state is tracked by intercepting the
- * child's onFocus/onBlur props and merging them with our own handlers.
+ * Focus state is detected by intercepting the child's onFocus/onBlur props.
  */
 export const AnimatedField = ({
   label,
@@ -35,37 +34,13 @@ export const AnimatedField = ({
 }: AnimatedFieldProps) => {
   const [focused, setFocused] = useState(false);
 
-  if (!isValidElement(children)) {
-    return <>{children}</>;
-  }
-
-  const childProps = children.props as {
-    onFocus?: (...args: unknown[]) => void;
-    onBlur?: (...args: unknown[]) => void;
-    className?: string;
-    [key: string]: unknown;
-  };
-
-  // Merge child's existing focus/blur with our own
-  const mergedOnFocus = (...args: unknown[]) => {
-    setFocused(true);
-    if (typeof childProps.onFocus === "function") {
-      (childProps.onFocus as (...a: unknown[]) => void)(...args);
-    }
-  };
-
-  const mergedOnBlur = (...args: unknown[]) => {
-    setFocused(false);
-    if (typeof childProps.onBlur === "function") {
-      (childProps.onBlur as (...a: unknown[]) => void)(...args);
-    }
-  };
-
-  const childWithHandlers = React.cloneElement(children, {
-    ...childProps,
-    onFocus: mergedOnFocus,
-    onBlur: mergedOnBlur,
-  });
+  // Clone the child to intercept focus/blur events
+  const child = isValidElement(children)
+    ? cloneElement(children as ReactElement<{ onFocus?: () => void; onBlur?: () => void; className?: string }>, {
+        onFocus: () => setFocused(true),
+        onBlur: () => setFocused(false),
+      })
+    : children;
 
   return (
     <motion.div
@@ -80,7 +55,7 @@ export const AnimatedField = ({
         </label>
       )}
       <div className="relative">
-        {childWithHandlers}
+        {child}
         {/* Animated focus underline — slides in from left on focus */}
         <span
           aria-hidden
