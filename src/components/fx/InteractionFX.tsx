@@ -5,7 +5,8 @@ import { useFXSettings } from "./FXSettingsContext";
 
 /**
  * Site-wide interaction FX (cursor dot + ring, trail, ripples).
- * Optimized with requestAnimationFrame and reduced DOM operations.
+ * Optimized: only runs on fine-pointer devices, throttled, and
+ * stops the rAF loop when the mouse is idle.
  */
 export const InteractionFX = () => {
   const { settings } = useFXSettings();
@@ -28,7 +29,7 @@ export const InteractionFX = () => {
     if (reduced) return;
 
     const fine = window.matchMedia("(pointer: fine)").matches;
-    if (!fine) return; // Disable on touch devices
+    if (!fine) return;
 
     const dot = dotRef.current;
     const ring = ringRef.current;
@@ -43,6 +44,28 @@ export const InteractionFX = () => {
     let dragging = false;
     let lastTrailAt = 0;
     let rafId = 0;
+    let mouseActive = false;
+    let mouseTimeout: ReturnType<typeof setTimeout>;
+
+    const stopLoop = () => {
+      mouseActive = false;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (mouseActive || rafId) return;
+      mouseActive = true;
+      const tick = () => {
+        rx += (mx - rx) * 0.18;
+        ry += (my - ry) * 0.18;
+        if (ring) ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+        rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
+    };
 
     const spawnTrail = useCallback((x: number, y: number, hue = 158) => {
       const s = settingsRef.current;
@@ -55,12 +78,9 @@ export const InteractionFX = () => {
       el.style.setProperty("--fx-hue", String(hue));
       layer.appendChild(el);
 
-      // Auto-remove after animation
       setTimeout(() => {
-        if (el.parentNode) {
-          el.parentNode.removeChild(el);
-        }
-      }, settingsRef.current.trailLifetimeMs + 50);
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, s.trailLifetimeMs + 50);
     }, []);
 
     const spawnRipple = useCallback((x: number, y: number, big = false) => {
@@ -74,9 +94,7 @@ export const InteractionFX = () => {
       layer.appendChild(el);
 
       setTimeout(() => {
-        if (el.parentNode) {
-          el.parentNode.removeChild(el);
-        }
+        if (el.parentNode) el.parentNode.removeChild(el);
       }, 950);
     }, []);
 
@@ -90,6 +108,10 @@ export const InteractionFX = () => {
       if (fine && dot) {
         dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
       }
+
+      if (!mouseActive) startLoop();
+      clearTimeout(mouseTimeout);
+      mouseTimeout = setTimeout(stopLoop, 150);
 
       const now = performance.now();
       const interval = dragging ? settingsRef.current.trailDragIntervalMs : settingsRef.current.trailIntervalMs;
@@ -112,24 +134,17 @@ export const InteractionFX = () => {
       if (ring) ring.classList.remove("fx-ring-active");
     };
 
-    const tick = () => {
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
-      if (ring) ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-      rafId = requestAnimationFrame(tick);
-    };
-
-    // Event listeners
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown);
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onUp);
 
-    // Start animation loop
-    rafId = requestAnimationFrame(tick);
+    // Start loop immediately so ring follows cursor
+    startLoop();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
+      clearTimeout(mouseTimeout);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);

@@ -10,11 +10,11 @@ interface SEOProps {
 
 export const SEO = ({
   title,
-  description = "A Square Innovations delivers indestructible enterprise IT architecture and elite tech talent training in Chennai.",
-  image = "/og-image.png",
+  description = "A Square Innovations delivers indestructible enterprise IT architecture and elite tech talent training in Chennai, Tamil Nadu, India. Government of India Recognized MSME.",
+  image = "/new-asi.png",
   path = "",
 }: SEOProps) => {
-  const pageTitle = title ? `${title} | ${site.name}` : `${site.name} — ${site.tagline}`;
+  const pageTitle = title ? `${title} | A Square Innovations` : `A Square Innovations — Forge the Mind. Rule the Machine.`;
 
   useEffect(() => {
     document.title = pageTitle;
@@ -22,7 +22,7 @@ export const SEO = ({
 
     const setMeta = (name: string, content: string, property = false) => {
       const attr = property ? "property" : "name";
-      let el = document.querySelector(`meta[${attr}="${name}"]`);
+      let el = document.querySelector(`meta[${attr}=\"${name}\"]`);
       if (!el) {
         el = document.createElement("meta");
         el.setAttribute(attr, name);

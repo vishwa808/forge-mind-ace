@@ -54,21 +54,16 @@ const PythonIcon = () => (
 const VlsiIcon = () => (
   <svg viewBox="0 0 32 32" fill="none" className="h-8 w-8" aria-hidden>
     <circle cx="16" cy="16" r="15" fill="#1A1A2E" />
-    {/* Chip outline */}
     <rect x="7" y="7" width="18" height="18" rx="2" stroke="#00D4FF" strokeWidth="1.5" fill="none" />
-    {/* Chip pins left */}
     <line x1="7" y1="11" x2="4" y2="11" stroke="#00D4FF" strokeWidth="1.2" />
     <line x1="7" y1="16" x2="4" y2="16" stroke="#00D4FF" strokeWidth="1.2" />
     <line x1="7" y1="21" x2="4" y2="21" stroke="#00D4FF" strokeWidth="1.2" />
-    {/* Chip pins right */}
     <line x1="25" y1="11" x2="28" y2="11" stroke="#00D4FF" strokeWidth="1.2" />
     <line x1="25" y1="16" x2="28" y2="16" stroke="#00D4FF" strokeWidth="1.2" />
     <line x1="25" y1="21" x2="28" y2="21" stroke="#00D4FF" strokeWidth="1.2" />
-    {/* Chip pins top */}
     <line x1="11" y1="7" x2="11" y2="4" stroke="#00D4FF" strokeWidth="1.2" />
     <line x1="16" y1="7" x2="16" y2="4" stroke="#00D4FF" strokeWidth="1.2" />
     <line x1="21" y1="7" x2="21" y2="4" stroke="#00D4FF" strokeWidth="1.2" />
-    {/* Chip pins bottom */}
     <line x1="11" y1="25" x2="11" y2="28" stroke="#00D4FF" strokeWidth="1.2" />
     <line x1="16" y1="25" x2="16" y2="28" stroke="#00D4FF" strokeWidth="1.2" />
     <line x1="21" y1="25" x2="21" y2="28" stroke="#00D4FF" strokeWidth="1.2" />
@@ -78,17 +73,13 @@ const VlsiIcon = () => (
 const EmbeddedIcon = () => (
   <svg viewBox="0 0 32 32" fill="none" className="h-8 w-8" aria-hidden>
     <circle cx="16" cy="16" r="15" fill="#003A5D" />
-    {/* MCU chip */}
     <rect x="8" y="10" width="16" height="12" rx="1.5" stroke="#00FFA3" strokeWidth="1.5" fill="none" />
-    {/* MCU pins left */}
     <line x1="8" y1="13" x2="5" y2="13" stroke="#00FFA3" strokeWidth="1.2" />
     <line x1="8" y1="16" x2="5" y2="16" stroke="#00FFA3" strokeWidth="1.2" />
     <line x1="8" y1="19" x2="5" y2="19" stroke="#00FFA3" strokeWidth="1.2" />
-    {/* MCU pins right */}
     <line x1="24" y1="13" x2="27" y2="13" stroke="#00FFA3" strokeWidth="1.2" />
     <line x1="24" y1="16" x2="27" y2="16" stroke="#00FFA3" strokeWidth="1.2" />
     <line x1="24" y1="19" x2="27" y2="19" stroke="#00FFA3" strokeWidth="1.2" />
-    {/* LED dots */}
     <circle cx="13" cy="24" r="1.5" fill="#FFD700" />
     <circle cx="16" cy="24" r="1.5" fill="#FFD700" />
     <circle cx="19" cy="24" r="1.5" fill="#00FFA3" />
@@ -98,9 +89,7 @@ const EmbeddedIcon = () => (
 const CyberIcon = () => (
   <svg viewBox="0 0 32 32" fill="none" className="h-8 w-8" aria-hidden>
     <circle cx="16" cy="16" r="15" fill="#0D1117" />
-    {/* Shield */}
     <path d="M16 5 L23 8.5 L23 15.5 C23 20 20 23.5 16 25.5 C12 23.5 9 20 9 15.5 L9 8.5 Z" stroke="#00FF41" strokeWidth="1.5" fill="none" />
-    {/* Check inside shield */}
     <path d="M13 15 L15.5 17.5 L20 12.5" stroke="#00FF41" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
   </svg>
 );
@@ -362,7 +351,7 @@ const Careers = () => {
         eyebrow="We're Hiring"
         title={<>Join <span className="gradient-text">A² Innovations</span> and build your career through technology, training and real-world projects.</>}
       >
-        {/* 7-card responsive grid: 3 cols desktop, 2 cols tablet, 1 col mobile */}
+        {/* Responsive grid: 3 cols desktop, 2 cols tablet, 1 col mobile */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {TRAINER_CARDS.map((card, i) => (
             <Reveal key={card.id} mode="rise" delay={i * 0.06}>
@@ -375,7 +364,7 @@ const Careers = () => {
       {/* ── Open Roles (from Supabase) ──────────────────────────────────── */}
       <Section eyebrow="Open Roles" title={<>Join the <span className="gradient-text">core team.</span></>}>
         {loading ? (
-          <div className="space-y-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3].map((i) => (
               <RoleCardSkeleton key={i} />
             ))}
@@ -405,15 +394,16 @@ const Careers = () => {
             </div>
           </LaserCard>
         ) : (
-          <div className="space-y-4">
+          /* Responsive grid for open roles: 3 cols desktop, 2 cols tablet, 1 col mobile */
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {roles.map((r, i) => {
               const expanded = expandedId === r.id;
               return (
                 <Reveal key={r.id} mode="rise" delay={Math.min(i, 5) * 0.05}>
-                  <LaserCard className="jd-card group">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div>
-                        <h3 className="text-lg font-semibold transition-colors duration-300 group-hover:text-primary">
+                  <LaserCard className="jd-card group h-full flex flex-col">
+                    <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+                      <div className="flex-1 min-w-0">
+                        <h3 className="text-lg font-semibold transition-colors duration-300 group-hover:text-primary truncate">
                           {r.title}
                         </h3>
                         <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
@@ -428,21 +418,19 @@ const Careers = () => {
                         </div>
                       </div>
                       {r.apply_email && (
-                        <Magnetic>
-                          <a
-                            href={`mailto:${r.apply_email}?subject=${encodeURIComponent("Application: " + r.title)}`}
-                            className="cta-gold"
-                          >
-                            <Mail className="h-4 w-4" />
-                            Apply
-                          </a>
-                        </Magnetic>
+                        <a
+                          href={`mailto:${r.apply_email}?subject=${encodeURIComponent("Application: " + r.title)}`}
+                          className="cta-gold shrink-0"
+                        >
+                          <Mail className="h-4 w-4" />
+                          Apply
+                        </a>
                       )}
                     </div>
 
                     {/* JD expand/collapse */}
                     <div
-                      className={`jd-body ${expanded ? "jd-open" : ""}`}
+                      className={`jd-body flex-1 ${expanded ? "jd-open" : ""}`}
                       onClick={() => setExpandedId(expanded ? null : r.id)}
                       role="button"
                       aria-expanded={expanded}
@@ -455,7 +443,7 @@ const Careers = () => {
                       }}
                     >
                       <p
-                        className={`whitespace-pre-line pt-4 text-sm text-muted-foreground ${
+                        className={`whitespace-pre-line text-sm text-muted-foreground ${
                           expanded ? "" : "jd-clamp"
                         }`}
                       >
@@ -466,7 +454,7 @@ const Careers = () => {
                     <button
                       type="button"
                       onClick={() => setExpandedId(expanded ? null : r.id)}
-                      className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary transition-opacity hover:opacity-80"
+                      className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary transition-opacity hover:opacity-80"
                     >
                       {expanded ? "Hide JD" : "Read full JD"}
                       <ChevronDown

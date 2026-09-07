@@ -11,24 +11,24 @@ interface LogoProps {
   className?: string;
 }
 
-export const Logo = ({ 
-  compact = false, 
-  size = "md", 
-  className 
-}: LogoProps) => {
-  const sizeMap: Record<LogoSize, { width: string; height: string }> = {
-    sm: { width: "h-8 w-8", height: "h-8 w-8" },
-    md: { width: "h-12 w-12", height: "h-12 w-12" },
-    lg: { width: "h-16 w-16", height: "h-16 w-16" },
-  };
+const sizeMap: Record<LogoSize, { width: string; height: string; px: number }> = {
+  sm: { width: "h-8 w-8", height: "h-8 w-8", px: 32 },
+  md: { width: "h-10 w-10 sm:h-12 sm:w-12", height: "h-10 w-10 sm:h-12 sm:w-12", px: 48 },
+  lg: { width: "h-14 w-14 sm:h-16 sm:w-16", height: "h-14 w-14 sm:h-16 sm:w-16", px: 64 },
+};
 
-  const { width, height } = sizeMap[size];
+export const Logo = ({
+  compact = false,
+  size = "md",
+  className,
+}: LogoProps) => {
+  const { width, height, px } = sizeMap[size];
 
   return (
     <a
       href="/"
       className={cn(
-        "group inline-flex items-center gap-4 sm:gap-5",
+        "group inline-flex items-center gap-3 sm:gap-5",
         "transition-transform duration-300",
         "hover:scale-105",
         className
@@ -38,12 +38,17 @@ export const Logo = ({
       <img
         src="/new-asi.png"
         alt="A Square Innovations"
+        width={px}
+        height={px}
+        decoding="async"
+        fetchPriority="high"
         className={cn(
           "block object-contain",
           width,
           height,
           "transition-transform duration-300 group-hover:scale-105"
-        )} loading="lazy" />
+        )}
+      />
       {(!compact && size !== "sm") && (
         <span className={cn(
           "flex flex-col leading-none",
@@ -53,14 +58,14 @@ export const Logo = ({
           className
         )}>
           <span className={cn(
-            "font-black text-2xl md:text-3xl lg:text-4xl tracking-tighter",
+            "font-black text-xl sm:text-2xl md:text-3xl lg:text-4xl tracking-tighter",
             "transition-colors duration-300",
             "group-hover:text-primary/90"
           )}>
             A SQUARE
           </span>
           <span className={cn(
-            "mt-1 font-semibold text-xl md:text-2xl lg:text-3xl tracking-normal",
+            "mt-1 font-semibold text-base sm:text-xl md:text-2xl lg:text-3xl tracking-normal",
             "transition-colors duration-300",
             "group-hover:text-primary/90"
           )}>
