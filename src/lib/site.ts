@@ -1,10 +1,12 @@
 export const site = {
-  name: "A Square Innovations",
+  name: "A² Innovations",
+  alternateName: "A Square Innovations",
   legalName: "A Square Innovations Pvt Ltd",
   tagline: "Forge the Mind. Rule the Machine.",
   established: 2026,
   city: "Chennai, Tamil Nadu",
   country: "India",
+  domain: "https://www.asquareinnovations.in",
 
   // Leave blank until provided. UI hides any field that is empty.
   contact: {

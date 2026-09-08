@@ -161,10 +161,10 @@ const Contact = () => {
   return (
     <>
       <SEO
-        title="Contact Support & Inquiries"
-        description="Initiate a project or briefing with A Square Innovations architects in Chennai."
-        path="/contact"
-      />
+              title="Contact A² Innovations"
+              description="Initiate a project or briefing with A² Innovations architects in Chennai, Tamil Nadu, India."
+              path="/contact"
+            />
 
       <Section
         eyebrow="Partnership Protocol"

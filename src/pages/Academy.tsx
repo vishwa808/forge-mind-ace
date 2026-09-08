@@ -14,8 +14,8 @@ const Academy = () => {
   return (
     <>
       <SEO
-        title="Academy & Placement Training"
-        description="Elite placement preparation, full-stack software development tracks, and live internships in Chennai."
+        title="A² Innovations Academy"
+        description="Elite placement preparation, full-stack software development tracks, and live internships in Chennai, Tamil Nadu, India."
         path="/academy"
       />
 

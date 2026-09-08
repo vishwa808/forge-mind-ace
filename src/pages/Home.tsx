@@ -13,8 +13,8 @@ const Home = () => {
   return (
     <>
       <SEO
-        title="Forge the Mind. Rule the Machine."
-        description="A Square Innovations: Enterprise IT services, software development & advanced placement training in Chennai."
+        title="Technology, Training & Innovation in Tamil Nadu"
+        description="A² Innovations delivers indestructible enterprise IT architecture and elite tech talent training in Chennai, Tamil Nadu, India. Government of India Recognized MSME."
         path="/"
       />
 

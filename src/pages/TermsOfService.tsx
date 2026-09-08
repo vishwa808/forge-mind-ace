@@ -2,10 +2,17 @@ import { Section } from "@/components/Section";
 import { LaserCard } from "@/components/fx/LaserCard";
 import { Scale, FileCheck, ShieldAlert } from "lucide-react";
 import { site } from "@/lib/site";
+import { SEO } from "@/components/SEO";
 
 const TermsOfService = () => {
   return (
-    <Section
+    <>
+      <SEO
+        title="Terms of Service"
+        description="Terms of service for A² Innovations. Governing standards for enterprise software services and Academy programs. Effective January 1, 2026."
+        path="/terms"
+      />
+      <Section
       eyebrow="Legal Master Agreement"
       title={<>Terms of <span className="gradient-text">Service</span></>}
       description="Effective Date: January 1, 2026 · Governing standards for enterprise software services and Academy programs."
@@ -46,9 +53,10 @@ const TermsOfService = () => {
             These Terms shall be governed by and construed in accordance with the laws of India, with primary jurisdiction under the courts of Chennai, Tamil Nadu. For international corporate entities, dispute arbitration protocols are specified within individual enterprise MSAs.
           </p>
         </LaserCard>
-      </div>
-    </Section>
-  );
-};
+              </div>
+            </Section>
+            </>
+          );
+        };
 
 export default TermsOfService;

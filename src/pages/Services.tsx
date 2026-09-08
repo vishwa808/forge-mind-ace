@@ -12,8 +12,8 @@ import { ArrowRight } from "lucide-react";
 const Services = () => (
   <>
     <SEO
-      title="Enterprise IT Services & Architecture"
-      description="Indestructible enterprise software engineering, cloud architecture, cybersecurity, and strategic tech consulting in Chennai."
+      title="Technology & IT Services"
+      description="Indestructible enterprise software engineering, cloud architecture, cybersecurity, and strategic tech consulting in Chennai, Tamil Nadu, India."
       path="/services"
     />
 

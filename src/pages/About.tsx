@@ -11,8 +11,8 @@ import { SEO } from "@/components/SEO";
 const About = () => (
   <>
     <SEO
-      title="About Us"
-      description="Learn about A Square Innovations' vision for flawless IT architecture and elite tech talent development in Chennai."
+      title="About A² Innovations"
+      description="Learn about A² Innovations' vision for flawless IT architecture and elite tech talent development in Chennai, Tamil Nadu, India."
       path="/about"
     />
 

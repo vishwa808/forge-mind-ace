@@ -2,10 +2,17 @@ import { Section } from "@/components/Section";
 import { LaserCard } from "@/components/fx/LaserCard";
 import { Shield, Lock, FileText, Globe } from "lucide-react";
 import { site } from "@/lib/site";
+import { SEO } from "@/components/SEO";
 
 const PrivacyPolicy = () => {
   return (
-    <Section
+    <>
+      <SEO
+        title="Privacy Policy"
+        description="Privacy policy for A² Innovations. Learn how we collect, use, and protect your data in accordance with GDPR, CCPA, and Indian IT Act guidelines."
+        path="/privacy"
+      />
+      <Section
       eyebrow="Compliance & Governance"
       title={<>Global Privacy <span className="gradient-text">Policy</span></>}
       description="Effective Date: January 1, 2026 · Compliant with GDPR, CCPA, and Information Technology Act guidelines."
@@ -63,9 +70,10 @@ const PrivacyPolicy = () => {
             </a>.
           </p>
         </LaserCard>
-      </div>
-    </Section>
-  );
-};
+              </div>
+            </Section>
+            </>
+          );
+        };
 
 export default PrivacyPolicy;
