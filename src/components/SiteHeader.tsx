@@ -150,12 +150,13 @@ export const SiteHeader = () => {
               <Award className="h-5 w-5 text-gold" aria-hidden="true" />
             </span>
             <button
-              className="inline-flex h-10 w-10 items-center justify-center border border-border transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              onClick={toggleMenu}
-            >
+                          className="inline-flex h-10 w-10 items-center justify-center border border-border transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          aria-label={open ? "Close menu" : "Open menu"}
+                          aria-expanded={open}
+                          aria-controls="mobile-menu"
+                          data-testid="open-menu"
+                          onClick={toggleMenu}
+                        >
               <span className="sr-only">{open ? "Close" : "Open"} menu</span>
               <span className="relative flex h-5 w-5 items-center justify-center">
                 <Menu
