@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Section } from "@/components/Section";
 import { LaserCard } from "@/components/fx/LaserCard";
 import { Magnetic } from "@/components/fx/Magnetic";
@@ -7,6 +8,7 @@ import { programs } from "@/lib/content";
 import { ApplyDialog } from "@/components/ApplyDialog";
 import { SyllabusAccordion } from "@/components/SyllabusAccordion";
 import { SEO } from "@/components/SEO";
+import { ArrowRight } from "lucide-react";
 
 const Academy = () => {
   const [active, setActive] = useState<{ type: string; name: string } | null>(null);
@@ -15,9 +17,11 @@ const Academy = () => {
     <>
       <SEO
         title="A² Innovations Academy"
-        description="Elite placement preparation, full-stack software development tracks, and live internships in Chennai, Tamil Nadu, India."
+        description="Elite placement preparation, full-stack software development tracks, and live internships in Chennai, Tamil Nadu."
         path="/academy"
       />
+
+      <h1 className="sr-only">A² Innovations Academy — Technical Training & Placement Programs</h1>
 
       <Section
         eyebrow="Academy"
@@ -73,6 +77,36 @@ const Academy = () => {
         programType={active?.type ?? ""}
         programName={active?.name ?? ""}
       />
+
+      {/* Internal Links Section */}
+      <Section eyebrow="Continue" title={<>More ways to <span className="gradient-text">engage.</span></>} description="Explore our services, join our team, or open a direct channel.">
+        <div className="grid gap-4 md:grid-cols-3">
+          <LaserCard className="text-center group">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-primary">Services</p>
+            <h3 className="mt-2 text-xl font-semibold group-hover:text-primary transition-colors">Enterprise Solutions</h3>
+            <p className="mt-3 text-sm text-muted-foreground">Custom software, cloud architecture & cybersecurity.</p>
+            <Link to="/services" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-glow transition-colors">
+              View Services <ArrowRight className="h-4 w-4" />
+            </Link>
+          </LaserCard>
+          <LaserCard className="text-center group">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-primary">Careers</p>
+            <h3 className="mt-2 text-xl font-semibold group-hover:text-primary transition-colors">Join Our Team</h3>
+            <p className="mt-3 text-sm text-muted-foreground">Open roles, technical trainer positions & placements.</p>
+            <Link to="/careers" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-glow transition-colors">
+              Explore Careers <ArrowRight className="h-4 w-4" />
+            </Link>
+          </LaserCard>
+          <LaserCard className="text-center group">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-primary">Contact</p>
+            <h3 className="mt-2 text-xl font-semibold group-hover:text-primary transition-colors">Open a Channel</h3>
+            <p className="mt-3 text-sm text-muted-foreground">Brief our architects on your needs.</p>
+            <Link to="/contact" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-glow transition-colors">
+              Contact Us <ArrowRight className="h-4 w-4" />
+            </Link>
+          </LaserCard>
+        </div>
+      </Section>
     </>
   );
 };

@@ -13,9 +13,11 @@ const Services = () => (
   <>
     <SEO
       title="Technology & IT Services"
-      description="Indestructible enterprise software engineering, cloud architecture, cybersecurity, and strategic tech consulting in Chennai, Tamil Nadu, India."
+      description="Indestructible enterprise software engineering, cloud architecture, cybersecurity, and strategic tech consulting in Chennai, Tamil Nadu."
       path="/services"
     />
+
+    <h1 className="sr-only">Technology & IT Services — A² Innovations</h1>
 
     <Section
       eyebrow="Services"
@@ -76,8 +78,9 @@ const Services = () => (
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
           Brief our architects on the outcome you need — we respond within one business day.
         </p>
-        <div className="mt-8 flex justify-center">
+        <div className="mt-8 flex justify-center gap-4">
           <Magnetic><Link to="/contact" className="cta-gold">Deploy Inquiry</Link></Magnetic>
+          <Magnetic><Link to="/about" className="cta-ghost">Learn About Us</Link></Magnetic>
         </div>
       </LaserCard>
     </Section>

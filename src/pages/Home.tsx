@@ -14,7 +14,7 @@ const Home = () => {
     <>
       <SEO
         title="Technology, Training & Innovation in Tamil Nadu"
-        description="A² Innovations delivers indestructible enterprise IT architecture and elite tech talent training in Chennai, Tamil Nadu, India. Government of India Recognized MSME."
+        description="A² Innovations delivers indestructible enterprise IT architecture and elite tech talent training in Chennai, Tamil Nadu. Government of India Recognized MSME."
         path="/"
       />
 
@@ -27,6 +27,7 @@ const Home = () => {
 
         <div className="relative z-10 mx-auto flex min-h-[76vh] max-w-7xl flex-col justify-center">
           <Reveal mode="rise">
+            <h1 className="sr-only">A² Innovations — Technology, Training & Innovation in Tamil Nadu</h1>
             <span className="mb-8 block text-xs font-semibold uppercase tracking-[0.3em] text-primary-glow">
               {site.legalName}
             </span>
