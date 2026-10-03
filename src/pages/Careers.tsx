@@ -320,7 +320,7 @@ const Careers = () => {
   return (
     <>
       <SEO
-        title="Careers at A² Innovations"
+        title="Careers"
         description="Open engineering positions, technical trainer roles and placement programs at A² Innovations in Chennai."
         path="/careers"
       />

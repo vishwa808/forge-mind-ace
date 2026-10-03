@@ -1,6 +1,6 @@
 import { Section } from "@/components/Section";
 import { LaserCard } from "@/components/fx/LaserCard";
-import { Shield, Lock, FileText, Globe } from "lucide-react";
+import { Shield, Lock, FileText, Globe, ArrowRight } from "lucide-react";
 import { site } from "@/lib/site";
 import { SEO } from "@/components/SEO";
 
@@ -52,24 +52,53 @@ const PrivacyPolicy = () => {
         </div>
 
         <LaserCard>
-          <Globe className="h-5 w-5 text-primary mb-3" />
-          <h4 className="text-base font-semibold text-foreground mb-2">3. International Data Transfers & Rights</h4>
-          <p className="mb-3">
-            Your data is stored securely on encrypted infrastructure hosted via Supabase Postgres with Row Level Security (RLS) policies enabled.
-            Under GDPR and CCPA regulations, you hold the following rights:
-          </p>
-          <ul className="space-y-1 list-disc list-inside text-xs">
-            <li>Right to access and export your personal data records.</li>
-            <li>Right to request immediate erasure ("Right to be forgotten").</li>
-            <li>Right to revoke cookie or telemetry consent at any time via our privacy banner.</li>
-          </ul>
-          <p className="mt-4 text-xs">
-            To exercise your privacy rights, email our Data Governance Officer at{" "}
-            <a href={`mailto:${site.contact.canonicalEmail}`} className="text-primary hover:underline font-medium">
-              {site.contact.canonicalEmail}
-            </a>.
-          </p>
-        </LaserCard>
+                  <Globe className="h-5 w-5 text-primary mb-3" />
+                  <h4 className="text-base font-semibold text-foreground mb-2">3. International Data Transfers & Rights</h4>
+                  <p className="mb-3">
+                    Your data is stored securely on encrypted infrastructure hosted via Supabase Postgres with Row Level Security (RLS) policies enabled.
+                    Under GDPR and CCPA regulations, you hold the following rights:
+                  </p>
+                  <ul className="space-y-1 list-disc list-inside text-xs">
+                    <li>Right to access and export your personal data records.</li>
+                    <li>Right to request immediate erasure ("Right to be forgotten").</li>
+                    <li>Right to revoke cookie or telemetry consent at any time via our privacy banner.</li>
+                  </ul>
+                  <p className="mt-4 text-xs">
+                    To exercise your privacy rights, email our Data Governance Officer at{" "}
+                    <a href={`mailto:${site.contact.canonicalEmail}`} className="text-primary hover:underline font-medium">
+                      {site.contact.canonicalEmail}
+                    </a>.
+                  </p>
+                </LaserCard>
+              </div>
+            </Section>
+            <h1 className="sr-only">Privacy Policy — A² Innovations</h1>
+            <Section eyebrow="Continue" title={<>More ways to <span className="gradient-text">engage.</span></>} description="Review our terms, explore our academy, or contact our team.">
+              <div className="grid gap-4 md:grid-cols-3">
+                <LaserCard className="text-center group">
+                  <p className="text-[10px] uppercase tracking-[0.28em] text-primary">Terms</p>
+                  <h3 className="mt-2 text-xl font-semibold group-hover:text-primary transition-colors">Terms of Service</h3>
+                  <p className="mt-3 text-sm text-muted-foreground">Governing standards for enterprise software services.</p>
+                  <Link to="/terms" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-glow transition-colors">
+                    Read Terms <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </LaserCard>
+                <LaserCard className="text-center group">
+                  <p className="text-[10px] uppercase tracking-[0.28em] text-primary">Academy</p>
+                  <h3 className="mt-2 text-xl font-semibold group-hover:text-primary transition-colors">Training Programs</h3>
+                  <p className="mt-3 text-sm text-muted-foreground">Placement prep, full-stack tracks & live internships.</p>
+                  <Link to="/academy" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-glow transition-colors">
+                    Explore Academy <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </LaserCard>
+                <LaserCard className="text-center group">
+                  <p className="text-[10px] uppercase tracking-[0.28em] text-primary">Contact</p>
+                  <h3 className="mt-2 text-xl font-semibold group-hover:text-primary transition-colors">Open a Channel</h3>
+                  <p className="mt-3 text-sm text-muted-foreground">Brief our architects on your needs.</p>
+                  <Link to="/contact" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-glow transition-colors">
+                    Contact Us <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </LaserCard>
               </div>
             </Section>
             </>

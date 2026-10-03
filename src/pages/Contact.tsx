@@ -8,7 +8,7 @@ import { apiPost, ApiError, isOffline } from "@/lib/api";
 import { site, buildWhatsAppLink } from "@/lib/site";
 import { Socials } from "@/components/Socials";
 import { SEO } from "@/components/SEO";
-import { Mail, Phone, MapPin, MessageCircle, Clock, Linkedin } from "lucide-react";
+import { Mail, Phone, MapPin, MessageCircle, Clock, Linkedin, ArrowRight } from "lucide-react";
 import { AnimatedField } from "@/components/AnimatedField";
 
 // Known inquiry types for validation
@@ -161,12 +161,12 @@ const Contact = () => {
   return (
     <>
       <SEO
-        title="Contact A² Innovations"
-        description="Initiate a project or briefing with A² Innovations architects in Chennai, Tamil Nadu."
-        path="/contact"
-      />
-
-      <h1 className="sr-only">Contact A² Innovations — Open a Secure Channel</h1>
+              title="Contact"
+              description="Initiate a project or briefing with A² Innovations architects in Chennai, Tamil Nadu."
+              path="/contact"
+            />
+      
+            <h1 className="sr-only">Contact A² Innovations — Open a Secure Channel</h1>
 
       <Section
         eyebrow="Partnership Protocol"
@@ -357,8 +357,36 @@ const Contact = () => {
           </aside>
         </div>
       </Section>
-    </>
-  );
-};
+            <Section eyebrow="Continue" title={<>More ways to <span className="gradient-text">engage.</span></>} description="Explore our services, learn about our academy, or review our legal policies.">
+              <div className="grid gap-4 md:grid-cols-3">
+                <LaserCard className="text-center group">
+                  <p className="text-[10px] uppercase tracking-[0.28em] text-primary">Services</p>
+                  <h3 className="mt-2 text-xl font-semibold group-hover:text-primary transition-colors">Enterprise Solutions</h3>
+                  <p className="mt-3 text-sm text-muted-foreground">Custom software, cloud architecture & cybersecurity.</p>
+                  <Link to="/services" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-glow transition-colors">
+                    View Services <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </LaserCard>
+                <LaserCard className="text-center group">
+                  <p className="text-[10px] uppercase tracking-[0.28em] text-primary">Academy</p>
+                  <h3 className="mt-2 text-xl font-semibold group-hover:text-primary transition-colors">Training Programs</h3>
+                  <p className="mt-3 text-sm text-muted-foreground">Placement prep, full-stack tracks & live internships.</p>
+                  <Link to="/academy" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-glow transition-colors">
+                    Explore Academy <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </LaserCard>
+                <LaserCard className="text-center group">
+                  <p className="text-[10px] uppercase tracking-[0.28em] text-primary">Legal</p>
+                  <h3 className="mt-2 text-xl font-semibold group-hover:text-primary transition-colors">Terms & Privacy</h3>
+                  <p className="mt-3 text-sm text-muted-foreground">Governing standards and data protection policies.</p>
+                  <Link to="/terms" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-glow transition-colors">
+                    Read Terms <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </LaserCard>
+              </div>
+            </Section>
+          </>
+        );
+      };
 
 export default Contact;

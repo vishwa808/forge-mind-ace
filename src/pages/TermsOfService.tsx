@@ -53,10 +53,39 @@ const TermsOfService = () => {
             These Terms shall be governed by and construed in accordance with the laws of India, with primary jurisdiction under the courts of Chennai, Tamil Nadu. For international corporate entities, dispute arbitration protocols are specified within individual enterprise MSAs.
           </p>
         </LaserCard>
-              </div>
-            </Section>
-            </>
-          );
-        };
+      </div>
+    </Section>
+    <h1 className="sr-only">Terms of Service — A² Innovations</h1>
+    <Section eyebrow="Continue" title={<>More ways to <span className="gradient-text">engage.</span></>} description="Explore our services, learn about our academy, or open a direct channel.">
+      <div className="grid gap-4 md:grid-cols-3">
+        <LaserCard className="text-center group">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-primary">Services</p>
+          <h3 className="mt-2 text-xl font-semibold group-hover:text-primary transition-colors">Enterprise Solutions</h3>
+          <p className="mt-3 text-sm text-muted-foreground">Custom software, cloud architecture & cybersecurity.</p>
+          <Link to="/services" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-glow transition-colors">
+            View Services <ArrowRight className="h-4 w-4" />
+          </Link>
+        </LaserCard>
+        <LaserCard className="text-center group">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-primary">Academy</p>
+          <h3 className="mt-2 text-xl font-semibold group-hover:text-primary transition-colors">Training Programs</h3>
+          <p className="mt-3 text-sm text-muted-foreground">Placement prep, full-stack tracks & live internships.</p>
+          <Link to="/academy" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-glow transition-colors">
+            Explore Academy <ArrowRight className="h-4 w-4" />
+          </Link>
+        </LaserCard>
+        <LaserCard className="text-center group">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-primary">Contact</p>
+          <h3 className="mt-2 text-xl font-semibold group-hover:text-primary transition-colors">Open a Channel</h3>
+          <p className="mt-3 text-sm text-muted-foreground">Brief our architects on your needs.</p>
+          <Link to="/contact" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-glow transition-colors">
+            Contact Us <ArrowRight className="h-4 w-4" />
+          </Link>
+        </LaserCard>
+      </div>
+    </Section>
+    </>
+  );
+};
 
 export default TermsOfService;

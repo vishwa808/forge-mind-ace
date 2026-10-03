@@ -48,6 +48,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { useLuxuryTheme } from "@/components/theme/ThemeContext";
 import { getSupabase } from "@/integrations/supabase/client";
 import { site } from "@/lib/site";
+import { SEO } from "@/components/SEO";
 
 type ContactStatus = "new" | "in_progress" | "resolved" | "archived";
 type PortalView = "dashboard" | "openings" | "leads" | "roles" | "profile" | "settings";
