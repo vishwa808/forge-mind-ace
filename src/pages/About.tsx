@@ -12,10 +12,10 @@ import { SEO } from "@/components/SEO";
 const About = () => (
   <>
     <SEO
-      title="About A² Innovations"
-      description="Learn about A² Innovations' vision for flawless IT architecture and elite tech talent development in Chennai, Tamil Nadu."
-      path="/about"
-    />
+            title="About"
+            description="Learn about A² Innovations' vision for flawless IT architecture and elite tech talent development in Chennai."
+            path="/about"
+          />
 
     <h1 className="sr-only">About A² Innovations — Vision, Mission & Leadership</h1>
 
