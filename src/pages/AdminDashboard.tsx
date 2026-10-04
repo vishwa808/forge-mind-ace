@@ -240,9 +240,11 @@ const AdminDashboard = () => {
   const title = activeView === "dashboard" ? "Dashboard" : activeView === "openings" ? "Openings" : activeView === "leads" ? "Leads" : activeView === "roles" ? "Roles & access" : activeView === "profile" ? "Profile" : "Settings";
 
   return (
-    <SidebarProvider defaultOpen>
-      <AdminSidebar userEmail={user?.email ?? ""} initial={initial} counts={{ openings: openings.filter((item) => item.active).length, leads: leads.filter((item) => item.status === "new").length }} onSignOut={() => void signOut()} />
-      <SidebarInset>
+      <SidebarProvider defaultOpen>
+        <SEO title="Admin Dashboard" description="Manage company hiring and access controls for A Square Innovations." path="/admin" />
+        <AdminSidebar userEmail={user?.email ?? ""} initial={initial} counts={{ openings: openings.filter((item) => item.active).length, leads: leads.filter((item) => item.status === "new").length }} onSignOut={() => void signOut()} />
+        <h1 className="sr-only">Admin Dashboard - A Square Innovations</h1>
+        <SidebarInset>
         <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur-sm sm:px-8">
           <div className="flex items-center gap-3"><SidebarTrigger aria-label="Toggle admin sidebar" /><Separator orientation="vertical" className="hidden h-5 sm:block" /><div><p className="text-[10px] uppercase tracking-[0.28em] text-primary">A Square / command center</p><p className="mt-1 text-sm font-medium text-foreground">{title}</p></div></div>
           <div className="flex items-center gap-2 sm:gap-4"><Button variant="ghost" size="sm" onClick={() => void loadData()} aria-label="Refresh portal data"><RefreshCw className="h-4 w-4" /><span className="hidden sm:inline">Refresh</span></Button><Button variant="outline" size="sm" asChild><Link to="/">View site</Link></Button><Avatar className="h-9 w-9 border border-primary/40 bg-primary/10"><AvatarFallback className="bg-transparent text-primary">{initial}</AvatarFallback></Avatar></div>

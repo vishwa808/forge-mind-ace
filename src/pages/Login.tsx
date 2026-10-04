@@ -51,6 +51,7 @@ const Login = () => {
             <ArrowLeft className="h-4 w-4" /> Public site
           </Link>
         </div>
+        <h1 className="sr-only">Operator login - A Square Innovations</h1>
 
         <section className="glass p-6 sm:p-10">
           <div className="flex items-start justify-between gap-6 border-b border-border pb-6">
