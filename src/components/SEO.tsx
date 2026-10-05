@@ -13,7 +13,7 @@ interface SEOProps {
 }
 
 const DEFAULT_DESCRIPTION =
-  "A² Innovations delivers indestructible enterprise IT architecture and elite tech talent training in Chennai, Tamil Nadu, India. Government of India Recognized MSME.";
+  "A² Innovations delivers indestructible enterprise IT architecture and elite tech talent training in Chennai, Tamil Nadu, India.";
 
 const DEFAULT_IMAGE = "/new-asi.png";
 
@@ -109,8 +109,8 @@ export const SEO = ({
         },
         identifier: {
           "@type": "PropertyValue",
-          propertyID: "UDYAM Registration Number",
-          value: "UDYAM-TN-18-0100597",
+          propertyID: "Company ID",
+          value: "ASI-IN",
         },
         sameAs: [
           site.social.linkedin,

@@ -13,10 +13,10 @@ const Home = () => {
   return (
     <>
       <SEO
-        title="Technology, Training & Innovation in Tamil Nadu"
-        description="A² Innovations delivers indestructible enterprise IT architecture and elite tech talent training in Chennai, Tamil Nadu. Government of India Recognized MSME."
-        path="/"
-      />
+              title="Technology, Training & Innovation in Tamil Nadu"
+              description="A² Innovations delivers indestructible enterprise IT architecture and elite tech talent training in Chennai, Tamil Nadu."
+              path="/"
+            />
 
       {/* HERO SECTION */}
       <section className="relative min-h-[92vh] overflow-hidden border-b border-primary/20 px-6 py-24 md:px-16 lg:px-20">

@@ -75,9 +75,6 @@ export const SiteFooter = () => (
             <li className="flex items-center gap-2 text-xs text-muted-foreground/80">
               <MapPin className="h-4 w-4 text-primary" /> Chennai, Tamil Nadu, India
             </li>
-            <li className="pt-2 text-[10px] font-mono text-muted-foreground/70">
-              Govt Reg: UDYAM-TN-18-0100597
-            </li>
           </ul>
         </div>
       </Reveal>

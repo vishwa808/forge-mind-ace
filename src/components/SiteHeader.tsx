@@ -115,16 +115,6 @@ export const SiteHeader = () => {
           </nav>
 
           <div className="hidden items-center gap-3 lg:flex">
-            <div
-              className="flex items-center gap-2 border border-border/60 px-2.5 py-1.5"
-              role="img"
-              aria-label="Government of India registered MSME. UDYAM Registration Number UDYAM-TN-18-0100597. Enterprise type: Micro."
-            >
-              <Award className="h-4 w-4 text-gold" aria-hidden="true" />
-              <span className="whitespace-nowrap text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-                Govt. Registered MSME <span className="text-foreground/70">| UDYAM-TN-18-0100597</span>
-              </span>
-            </div>
             <ModeToggle />
             <Link
               to={isAdmin ? "/admin" : "/login"}
@@ -142,13 +132,6 @@ export const SiteHeader = () => {
 
           <div className="flex items-center gap-2 lg:hidden">
             <ModeToggle />
-            <span
-              className="inline-flex h-10 w-10 items-center justify-center border border-border/60"
-              role="img"
-              aria-label="Government of India registered MSME. UDYAM Registration Number UDYAM-TN-18-0100597."
-            >
-              <Award className="h-5 w-5 text-gold" aria-hidden="true" />
-            </span>
             <button
                           className="inline-flex h-10 w-10 items-center justify-center border border-border transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           aria-label={open ? "Close menu" : "Open menu"}

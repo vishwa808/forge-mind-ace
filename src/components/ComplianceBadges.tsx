@@ -1,13 +1,7 @@
-import { Shield, Award, Lock, CheckCircle2 } from "lucide-react";
+import { Shield, Lock, CheckCircle2, Award } from "lucide-react";
 
 export const ComplianceBadges = () => {
   const items = [
-    {
-      icon: Award,
-      title: "MSME UDYAM Registered",
-      subtitle: "Government of India Verified",
-      ref: "UDYAM-TN-18-0100597",
-    },
     {
       icon: Shield,
       title: "ISO 27001 Prepared",
@@ -25,6 +19,12 @@ export const ComplianceBadges = () => {
       title: "GDPR & CCPA Compliant",
       subtitle: "Global Privacy Standards",
       ref: "Zero Data Misuse Policy",
+    },
+    {
+      icon: Award,
+      title: "Enterprise Grade Security",
+      subtitle: "Zero Trust Architecture",
+      ref: "Audited Infrastructure",
     },
   ];
 
