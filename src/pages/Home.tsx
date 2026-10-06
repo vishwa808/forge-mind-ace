@@ -68,10 +68,6 @@ const Home = () => {
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </Magnetic>
-                <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-primary-glow">
-                  <span className="h-px w-10 bg-primary-glow" />
-                  MSME Registered · Govt. of India
-                </div>
               </div>
             </Reveal>
           </div>

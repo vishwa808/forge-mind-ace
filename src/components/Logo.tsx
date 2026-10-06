@@ -58,14 +58,14 @@ export const Logo = ({
           className
         )}>
           <span className={cn(
-            "font-black text-xl sm:text-2xl md:text-3xl lg:text-4xl tracking-tighter",
+            "font-black text-xs sm:text-sm md:text-base lg:text-lg tracking-tighter",
             "transition-colors duration-300",
             "group-hover:text-primary/90"
           )}>
             A SQUARE
           </span>
           <span className={cn(
-            "mt-1 font-semibold text-base sm:text-xl md:text-2xl lg:text-3xl tracking-normal",
+            "mt-0.5 font-semibold text-[10px] sm:text-xs md:text-[10px] lg:text-sm tracking-wide",
             "transition-colors duration-300",
             "group-hover:text-primary/90"
           )}>

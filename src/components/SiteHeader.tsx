@@ -1,12 +1,11 @@
 import { useEffect, useState, useCallback } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Award, KeyRound, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ModeToggle } from "./theme/ModeToggle";
 import { Magnetic } from "@/components/fx/Magnetic";
 import { cn } from "@/lib/utils";
-import { useAuth } from "@/components/AuthProvider";
 
 const links = [
   { to: "/", label: "Home" },
@@ -17,7 +16,6 @@ const links = [
 ];
 
 export const SiteHeader = () => {
-  const { session, isAdmin } = useAuth();
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -116,13 +114,6 @@ export const SiteHeader = () => {
 
           <div className="hidden items-center gap-3 lg:flex">
             <ModeToggle />
-            <Link
-              to={isAdmin ? "/admin" : "/login"}
-              className="inline-flex items-center gap-2 px-2 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-primary"
-            >
-              <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
-              {session ? "Control room" : "Operator login"}
-            </Link>
             <Magnetic>
               <Link to="/contact" className="cta-gold">
                 Execute Now
@@ -201,20 +192,6 @@ export const SiteHeader = () => {
                     </NavLink>
                   </motion.div>
                 ))}
-                <motion.div
-                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.35, delay: prefersReduced ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <Link
-                    to={isAdmin ? "/admin" : "/login"}
-                    onClick={() => setOpen(false)}
-                    className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground hover:text-primary"
-                  >
-                    <KeyRound className="h-4 w-4" aria-hidden="true" />
-                    {session ? "Control room" : "Operator login"}
-                  </Link>
-                </motion.div>
                 <motion.div
                   initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}

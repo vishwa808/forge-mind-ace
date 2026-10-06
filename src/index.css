@@ -42,7 +42,17 @@
 
 @layer base {
   :root {
-    --background: 222 60% 15%;
+    --fx-hue: 210;
+    --fx-trail-lifetime: 700ms;
+    --fx-ripple-size: 160px;
+    --fx-ripple-size-lg: 260px;
+    --fx-reveal-duration: 700ms;
+    --fx-blur: 12px;
+    --fx-glow: 0.28;
+    --fx-shadow: 0 30px 80px -30px hsl(222 60% 4% / 0.9);
+    --fx-scanline-opacity: 0.015;
+    --fx-trail-density: 55;
+    --fx-continuous: 1;
     --foreground: 214 30% 94%;
 
     --surface: 218 52% 20%;
@@ -97,11 +107,32 @@
     --sidebar-accent-foreground: 214 30% 94%;
     --sidebar-border: 218 40% 34%;
     --sidebar-ring: 210 55% 60%;
-
-    --fx-hue: 210;
-  }
-
-  .dark { color-scheme: dark; }
+      }
+    
+      /* Responsive effect adjustments */
+      @media (max-width: 1024px) {
+        :root {
+          --fx-blur: 8px;
+          --fx-glow: 0.20;
+          --fx-shadow: 0 20px 60px -30px hsl(222 60% 4% / 0.8);
+          --fx-scanline-opacity: 0.01;
+          --fx-trail-density: 65;
+          --fx-continuous: 0.8;
+        }
+      }
+    
+      @media (max-width: 768px) {
+        :root {
+          --fx-blur: 6px;
+          --fx-glow: 0.15;
+          --fx-shadow: 0 15px 40px -25px hsl(222 60% 4% / 0.7);
+          --fx-scanline-opacity: 0.008;
+          --fx-trail-density: 75;
+          --fx-continuous: 0.6;
+        }
+      }
+    
+      .dark { color-scheme: dark; }
 
   /* ============================================================
      Ivory & Steel — light editorial counterpart.
@@ -164,7 +195,16 @@
     --sidebar-border: 218 30% 72%;
     --sidebar-ring: 218 45% 28%;
 
-    --fx-hue: 210;
+    /* Responsive effect adjustments for light theme */
+    @media (max-width: 1024px) {
+      --shadow-glow: 0 0 30px hsl(210 55% 40% / 0.18);
+      --shadow-elegant: 0 25px 50px -25px hsl(222 60% 12% / 0.22);
+    }
+
+    @media (max-width: 768px) {
+      --shadow-glow: 0 0 20px hsl(210 55% 40% / 0.15);
+      --shadow-elegant: 0 15px 30px -20px hsl(222 60% 12% / 0.20);
+    }
   }
 }
 
