@@ -31,6 +31,11 @@ export const InteractionFX = () => {
     const fine = window.matchMedia("(pointer: fine)").matches;
     if (!fine) return;
 
+    // Reduce FX intensity on mobile / low-performance devices
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const lowPerformance = navigator.hardwareConcurrency <= 4;
+    const reduceFX = isMobile || lowPerformance;
+
     const dot = dotRef.current;
     const ring = ringRef.current;
     const layer = layerRef.current;
@@ -114,7 +119,14 @@ export const InteractionFX = () => {
       mouseTimeout = setTimeout(stopLoop, 150);
 
       const now = performance.now();
-      const interval = dragging ? settingsRef.current.trailDragIntervalMs : settingsRef.current.trailIntervalMs;
+      // Throttle trails on mobile/low-performance devices
+      const interval = reduceFX
+        ? dragging
+          ? settingsRef.current.trailDragIntervalMs * 2
+          : settingsRef.current.trailIntervalMs * 2
+        : dragging
+          ? settingsRef.current.trailDragIntervalMs
+          : settingsRef.current.trailIntervalMs;
 
       if (now - lastTrailAt > interval) {
         lastTrailAt = now;

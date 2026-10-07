@@ -685,3 +685,49 @@ button, a, [role="button"] { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .jd-card, .jd-card::after, .jd-body { transition: none; animation: none; }
 }
+
+/* Mobile performance: reduce heavy blur, glow, and shadow intensity */
+@media (max-width: 768px) {
+  .glass {
+    backdrop-filter: blur(10px) !important;
+    background: hsl(var(--background) / 0.7) !important;
+  }
+  .laser-card::before {
+    opacity: 0.3 !important;
+  }
+  .cta-gold {
+    box-shadow: 0 4px 14px hsl(var(--primary) / 0.25) !important;
+  }
+  .fx-trail {
+    width: 6px !important;
+    height: 6px !important;
+  }
+  .fx-ripple {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .fx-ripple.fx-ripple-lg {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  .parallax-orb {
+    filter: blur(60px) !important;
+  }
+}
+
+/* Tablet: moderate effect intensity */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .glass {
+    backdrop-filter: blur(12px) !important;
+  }
+  .cta-gold {
+    box-shadow: 0 6px 20px hsl(var(--primary) / 0.3) !important;
+  }
+}
+
+/* Desktop: full effect intensity */
+@media (min-width: 1025px) {
+  .cta-gold {
+    box-shadow: 0 8px 28px hsl(var(--primary) / 0.35) !important;
+  }
+}
