@@ -6,7 +6,6 @@ import { CinematicHero } from "@/components/fx/CinematicHero";
 import { ComplianceBadges } from "@/components/ComplianceBadges";
 import { Testimonials } from "@/components/Testimonials";
 import { services, programs } from "@/lib/content";
-import { site } from "@/lib/site";
 import { SEO } from "@/components/SEO";
 
 const Home = () => {
@@ -28,9 +27,23 @@ const Home = () => {
         <div className="relative z-10 mx-auto flex min-h-[76vh] max-w-7xl flex-col justify-center">
           <Reveal mode="rise">
             <h1 className="sr-only">A² Innovations — Technology, Training & Innovation in Tamil Nadu</h1>
-            <span className="mb-8 block text-xs font-semibold uppercase tracking-[0.3em] text-primary-glow">
-              {site.legalName}
-            </span>
+            <div
+              className="hero-brand-visual mb-12 md:mb-16"
+              data-testid="hero-brand-visual"
+            >
+              <div className="hero-brand-visual__frame">
+                <img
+                  src="/asi-innovations-hero.webp"
+                  alt="A² Innovations — Forge the Mind, Rule the Machine"
+                  width={2732}
+                  height={724}
+                  decoding="async"
+                  fetchPriority="high"
+                  loading="eager"
+                  className="block h-auto w-full"
+                />
+              </div>
+            </div>
           </Reveal>
 
           <CinematicHero

@@ -9,6 +9,8 @@ test.describe("UI repair responsive coverage", () => {
       await page.goto("/");
 
       await expect(page.getByRole("img", { name: "A² Innovations" }).first()).toBeVisible();
+      await expect(page.getByTestId("hero-brand-visual")).toBeVisible();
+      await expect(page.getByRole("img", { name: "A² Innovations — Forge the Mind, Rule the Machine" })).toBeVisible();
       await expect(page.getByRole("heading", { name: "Strategic Innovation" })).toBeVisible();
       await expect(page.getByRole("heading", { name: "Ecosystem Development" })).toBeVisible();
 
