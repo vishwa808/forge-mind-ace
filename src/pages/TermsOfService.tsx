@@ -1,6 +1,7 @@
+import { Link } from "react-router-dom";
 import { Section } from "@/components/Section";
 import { LaserCard } from "@/components/fx/LaserCard";
-import { Scale, FileCheck, ShieldAlert } from "lucide-react";
+import { Scale, FileCheck, ShieldAlert, ArrowRight } from "lucide-react";
 import { site } from "@/lib/site";
 import { SEO } from "@/components/SEO";
 

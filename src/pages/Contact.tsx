@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { z } from "zod";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Section } from "@/components/Section";
 import { Label } from "@/components/ui/label";
+import { LaserCard } from "@/components/fx/LaserCard";
 import { toast } from "sonner";
 import { apiPost, ApiError, isOffline } from "@/lib/api";
 import { site, buildWhatsAppLink } from "@/lib/site";

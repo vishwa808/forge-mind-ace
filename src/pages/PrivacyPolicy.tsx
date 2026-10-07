@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Section } from "@/components/Section";
 import { LaserCard } from "@/components/fx/LaserCard";
 import { Shield, Lock, FileText, Globe, ArrowRight } from "lucide-react";
