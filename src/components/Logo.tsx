@@ -109,7 +109,6 @@ export const Logo = ({ compact = false, size = "md", className }: LogoProps) => 
         width={1800}
         height={900}
         decoding="async"
-        fetchPriority={size === "lg" ? "low" : "high"}
         loading={size === "lg" ? "lazy" : "eager"}
         className={cn(
           "block h-full w-full object-contain object-center transition-opacity duration-200",

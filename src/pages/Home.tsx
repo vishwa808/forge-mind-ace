@@ -38,7 +38,6 @@ const Home = () => {
                   width={2732}
                   height={724}
                   decoding="async"
-                  fetchPriority="high"
                   loading="eager"
                   className="block h-auto w-full"
                 />

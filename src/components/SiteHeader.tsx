@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { Logo } from "./Logo";
+import { HeaderLogo } from "./HeaderLogo";
 import { ModeToggle } from "./theme/ModeToggle";
 import { Magnetic } from "@/components/fx/Magnetic";
 import { cn } from "@/lib/utils";
@@ -92,7 +92,7 @@ export const SiteHeader = () => {
         )}
 
         <div className="flex items-center justify-between px-4 sm:px-6">
-          <Logo size={scrolled ? "sm" : "md"} />
+          <HeaderLogo />
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
             {links.map((l) => (
