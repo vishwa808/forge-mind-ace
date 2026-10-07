@@ -11,7 +11,7 @@ import { useMemo, useRef, useEffect, useState } from "react";
 export const ParallaxBackdrop = () => {
   const { scrollY } = useScroll();
   const containerRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
 
   // Detect coarse pointer (touch devices) for reduced motion
   const isCoarse = useMemo(() => {
@@ -32,7 +32,7 @@ export const ParallaxBackdrop = () => {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsVisible(entry.isIntersecting);
+        if (entry.isIntersecting) setIsVisible(true);
       },
       { threshold: 0.1 }
     );

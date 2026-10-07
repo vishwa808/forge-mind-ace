@@ -33,6 +33,7 @@ export const AnimatedField = ({
   delay = 0,
 }: AnimatedFieldProps) => {
   const [focused, setFocused] = useState(false);
+  const fieldId = (children.props as { id?: string }).id;
 
   // Clone the child to intercept focus/blur events
   const child = isValidElement(children)
@@ -50,7 +51,10 @@ export const AnimatedField = ({
       transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {label && (
-        <label className="mb-1 block text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
+        <label
+          htmlFor={fieldId}
+          className="mb-1 block text-[10px] uppercase tracking-[0.28em] text-muted-foreground"
+        >
           {label}
         </label>
       )}

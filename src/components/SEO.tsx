@@ -15,7 +15,7 @@ interface SEOProps {
 const DEFAULT_DESCRIPTION =
   "A² Innovations delivers indestructible enterprise IT architecture and elite tech talent training in Chennai, Tamil Nadu, India.";
 
-const DEFAULT_IMAGE = "/new-asi.png";
+const DEFAULT_IMAGE = "/asi-approved-logo.png";
 
 export const SEO = ({
   title,
@@ -96,8 +96,8 @@ export const SEO = ({
         alternateName: site.alternateName,
         legalName: site.legalName,
         url: site.domain,
-        logo: `${site.domain}/new-asi.png`,
-        image: `${site.domain}/new-asi.png`,
+        logo: `${site.domain}/asi-approved-logo.png`,
+        image: `${site.domain}/asi-approved-logo.png`,
         description: DEFAULT_DESCRIPTION,
         email: site.contact.canonicalEmail,
         telephone: site.contact.phone,

@@ -106,26 +106,24 @@ const Home = () => {
               return (
                 <Reveal key={svc.title} mode="rise" delay={i * 0.08}>
                   <article
-                    className={`card-hover h-full p-10 transition-colors duration-500 sm:p-12 ${inverted ? "bg-foreground text-background" : "border-b border-border/60 hover:bg-surface lg:border-b-0"}`}
+                    className={`card-hover h-full p-10 transition-colors duration-500 sm:p-12 ${inverted ? "bg-surface-elevated text-foreground border-primary/30" : "border-b border-border/60 hover:bg-surface lg:border-b-0"}`}
                   >
-                    <span
-                      className={`font-serif text-5xl italic ${inverted ? "text-background/60" : "text-primary-glow"}`}
-                    >
+                    <span className="font-serif text-5xl italic text-primary-glow">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <h3
-                      className={`mt-8 text-2xl font-medium uppercase tracking-tight sm:text-3xl ${inverted ? "text-background" : "text-foreground"}`}
+                      className="mt-8 text-2xl font-medium uppercase tracking-tight text-foreground sm:text-3xl"
                       style={{ fontFamily: "'Work Sans', sans-serif" }}
                     >
                       {svc.title}
                     </h3>
                     <p
-                      className={`mt-6 leading-relaxed ${inverted ? "text-background/75" : "text-muted-foreground"}`}
+                      className="mt-6 leading-relaxed text-muted-foreground"
                     >
                       {svc.summary}
                     </p>
                     <ul
-                      className={`mt-8 space-y-3 text-sm font-medium ${inverted ? "text-background/85" : "text-primary-glow"}`}
+                      className="mt-8 space-y-3 text-sm font-medium text-primary-glow"
                     >
                       {svc.items.slice(0, 3).map((it) => (
                         <li key={it} className="flex items-start gap-2 text-foreground/85">
