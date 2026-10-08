@@ -13,8 +13,8 @@ export default {
     extend: {
       fontFamily: {
         sans: ["'Work Sans'", "system-ui", "sans-serif"],
-        display: ["'Instrument Serif'", "'Work Sans'", "serif"],
-        serif: ["'Instrument Serif'", "serif"],
+        display: ["'Work Sans'", "system-ui", "sans-serif"],
+        serif: ["'Work Sans'", "system-ui", "sans-serif"],
         mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
       },
       colors: {
