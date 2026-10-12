@@ -14,8 +14,7 @@ test.describe("UI repair responsive coverage", () => {
       const headerLogoBox = await headerLogo.boundingBox();
       expect(headerLogoBox?.width).toBeLessThan(200);
       expect(headerLogoBox?.height).toBeLessThan(80);
-      await expect(page.getByTestId("hero-brand-visual")).toBeVisible();
-      await expect(page.getByRole("img", { name: "A² Innovations — Forge the Mind, Rule the Machine" })).toBeVisible();
+      await expect(page.getByTestId("hero-brand-visual")).toHaveCount(0);
       await expect(page.getByRole("heading", { name: "Strategic Innovation" })).toBeVisible();
       await expect(page.getByRole("heading", { name: "Ecosystem Development" })).toBeVisible();
 

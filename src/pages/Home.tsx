@@ -18,32 +18,14 @@ const Home = () => {
             />
 
       {/* HERO SECTION */}
-      <section className="relative min-h-[92vh] overflow-hidden border-b border-primary/20 px-6 py-24 md:px-16 lg:px-20">
+      <section className="relative overflow-hidden border-b border-primary/20 px-6 py-24 md:px-16 lg:px-20">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="absolute top-0 right-0 hidden h-full w-1/2 border-l border-primary/10 lg:block" />
           <div className="absolute top-1/2 left-0 h-px w-full bg-primary/10" />
         </div>
 
-        <div className="relative z-10 mx-auto flex min-h-[76vh] max-w-7xl flex-col justify-center">
-          <Reveal mode="rise">
-            <h1 className="sr-only">A² Innovations — Technology, Training & Innovation in Tamil Nadu</h1>
-            <div
-              className="hero-brand-visual mb-12 md:mb-16"
-              data-testid="hero-brand-visual"
-            >
-              <div className="hero-brand-visual__frame">
-                <img
-                  src="/asi-innovations-hero.webp"
-                  alt="A² Innovations — Forge the Mind, Rule the Machine"
-                  width={2732}
-                  height={724}
-                  decoding="async"
-                  loading="eager"
-                  className="block h-auto w-full"
-                />
-              </div>
-            </div>
-          </Reveal>
+        <div className="relative z-10 mx-auto flex max-w-7xl flex-col">
+          <h1 className="sr-only">A² Innovations — Technology, Training & Innovation in Tamil Nadu</h1>
 
           <CinematicHero
             eyebrowDelay={0.1}
