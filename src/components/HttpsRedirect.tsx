@@ -8,11 +8,11 @@ import { useEffect } from "react";
 export const HttpsRedirect = () => {
   useEffect(() => {
     // Only redirect on client-side for production domains
+    const localHosts = ["localhost", "127.0.0.1", "[::1]"];
     if (
       typeof window !== "undefined" &&
       window.location.protocol !== "https:" &&
-      window.location.hostname !== "localhost" &&
-      window.location.hostname !== "127.0.0.1"
+      !localHosts.includes(window.location.hostname)
     ) {
       // Use replace to avoid adding the HTTP version to history
       window.location.replace(

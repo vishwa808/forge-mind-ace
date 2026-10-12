@@ -45,8 +45,8 @@ export const SiteHeader = () => {
 
   // Close menu on route change
   useEffect(() => {
-    if (open) setOpen(false);
-  }, [location.pathname, open]);
+    setOpen(false);
+  }, [location.pathname]);
 
   // Trap focus and prevent body scroll when menu is open
   useEffect(() => {
@@ -124,7 +124,8 @@ export const SiteHeader = () => {
           <div className="flex items-center gap-2 lg:hidden">
             <ModeToggle />
             <button
-                          className="inline-flex h-10 w-10 items-center justify-center border border-border transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          type="button"
+                          className="inline-flex h-10 w-10 items-center justify-center border border-border transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                           aria-label={open ? "Close menu" : "Open menu"}
                           aria-expanded={open}
                           aria-controls="mobile-menu"
