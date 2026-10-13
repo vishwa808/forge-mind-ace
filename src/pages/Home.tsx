@@ -1,243 +1,137 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Compass, Cpu, ShieldCheck } from "lucide-react";
 import { Reveal } from "@/components/fx/Reveal";
-import { Magnetic } from "@/components/fx/Magnetic";
 import { CinematicHero } from "@/components/fx/CinematicHero";
-import { ComplianceBadges } from "@/components/ComplianceBadges";
-import { Testimonials } from "@/components/Testimonials";
-import { services, programs } from "@/lib/content";
 import { SEO } from "@/components/SEO";
+import { services, programs, projects } from "@/lib/content";
+import { site } from "@/lib/site";
 
-const Home = () => {
-  return (
-    <>
-      <SEO
-              title="Technology, Training & Innovation in Tamil Nadu"
-              description="A² Innovations delivers indestructible enterprise IT architecture and elite tech talent training in Chennai, Tamil Nadu."
-              path="/"
-            />
+const expertise = [
+  { icon: Cpu, title: "Architecture", text: "Custom software, full-stack web and mobile platforms." },
+  { icon: ShieldCheck, title: "Resilience", text: "Cloud deployment and cybersecurity hardening." },
+  { icon: Compass, title: "Alignment", text: "UI / UX systems, consulting, and startup guidance." },
+];
 
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-primary/20 px-6 py-24 md:px-16 lg:px-20">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute top-0 right-0 hidden h-full w-1/2 border-l border-primary/10 lg:block" />
-          <div className="absolute top-1/2 left-0 h-px w-full bg-primary/10" />
-        </div>
+const Home = () => (
+  <>
+    <SEO
+      title="Technology, Training & Innovation in Tamil Nadu"
+      description="A² Innovations delivers enterprise IT architecture, software development, and technical training in Chennai, Tamil Nadu."
+      path="/"
+    />
 
-        <div className="relative z-10 mx-auto flex max-w-7xl flex-col">
-          <h1 className="sr-only">A² Innovations — Technology, Training & Innovation in Tamil Nadu</h1>
-
+    <section className="hero-image relative min-h-[min(760px,calc(100vh-4.5rem))] overflow-hidden border-b border-border/70">
+      <div className="absolute inset-0 grid-bg opacity-40" aria-hidden="true" />
+      <div className="container-page relative flex min-h-[min(760px,calc(100vh-4.5rem))] flex-col justify-center py-20">
+        <div className="max-w-6xl">
+          <Reveal mode="split">
+            <p className="eyebrow mb-7">A Square Innovations / Chennai, India</p>
+          </Reveal>
+          <h1 className="sr-only">A² Innovations — Forge the Mind. Rule the Machine.</h1>
           <CinematicHero
-            eyebrowDelay={0.1}
-            baseDelay={0.2}
-            lineDelay={0.3}
+            className="max-w-5xl"
+            baseDelay={0.1}
+            lineDelay={0.2}
             lines={[
-              {
-                text: "Forge the Mind.",
-                className: "font-serif text-6xl italic leading-[0.9] text-foreground sm:text-8xl lg:text-[10rem]",
-              },
-              {
-                text: "Rule the Machine.",
-                className: "font-serif text-6xl italic leading-[0.9] text-foreground sm:text-8xl lg:text-[10rem] ml-3 md:ml-24",
-              },
+              { text: "Forge the Mind.", className: "text-6xl font-semibold leading-[0.9] tracking-[-0.07em] text-foreground sm:text-8xl lg:text-[8.5rem]" },
+              { text: "Rule the Machine.", className: "ml-[8vw] text-6xl font-semibold leading-[0.9] tracking-[-0.07em] text-primary-glow sm:text-8xl lg:text-[8.5rem]" },
             ]}
           />
-
-          <div className="mt-14 flex flex-col justify-between gap-10 md:flex-row md:items-end">
-            <Reveal mode="rise" delay={0.6}>
-              <p className="max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
-                An elite IT services and high-performance tech training collective. We build
-                the architecture of tomorrow by mastering the logic of today.
+          <Reveal mode="rise" delay={0.55}>
+            <div className="mt-12 grid max-w-4xl gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+              <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                A high-end IT services and tech training collective. We build reliable digital architecture and develop the people who make it move.
               </p>
-            </Reveal>
-
-            <Reveal mode="rise" delay={0.75}>
-              <div className="flex flex-col gap-5">
-                <Magnetic>
-                  <Link
-                    to="/contact"
-                    className="group inline-flex items-center gap-4 bg-foreground px-10 py-5 text-sm font-medium uppercase tracking-[0.18em] text-background transition-colors duration-300 hover:bg-primary-glow"
-                  >
-                    Initiate Project
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
-                </Magnetic>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Link to="/contact" className="cta-gold">Initiate a project <ArrowUpRight className="h-4 w-4" /></Link>
+                <Link to="/services" className="cta-ghost">View capabilities <ArrowRight className="h-4 w-4" /></Link>
               </div>
+            </div>
+          </Reveal>
+        </div>
+        <div className="absolute bottom-7 right-5 hidden items-center gap-3 font-mono text-[9px] uppercase tracking-[0.22em] text-muted-foreground sm:flex lg:right-12">
+          <span className="h-px w-14 bg-primary/60" /> Scroll to explore
+        </div>
+      </div>
+    </section>
+
+    <section className="section-rule">
+      <div className="container-page grid gap-12 py-20 sm:py-28 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
+        <Reveal mode="split"><p className="eyebrow">01 / Company position</p></Reveal>
+        <Reveal mode="rise">
+          <div>
+            <h2 className="max-w-4xl text-4xl font-semibold leading-tight tracking-[-0.05em] sm:text-6xl">Complex technology, made <span className="gradient-text">decisive.</span></h2>
+            <div className="mt-8 grid gap-8 text-sm leading-relaxed text-muted-foreground sm:grid-cols-2">
+              <p>A Square Innovations bridges the gap between complex digital architecture and industry-ready professionals — with a focus on reliable execution and useful outcomes.</p>
+              <p>From custom software and cloud deployment to cybersecurity, design systems, and placement-led training, our work is structured around the real requirement in front of us.</p>
+            </div>
+            <Link to="/about" className="mt-9 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary hover:text-primary-glow">Read our story <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+
+    <section className="section-rule bg-surface/30">
+      <div className="container-page py-20 sm:py-28">
+        <div className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div><p className="eyebrow">02 / Services</p><h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">Three disciplines. <span className="gradient-text">One system.</span></h2></div>
+          <Link to="/services" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">All capabilities <ArrowUpRight className="h-4 w-4" /></Link>
+        </div>
+        <div className="grid gap-px overflow-hidden border border-border/70 bg-border/70 lg:grid-cols-3">
+          {services.map((service, index) => (
+            <Reveal key={service.title} mode="rise" delay={index * 0.08}>
+              <article className="group flex h-full min-h-[360px] flex-col bg-background p-7 transition-colors hover:bg-surface-elevated sm:p-9">
+                <div className="flex items-center justify-between"><service.icon className="h-7 w-7 text-primary" /><span className="font-mono text-xs text-muted-foreground">0{index + 1}</span></div>
+                <h3 className="mt-16 max-w-xs text-2xl font-semibold leading-tight tracking-[-0.04em]">{service.title}</h3>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{service.summary}</p>
+                <Link to={`/contact?inquiry=corporate&pillar=${index === 0 ? "fullstack" : index === 1 ? "cloud" : "talent"}`} className="mt-auto inline-flex items-center gap-2 pt-8 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Discuss this capability <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+              </article>
             </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section className="section-rule">
+      <div className="container-page grid gap-12 py-20 sm:py-28 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-24">
+        <Reveal mode="rise">
+          <p className="eyebrow">03 / Technology & expertise</p>
+          <h2 className="mt-5 max-w-xl text-4xl font-semibold leading-tight tracking-[-0.05em] sm:text-6xl">Built across the <span className="gradient-text">stack.</span></h2>
+          <p className="mt-7 max-w-lg text-base leading-relaxed text-muted-foreground">Our existing service practice spans software engineering, full-stack web and mobile development, cloud deployment, cybersecurity, UI/UX design, and technology consulting.</p>
+          <div className="mt-9 flex flex-wrap gap-2">{services.flatMap((service) => service.tech).map((tech) => <span className="chip" key={tech}>{tech}</span>)}</div>
+        </Reveal>
+        <Reveal mode="rise" delay={0.12}>
+          <div className="border-t border-border/70">
+            {expertise.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="flex gap-5 border-b border-border/70 py-6"><Icon className="mt-1 h-5 w-5 shrink-0 text-primary" /><div><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p></div></div>
+            ))}
           </div>
+        </Reveal>
+      </div>
+    </section>
+
+    <section className="section-rule bg-surface/30">
+      <div className="container-page py-20 sm:py-28">
+        <div className="mb-12"><p className="eyebrow">04 / Projects & innovation</p><h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">Work that exists in the <span className="gradient-text">real world.</span></h2></div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {projects.map((project, index) => <Reveal key={project.title} mode="rise" delay={index * 0.08}><article className="glow-card flex h-full flex-col"><div className="flex items-center justify-between"><project.icon className="h-6 w-6 text-primary" /><span className="chip">{project.tag}</span></div><h3 className="mt-12 text-xl font-semibold leading-tight">{project.title}</h3><p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{project.body}</p></article></Reveal>)}
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* COMPLIANCE BAND */}
-      <section className="border-b border-primary/15 bg-background/60 py-16 px-6 sm:px-12">
-        <div className="mx-auto max-w-7xl">
-          <Reveal mode="rise">
-            <p className="mb-6 text-center text-[11px] font-bold uppercase tracking-[0.35em] text-primary-glow">
-              Enterprise Assurance & Governance
-            </p>
-            <ComplianceBadges />
-          </Reveal>
-        </div>
-      </section>
+    <section className="section-rule">
+      <div className="container-page grid gap-12 py-20 sm:py-28 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+        <Reveal mode="rise"><p className="eyebrow">05 / Academy preview</p><h2 className="mt-5 max-w-3xl text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">Train for the work <span className="gradient-text">ahead.</span></h2><p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">{programs[1].summary} Explore the full set of training paths, internships, and the A Square Ambassador Program.</p><Link to="/academy" className="mt-8 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">Explore the academy <ArrowRight className="h-4 w-4" /></Link></Reveal>
+        <Reveal mode="rise" delay={0.12}><div className="border-l border-primary/50 pl-6"><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Current pathways</p>{programs.map((program) => <div key={program.type} className="flex items-center gap-3 border-b border-border/70 py-4 text-sm"><Check className="h-4 w-4 text-primary" />{program.name}</div>)}</div></Reveal>
+      </div>
+    </section>
 
-      {/* SERVICE PILLARS */}
-      <section className="bg-background px-6 py-32 md:px-16 lg:px-20">
-        <div className="mx-auto max-w-7xl">
-          <Reveal mode="rise">
-            <div className="mb-16 max-w-3xl">
-              <p className="mb-6 text-[11px] font-bold uppercase tracking-[0.4em] text-primary-glow">
-                Operating Pillars
-              </p>
-              <h2 className="font-serif text-5xl italic leading-[0.95] sm:text-6xl">
-                Three pillars. One precision system.
-              </h2>
-            </div>
-          </Reveal>
+    <section className="section-rule">
+      <div className="container-page grid gap-10 py-20 sm:py-28 lg:grid-cols-[1fr_auto] lg:items-end"><Reveal mode="rise"><p className="eyebrow">06 / Project inquiry</p><h2 className="mt-5 max-w-3xl text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">Bring the next brief to <span className="gradient-text">A Square.</span></h2><p className="mt-5 max-w-xl text-muted-foreground">Tell us what you are building, learning, or solving. We will route the conversation to the right path.</p></Reveal><Reveal mode="rise" delay={0.1}><Link to="/contact" className="cta-gold">Open a channel <ArrowUpRight className="h-4 w-4" /></Link></Reveal></div>
+    </section>
 
-          <div className="grid grid-cols-1 border border-border/60 lg:grid-cols-3">
-            {services.slice(0, 3).map((svc, i) => {
-              const inverted = i === 1;
-              return (
-                <Reveal key={svc.title} mode="rise" delay={i * 0.08}>
-                  <article
-                    className={`card-hover h-full p-10 transition-colors duration-500 sm:p-12 ${inverted ? "bg-surface-elevated text-foreground border-primary/30" : "border-b border-border/60 hover:bg-surface lg:border-b-0"}`}
-                  >
-                    <span className="font-serif text-5xl italic text-primary-glow">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h3
-                      className="mt-8 text-2xl font-medium uppercase tracking-tight text-foreground sm:text-3xl"
-                      style={{ fontFamily: "'Work Sans', sans-serif" }}
-                    >
-                      {svc.title}
-                    </h3>
-                    <p
-                      className="mt-6 leading-relaxed text-muted-foreground"
-                    >
-                      {svc.summary}
-                    </p>
-                    <ul
-                      className="mt-8 space-y-3 text-sm font-medium text-primary-glow"
-                    >
-                      {svc.items.slice(0, 3).map((it) => (
-                        <li key={it} className="flex items-start gap-2 text-foreground/85">
-                          <span className="mt-2 h-1 w-3 bg-primary" /> {it}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* TESTIMONIALS */}
-      <section className="bg-surface/10 px-6 py-28 md:px-16 lg:px-20 border-y border-border/60">
-        <div className="mx-auto max-w-7xl">
-          <Reveal mode="rise">
-            <div className="mb-14 max-w-2xl">
-              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.4em] text-primary-glow">
-                Proven Track Record
-              </p>
-              <h2 className="font-serif text-4xl italic sm:text-5xl">
-                Endorsed by clients and technical leaders.
-              </h2>
-            </div>
-          </Reveal>
-          <Testimonials />
-        </div>
-      </section>
-
-      {/* ACADEMY HIGHLIGHT */}
-      <section className="relative overflow-hidden px-6 py-32 md:px-16 lg:px-20">
-        <div className="relative mx-auto max-w-7xl">
-          <div className="flex flex-col items-center gap-16 lg:flex-row lg:gap-20">
-            <div className="w-full lg:w-1/2">
-              <Reveal mode="rise">
-                <div className="relative aspect-[4/5] overflow-hidden bg-primary/20">
-                  <div
-                    className="absolute inset-0 bg-cover bg-center opacity-60 grayscale transition-transform duration-1000 hover:scale-105"
-                    style={{
-                      backgroundImage:
-                        "url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1600')",
-                    }}
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/70 to-transparent p-8">
-                    <p className="text-xs uppercase tracking-[0.3em] text-foreground">
-                      Training the next class of architects
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-
-            <div className="w-full lg:w-1/2">
-              <Reveal mode="blur">
-                <h2 className="mb-10 font-serif text-5xl italic leading-[1.05] sm:text-7xl">
-                  The Academy of<br />Technical Mastery
-                </h2>
-              </Reveal>
-              <Reveal mode="rise" delay={0.1}>
-                <p className="mb-8 text-lg leading-relaxed text-muted-foreground sm:text-xl">
-                  {programs.find(p => p.type === "ambassador")?.summary || "We don't teach syntax; we teach the philosophy of construction. Graduates are chosen for their ability to think in systems and solve at scale."}
-                </p>
-              </Reveal>
-              <Reveal mode="rise" delay={0.2}>
-                <Magnetic>
-                  <Link to="/academy" className="group inline-flex items-center gap-6">
-                    <span className="border-b-2 border-foreground pb-1 text-xs font-bold uppercase tracking-[0.3em]">
-                      Explore Curriculum
-                    </span>
-                    <span className="flex h-12 w-12 items-center justify-center rounded-none border border-foreground transition-colors group-hover:bg-foreground group-hover:text-background">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </Link>
-                </Magnetic>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CONTACT CTA */}
-      <section className="border-t border-primary/25 bg-background/80 px-6 py-32 text-center">
-        <div className="mx-auto max-w-4xl">
-          <Reveal mode="blur">
-            <h2 className="mb-8 font-serif text-5xl leading-[1.05] sm:text-7xl">
-              Let's discuss your <span className="italic">mission-critical</span> needs.
-            </h2>
-          </Reveal>
-          <Reveal mode="rise" delay={0.1}>
-            <p className="mb-12 text-sm font-medium uppercase tracking-[0.28em] text-primary-glow">
-              Headquartered in India · Serving the Global Tech Elite
-            </p>
-          </Reveal>
-          <Reveal mode="rise" delay={0.2}>
-            <div className="flex flex-col items-center justify-center gap-5 sm:flex-row">
-              <Magnetic>
-                <Link
-                  to="/contact"
-                  className="w-full border border-foreground/25 px-12 py-5 text-sm font-medium uppercase tracking-[0.2em] transition-colors duration-300 hover:bg-foreground hover:text-background sm:w-auto"
-                >
-                  Contact Support
-                </Link>
-              </Magnetic>
-              <Magnetic>
-                <Link
-                  to="/services"
-                  className="w-full bg-primary px-12 py-5 text-sm font-medium uppercase tracking-[0.2em] text-primary-foreground transition-colors duration-300 hover:bg-primary-glow sm:w-auto"
-                >
-                  Enterprise Inquiry
-                </Link>
-              </Magnetic>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-    </>
-  );
-};
+    <div className="sr-only">{site.name} — {site.tagline}</div>
+  </>
+);
 
 export default Home;

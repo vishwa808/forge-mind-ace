@@ -1,14 +1,12 @@
-import { useEffect, useState, useCallback } from "react";
-import { NavLink, Link, useLocation } from "react-router-dom";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { HeaderLogo } from "./HeaderLogo";
 import { ModeToggle } from "./theme/ModeToggle";
-import { Magnetic } from "@/components/fx/Magnetic";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
   { to: "/academy", label: "Academy" },
@@ -19,195 +17,125 @@ export const SiteHeader = () => {
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
-    let ticking = false;
-    const onScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 24);
-          // Cap the progress at the height of the viewport so the bar never overshoots
-          const doc = document.documentElement;
-          const max = Math.max(1, (doc.scrollHeight || 0) - window.innerHeight);
-          const p = Math.min(1, Math.max(0, window.scrollY / max));
-          setScrollProgress(p);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close menu on route change
   useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
 
-  // Trap focus and prevent body scroll when menu is open
   useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden";
-    } else {
+    if (!open) {
       document.body.style.overflow = "";
+      return;
     }
-    return () => { document.body.style.overflow = ""; };
+
+    document.body.style.overflow = "hidden";
+    const firstFocusable = panelRef.current?.querySelector<HTMLElement>("a, button");
+    firstFocusable?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+      if (event.key === "Tab" && panelRef.current) {
+        const focusable = Array.from(panelRef.current.querySelectorAll<HTMLElement>("a, button"));
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKeyDown);
+    };
   }, [open]);
 
-  const toggleMenu = useCallback(() => setOpen((v) => !v), []);
+  const toggleMenu = useCallback(() => setOpen((value) => !value), []);
 
   return (
-    <div className="sticky top-3 z-50 px-3 sm:top-5 sm:px-6">
-      <header
-        className={cn(
-          "relative mx-auto w-full max-w-7xl transition-[padding,box-shadow,background,border-color] duration-500 ease-out",
-          "glass",
-          scrolled ? "py-1.5" : "py-3"
-        )}
-        style={{
-          boxShadow: scrolled
-            ? "0 18px 40px -20px hsl(0 0% 0% / 0.7)"
-            : "0 12px 30px -20px hsl(0 0% 0% / 0.5)",
-        }}
-      >
-        {/* Razor-thin gold bottom border */}
-        <span
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-px"
-          style={{ background: "linear-gradient(90deg, transparent, hsl(var(--primary) / 0.9), transparent)" }}
-          aria-hidden
-        />
+    <header className={cn("site-header", scrolled && "site-header-scrolled")}>
+      <div className="container-page flex h-[4.5rem] items-center justify-between">
+        <HeaderLogo />
 
-        {/* Subtle scroll-progress indicator on the very top edge of the bar */}
-        {!prefersReduced && (
-          <motion.span
-            aria-hidden
-            className="pointer-events-none absolute left-0 right-0 top-0 h-px origin-left bg-primary/70"
-            style={{ scaleX: scrollProgress }}
-            transition={{ duration: 0.15, ease: "linear" }}
-          />
-        )}
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+          <NavLink to="/" end className={({ isActive }) => cn("nav-link", isActive && "nav-link-active")}>
+            Home
+          </NavLink>
+          {links.map((link) => (
+            <NavLink key={link.to} to={link.to} className={({ isActive }) => cn("nav-link", isActive && "nav-link-active")}>
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
 
-        <div className="flex items-center justify-between px-4 sm:px-6">
-          <HeaderLogo />
-
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-            {links.map((l) => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                end={l.to === "/"}
-                className={({ isActive }) =>
-                  cn(
-                    "nav-active-indicator group relative px-3 py-2 text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm",
-                    isActive && "is-active text-primary"
-                  )
-                }
-              >
-                {l.label}
-              </NavLink>
-            ))}
-          </nav>
-
-          <div className="hidden items-center gap-3 lg:flex">
-            <ModeToggle />
-            <Magnetic>
-              <Link to="/contact" className="cta-gold">
-                Execute Now
-              </Link>
-            </Magnetic>
-          </div>
-
-          <div className="flex items-center gap-2 lg:hidden">
-            <ModeToggle />
-            <button
-                          type="button"
-                          className="inline-flex h-10 w-10 items-center justify-center border border-border transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                          aria-label={open ? "Close menu" : "Open menu"}
-                          aria-expanded={open}
-                          aria-controls="mobile-menu"
-                          data-testid="open-menu"
-                          onClick={toggleMenu}
-                        >
-              <span className="sr-only">{open ? "Close" : "Open"} menu</span>
-              <span className="relative flex h-5 w-5 items-center justify-center">
-                <Menu
-                  className={cn(
-                    "absolute h-5 w-5 transition-all duration-300",
-                    open ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"
-                  )}
-                />
-                <X
-                  className={cn(
-                    "absolute h-5 w-5 transition-all duration-300",
-                    open ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0"
-                  )}
-                />
-              </span>
-            </button>
-          </div>
+        <div className="hidden items-center gap-3 lg:flex">
+          <ModeToggle />
+          <Link to="/contact" className="header-cta inline-flex">
+            Execute Now <ArrowUpRight className="h-4 w-4" />
+          </Link>
         </div>
 
-        {/* Animated mobile menu with staggered link reveal */}
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              key="mobile-menu"
-              id="mobile-menu"
-              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
-              animate={prefersReduced ? { opacity: 1 } : { opacity: 1, height: "auto" }}
-              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden lg:hidden"
-            >
-              <nav
-                className="flex flex-col gap-1 border-t border-border/60 px-4 py-3"
-                aria-label="Mobile"
-              >
-                {links.map((l, i) => (
-                  <motion.div
-                    key={l.to}
-                    initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      duration: 0.35,
-                      delay: prefersReduced ? 0 : 0.05 + i * 0.045,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  >
-                    <NavLink
-                      to={l.to}
-                      end={l.to === "/"}
-                      onClick={() => setOpen(false)}
-                      className={({ isActive }) =>
-                        cn(
-                          "nav-active-indicator is-active block px-3 py-2 text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm",
-                          isActive && "text-primary"
-                        )
-                      }
-                    >
-                      {l.label}
-                    </NavLink>
-                  </motion.div>
-                ))}
-                <motion.div
-                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, delay: prefersReduced ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="mt-2 self-start"
-                >
-                  <Link to="/contact" onClick={() => setOpen(false)} className="cta-gold">
-                    Execute Now
-                  </Link>
-                </motion.div>
-              </nav>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
-    </div>
+        <div className="flex items-center gap-2 lg:hidden">
+          <ModeToggle />
+          <button
+            ref={triggerRef}
+            type="button"
+            className="menu-trigger"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            data-testid="open-menu"
+            onClick={toggleMenu}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            ref={panelRef}
+            id="mobile-navigation"
+            className="mobile-nav-panel lg:hidden"
+            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: prefersReduced ? 0.01 : 0.22 }}
+          >
+            <nav className="container-page flex flex-col py-5" aria-label="Mobile">
+              <NavLink to="/" end onClick={() => setOpen(false)} className="mobile-nav-link">Home</NavLink>
+              {links.map((link) => (
+                <NavLink key={link.to} to={link.to} onClick={() => setOpen(false)} className="mobile-nav-link">
+                  {link.label}
+                </NavLink>
+              ))}
+              <Link to="/contact" onClick={() => setOpen(false)} className="cta-gold mt-4 w-full">
+                Execute Now <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };

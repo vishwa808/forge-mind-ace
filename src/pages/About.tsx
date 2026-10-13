@@ -1,127 +1,30 @@
 import { Link } from "react-router-dom";
-import { Section } from "@/components/Section";
-import { LaserCard } from "@/components/fx/LaserCard";
+import { ArrowRight, ArrowUpRight, Target, Eye } from "lucide-react";
+import { PageIntro } from "@/components/PageIntro";
 import { Reveal } from "@/components/fx/Reveal";
+import { SEO } from "@/components/SEO";
 import { Socials } from "@/components/Socials";
 import { values } from "@/lib/content";
 import { site } from "@/lib/site";
-import { Target, Eye, ArrowRight } from "lucide-react";
 import founderImg from "@/assets/founder-vishwa.jpeg";
-import { SEO } from "@/components/SEO";
 
 const About = () => (
   <>
-    <SEO
-            title="About"
-            description="Learn about A² Innovations' vision for flawless IT architecture and elite tech talent development in Chennai."
-            path="/about"
-          />
+    <SEO title="About" description="Learn about A² Innovations' vision, mission, operating principles, and leadership in Chennai." path="/about" />
+    <PageIntro eyebrow="About / Company identity" title={<>A company for the <span className="gradient-text">hard problems.</span></>} description="A Square Innovations bridges digital architecture and industry-ready professionals — based in Chennai and grounded in a commitment to reliable execution." note="Verified company information only" />
 
-    <h1 className="sr-only">About A² Innovations — Vision, Mission & Leadership</h1>
+    <section className="container-page grid gap-px overflow-hidden border-x border-border/70 bg-border/70 py-20 sm:py-28 md:grid-cols-2">
+      <Reveal mode="rise"><article className="h-full bg-background p-8 sm:p-12"><Eye className="h-7 w-7 text-primary" /><p className="mt-16 eyebrow">01 / Vision</p><h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Industry standard for flawless architecture.</h2><p className="mt-5 text-sm leading-relaxed text-muted-foreground">To be the ultimate industry standard for flawless IT architecture and elite talent deployment — engineering a digital landscape where technology and talent operate without failure.</p></article></Reveal>
+      <Reveal mode="rise" delay={0.08}><article className="h-full bg-surface/50 p-8 sm:p-12"><Target className="h-7 w-7 text-primary" /><p className="mt-16 eyebrow">02 / Mission</p><h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Indestructible technology. Elite talent.</h2><p className="mt-5 text-sm leading-relaxed text-muted-foreground">To engineer indestructible technology solutions across web, mobile, and cyber domains that drive corporate outcomes, while transforming students into day-one-ready professionals.</p></article></Reveal>
+    </section>
 
-    <Section
-      eyebrow="About"
-      title={<>Engineering a digital landscape <span className="gradient-text">without failure.</span></>}
-      description="A Square Innovations bridges the gap between complex digital architecture and industry-ready professionals — based in Chennai, operating with zero margin for error."
-    >
-      <div className="grid gap-4 lg:grid-cols-2">
-        <LaserCard className="min-h-[260px]">
-          <Eye className="h-8 w-8 text-primary" />
-          <p className="mt-4 text-[11px] uppercase tracking-[0.28em] text-primary">01 / Vision</p>
-          <h3 className="mt-2 text-2xl font-semibold">Industry standard for flawless architecture.</h3>
-          <p className="mt-4 text-muted-foreground">
-            To be the ultimate industry standard for flawless IT architecture and elite talent deployment — engineering
-            a digital landscape where technology and talent operate without failure.
-          </p>
-        </LaserCard>
-        <LaserCard className="min-h-[260px]">
-          <Target className="h-8 w-8 text-primary" />
-          <p className="mt-4 text-[11px] uppercase tracking-[0.28em] text-primary">02 / Mission</p>
-          <h3 className="mt-2 text-2xl font-semibold">Indestructible technology. Elite talent.</h3>
-          <p className="mt-4 text-muted-foreground">
-            To engineer indestructible technology solutions — across web, mobile, and cyber domains — that drive
-            corporate dominance, while transforming students into elite, day-one-ready professionals.
-          </p>
-        </LaserCard>
-      </div>
-    </Section>
+    <section className="section-rule bg-surface/30"><div className="container-page py-20 sm:py-28"><div className="mb-12"><p className="eyebrow">Operating principles</p><h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">The principles we <span className="gradient-text">operate on.</span></h2></div><div className="grid gap-px overflow-hidden border border-border/70 bg-border/70 md:grid-cols-2 lg:grid-cols-4">{values.map((value, index) => <Reveal key={value.title} mode="rise" delay={index * 0.06}><article className="h-full min-h-[220px] bg-background p-7"><value.icon className="h-6 w-6 text-primary" /><p className="mt-12 font-mono text-[10px] text-muted-foreground">0{index + 1}</p><h3 className="mt-3 text-lg font-semibold">{value.title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{value.body}</p></article></Reveal>)}</div></div></section>
 
-    <Section eyebrow="Core Doctrine" title={<>The principles we <span className="gradient-text">operate on.</span></>}>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {values.map((v, i) => (
-          <Reveal key={v.title} mode="rise" delay={i * 0.06}>
-            <LaserCard className="min-h-[200px]">
-              <v.icon className="h-7 w-7 text-primary" />
-              <h4 className="mt-4 text-lg font-semibold">{v.title}</h4>
-              <p className="mt-2 text-sm text-muted-foreground">{v.body}</p>
-            </LaserCard>
-          </Reveal>
-        ))}
-      </div>
-    </Section>
+    <section className="section-rule"><div className="container-page grid gap-12 py-20 sm:py-28 lg:grid-cols-[0.75fr_1.25fr] lg:items-center lg:gap-24"><Reveal mode="split"><p className="eyebrow">Leadership</p><h2 className="mt-4 max-w-md text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">The mind behind <span className="gradient-text">the machine.</span></h2></Reveal><Reveal mode="rise" delay={0.12}><div className="flex flex-col gap-7 border-t border-border/70 pt-7 sm:flex-row sm:items-start"><div className="h-32 w-32 shrink-0 overflow-hidden border border-primary/50"><img src={founderImg} alt={`${site.founder.name}, ${site.founder.title}`} width={128} height={128} loading="lazy" className="h-full w-full object-cover object-top" /></div><div><p className="eyebrow">Founder protocol</p><h3 className="mt-3 text-2xl font-semibold">{site.founder.name}</h3><p className="mt-1 text-sm text-primary">{site.founder.title}</p><p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground">{site.founder.bio}</p></div></div></Reveal></div></section>
 
-    <Section eyebrow="Leadership" title={<>The mind behind <span className="gradient-text">the machine.</span></>}>
-      <LaserCard className="mx-auto max-w-4xl">
-        <div className="flex flex-col items-center gap-8 text-center sm:flex-row sm:text-left">
-          <div className="h-36 w-36 shrink-0 overflow-hidden border-2 border-primary/40 bg-surface-elevated">
-            <img
-              src={founderImg}
-              alt={`${site.founder.name}, ${site.founder.title}`}
-              width={144}
-              height={144}
-              className="h-full w-full object-cover object-top"
-              loading="lazy"
-            />
-          </div>
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.32em] text-primary">Founder Protocol</p>
-            <h3 className="mt-2 text-2xl font-bold">{site.founder.name}</h3>
-            <p className="text-sm font-medium text-primary">{site.founder.title}</p>
-            <p className="mt-3 text-muted-foreground">{site.founder.bio}</p>
-          </div>
-        </div>
-      </LaserCard>
-    </Section>
+    <section className="section-rule bg-surface/30"><div className="container-page grid gap-10 py-20 sm:py-28 lg:grid-cols-[1fr_auto] lg:items-end"><div><p className="eyebrow">Official channels</p><h2 className="mt-4 text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">Connect with <span className="gradient-text">A Square.</span></h2><p className="mt-5 text-muted-foreground">Reach us on the platforms we actually monitor — direct, real, and responsive.</p><div className="mt-7"><Socials size="lg" /></div></div><Link to="/contact" className="cta-gold">Open a channel <ArrowUpRight className="h-4 w-4" /></Link></div></section>
 
-    <Section eyebrow="Channels" title={<>Connect with <span className="gradient-text">A Square.</span></>} description="Reach us on the platforms we actually monitor — direct, real and responsive.">
-      <LaserCard className="mx-auto max-w-3xl text-center">
-        <p className="text-[10px] uppercase tracking-[0.32em] text-primary">Official Networks</p>
-        <h3 className="mt-2 text-2xl font-semibold">Follow, message, or open a partnership channel.</h3>
-        <div className="mt-8 flex justify-center">
-          <Socials size="lg" align="center" />
-        </div>
-      </LaserCard>
-    </Section>
-
-    {/* Internal Links Section */}
-    <Section eyebrow="Explore" title={<>Discover our <span className="gradient-text">capabilities.</span></>} description="Navigate to our core service pillars, academy programs, or open a direct channel.">
-      <div className="grid gap-4 md:grid-cols-3">
-        <LaserCard className="text-center group">
-          <p className="text-[10px] uppercase tracking-[0.28em] text-primary">Services</p>
-          <h3 className="mt-2 text-xl font-semibold group-hover:text-primary transition-colors">Enterprise Solutions</h3>
-          <p className="mt-3 text-sm text-muted-foreground">Custom software, cloud architecture, cybersecurity & strategic consulting.</p>
-          <Link to="/services" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-glow transition-colors">
-            View Services <ArrowRight className="h-4 w-4" />
-          </Link>
-        </LaserCard>
-        <LaserCard className="text-center group">
-          <p className="text-[10px] uppercase tracking-[0.28em] text-primary">Academy</p>
-          <h3 className="mt-2 text-xl font-semibold group-hover:text-primary transition-colors">Technical Mastery</h3>
-          <p className="mt-3 text-sm text-muted-foreground">Elite internships, full-stack tracks & ambassador programs.</p>
-          <Link to="/academy" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-glow transition-colors">
-            Explore Academy <ArrowRight className="h-4 w-4" />
-          </Link>
-        </LaserCard>
-        <LaserCard className="text-center group">
-          <p className="text-[10px] uppercase tracking-[0.28em] text-primary">Contact</p>
-          <h3 className="mt-2 text-xl font-semibold group-hover:text-primary transition-colors">Open a Channel</h3>
-          <p className="mt-3 text-sm text-muted-foreground">Brief our architects on your mission-critical needs.</p>
-          <Link to="/contact" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-glow transition-colors">
-            Contact Us <ArrowRight className="h-4 w-4" />
-          </Link>
-        </LaserCard>
-      </div>
-    </Section>
+    <section className="section-rule"><div className="container-page flex flex-col gap-8 py-20 sm:py-28 lg:flex-row lg:items-end lg:justify-between"><div><p className="eyebrow">Continue exploring</p><h2 className="mt-4 text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">See the work and the <span className="gradient-text">pathways.</span></h2></div><div className="flex flex-wrap gap-5"><Link to="/services" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Services <ArrowRight className="h-4 w-4" /></Link><Link to="/academy" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Academy <ArrowRight className="h-4 w-4" /></Link></div></div></section>
   </>
 );
 

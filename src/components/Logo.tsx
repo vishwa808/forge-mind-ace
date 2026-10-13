@@ -9,6 +9,7 @@ interface LogoProps {
   compact?: boolean;
   size?: LogoSize;
   className?: string;
+  testId?: string;
 }
 
 const logoAsset = "/asi-approved-logo.png";
@@ -81,7 +82,7 @@ const buildTransparentLogo = (image: HTMLImageElement) => {
   return cropped.toDataURL("image/png");
 };
 
-export const Logo = ({ compact = false, size = "md", className }: LogoProps) => {
+export const Logo = ({ compact = false, size = "md", className, testId }: LogoProps) => {
   const [presentationSrc, setPresentationSrc] = useState<string | null>(null);
 
   useEffect(() => {
@@ -115,6 +116,7 @@ export const Logo = ({ compact = false, size = "md", className }: LogoProps) => 
           "group-hover:scale-[1.02]",
           presentationSrc ? "opacity-100" : "opacity-0"
         )}
+        data-testid={testId}
       />
     </a>
   );

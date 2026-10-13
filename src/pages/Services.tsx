@@ -1,89 +1,33 @@
-import { Section } from "@/components/Section";
-import { LaserCard } from "@/components/fx/LaserCard";
-import { Magnetic } from "@/components/fx/Magnetic";
-import { Reveal } from "@/components/fx/Reveal";
-import { services } from "@/lib/content";
-import { ProjectEstimator } from "@/components/ProjectEstimator";
-import { PricingTable } from "@/components/PricingTable";
-import { SEO } from "@/components/SEO";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { PageIntro } from "@/components/PageIntro";
+import { Reveal } from "@/components/fx/Reveal";
+import { ProjectEstimator } from "@/components/ProjectEstimator";
+import { SEO } from "@/components/SEO";
+import { services } from "@/lib/content";
 
 const Services = () => (
   <>
-    <SEO
-      title="Technology & IT Services"
-      description="Indestructible enterprise software engineering, cloud architecture, cybersecurity, and strategic tech consulting in Chennai, Tamil Nadu."
-      path="/services"
-    />
+    <SEO title="Technology & IT Services" description="Software engineering, cloud deployment, cybersecurity, design systems, consulting, and talent development from A² Innovations." path="/services" />
+    <PageIntro eyebrow="Services / Capability map" title={<>Technology with a clear <span className="gradient-text">reason.</span></>} description="From custom enterprise systems to ecosystem development, every engagement is shaped around the outcome and the actual operating context." note="Existing capabilities · Chennai, Tamil Nadu" />
 
-    <h1 className="sr-only">Technology & IT Services — A² Innovations</h1>
-
-    <Section
-      eyebrow="Services"
-      title={<>Corporate solutions, <span className="gradient-text">strategically aligned.</span></>}
-      description="From custom enterprise systems to elite ecosystem development — every engagement is engineered to outcomes, not deliverables."
-    >
-      <div className="space-y-4">
-        {services.map((s, i) => (
-          <Reveal key={s.title} mode="rise" delay={i * 0.08}>
-            <LaserCard>
-              <div className="grid gap-8 lg:grid-cols-[auto_1fr_auto] lg:items-center">
-                <div className="flex h-16 w-16 items-center justify-center border border-primary/40 bg-primary/5">
-                  <s.icon className="h-8 w-8 text-primary" />
-                </div>
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.32em] text-primary">{String(i + 1).padStart(2, "0")} / Pillar</p>
-                  <h3 className="mt-2 text-2xl font-semibold">{s.title}</h3>
-                  <p className="mt-3 max-w-2xl text-sm text-muted-foreground">{s.summary}</p>
-                  <ul className="mt-5 grid gap-1.5 sm:grid-cols-2">
-                    {s.items.map((it) => (
-                      <li key={it} className="flex items-start gap-2 text-sm text-foreground/85">
-                        <span className="mt-2 h-1 w-3 bg-primary" /> {it}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {s.tech.map((t) => <span key={t} className="chip">{t}</span>)}
-                  </div>
-                </div>
-                <div className="lg:w-44">
-                  <Magnetic>
-                    <Link to="/contact" className="cta-gold w-full justify-center">
-                      Engage <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </Magnetic>
-                </div>
-              </div>
-            </LaserCard>
+    <section className="container-page py-20 sm:py-28">
+      <div className="space-y-16">
+        {services.map((service, index) => (
+          <Reveal key={service.title} mode="rise" delay={index * 0.05}>
+            <article className="grid gap-8 border-t border-border/70 pt-7 lg:grid-cols-[0.25fr_1fr_0.55fr] lg:gap-12">
+              <div className="flex items-start justify-between lg:block"><span className="font-mono text-sm text-primary">0{index + 1}</span><service.icon className="h-7 w-7 text-primary lg:mt-16" /></div>
+              <div><p className="eyebrow">Capability pillar</p><h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.05em] sm:text-5xl">{service.title}</h2><p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">{service.summary}</p><div className="mt-7 flex flex-wrap gap-2">{service.tech.map((tech) => <span className="chip" key={tech}>{tech}</span>)}</div></div>
+              <div className="lg:border-l lg:border-border/70 lg:pl-8"><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Included focus</p><ul className="mt-5 space-y-3">{service.items.map((item) => <li className="flex gap-3 text-sm text-foreground/85" key={item}><span className="mt-2 h-1.5 w-1.5 shrink-0 bg-primary" />{item}</li>)}</ul><Link to={`/contact?inquiry=corporate&pillar=${index === 0 ? "fullstack" : index === 1 ? "cloud" : "talent"}`} className="mt-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Discuss this pillar <ArrowRight className="h-4 w-4" /></Link></div>
+            </article>
           </Reveal>
         ))}
       </div>
-    </Section>
+    </section>
 
-    {/* Estimator Section */}
-    <Section eyebrow="Investment Calculation" title={<>Estimate your <span className="gradient-text">project scope.</span></>}>
-      <ProjectEstimator />
-    </Section>
+    <section className="section-rule bg-surface/30"><div className="container-page py-20 sm:py-28"><div className="mb-12 max-w-2xl"><p className="eyebrow">Engagement planning</p><h2 className="mt-4 text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">Shape the first <span className="gradient-text">conversation.</span></h2><p className="mt-5 text-muted-foreground">Use the existing scope estimator for a starting point, then send the details to our contact workflow for a considered response.</p></div><ProjectEstimator /></div></section>
 
-    {/* Pricing Table Section */}
-    <Section>
-      <PricingTable />
-    </Section>
-
-    <Section>
-      <LaserCard className="text-center">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-primary">Partnership Protocol</p>
-        <h3 className="mt-4 text-3xl font-semibold sm:text-4xl">Let's architect your next move.</h3>
-        <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-          Brief our architects on the outcome you need — we respond within one business day.
-        </p>
-        <div className="mt-8 flex justify-center gap-4">
-          <Magnetic><Link to="/contact" className="cta-gold">Deploy Inquiry</Link></Magnetic>
-          <Magnetic><Link to="/about" className="cta-ghost">Learn About Us</Link></Magnetic>
-        </div>
-      </LaserCard>
-    </Section>
+    <section className="section-rule"><div className="container-page flex flex-col gap-8 py-20 sm:py-28 lg:flex-row lg:items-end lg:justify-between"><div><p className="eyebrow">Next step</p><h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">A brief is enough to <span className="gradient-text">begin.</span></h2></div><Link to="/contact" className="cta-gold">Open a project channel <ArrowUpRight className="h-4 w-4" /></Link></div></section>
   </>
 );
 
