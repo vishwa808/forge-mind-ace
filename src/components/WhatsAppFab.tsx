@@ -10,7 +10,7 @@ export const WhatsAppFab = () => {
   const href = wa || `mailto:${CONTACT_EMAIL}`;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-4 z-50 sm:right-6">
       <Magnetic strength={0.4}>
         <a
           href={href}

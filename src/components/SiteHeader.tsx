@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { HeaderLogo } from "./HeaderLogo";
 import { ModeToggle } from "./theme/ModeToggle";
@@ -19,7 +18,6 @@ export const SiteHeader = () => {
   const [scrolled, setScrolled] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -39,8 +37,7 @@ export const SiteHeader = () => {
     }
 
     document.body.style.overflow = "hidden";
-    const firstFocusable = panelRef.current?.querySelector<HTMLElement>("a, button");
-    firstFocusable?.focus();
+    panelRef.current?.querySelector<HTMLElement>("a, button")?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -111,31 +108,21 @@ export const SiteHeader = () => {
         </div>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            ref={panelRef}
-            id="mobile-navigation"
-            className="mobile-nav-panel lg:hidden"
-            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: prefersReduced ? 0.01 : 0.22 }}
-          >
-            <nav className="container-page flex flex-col py-5" aria-label="Mobile">
-              <NavLink to="/" end onClick={() => setOpen(false)} className="mobile-nav-link">Home</NavLink>
-              {links.map((link) => (
-                <NavLink key={link.to} to={link.to} onClick={() => setOpen(false)} className="mobile-nav-link">
-                  {link.label}
-                </NavLink>
-              ))}
-              <Link to="/contact" onClick={() => setOpen(false)} className="cta-gold mt-4 w-full">
-                Execute Now <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open && (
+        <div ref={panelRef} id="mobile-navigation" className="mobile-nav-panel lg:hidden">
+          <nav className="container-page flex flex-col py-5" aria-label="Mobile">
+            <NavLink to="/" end onClick={() => setOpen(false)} className="mobile-nav-link">Home</NavLink>
+            {links.map((link) => (
+              <NavLink key={link.to} to={link.to} onClick={() => setOpen(false)} className="mobile-nav-link">
+                {link.label}
+              </NavLink>
+            ))}
+            <Link to="/contact" onClick={() => setOpen(false)} className="cta-gold mt-4 w-full">
+              Execute Now <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </nav>
+        </div>
+      )}
     </header>
   );
 };

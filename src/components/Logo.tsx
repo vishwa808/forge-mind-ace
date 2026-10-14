@@ -17,7 +17,7 @@ const logoAsset = "/asi-approved-logo.png";
 const sizeMap: Record<LogoSize, string> = {
   sm: "h-11 w-[7rem] sm:h-12 sm:w-[8rem]",
   md: "h-14 w-[8.5rem] sm:h-16 sm:w-[10rem]",
-  lg: "h-24 w-[14rem] sm:h-28 sm:w-[17rem]",
+  lg: "h-28 w-[min(17rem,82vw)] sm:h-32 sm:w-[18rem]",
 };
 
 const buildTransparentLogo = (image: HTMLImageElement) => {

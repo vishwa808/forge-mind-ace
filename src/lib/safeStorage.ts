@@ -170,6 +170,7 @@ export function isValidFXSettings(value: unknown): boolean {
 
   return (
     typeof v.enabled === "boolean" &&
+    (v.quality === undefined || ["auto", "high", "balanced", "performance", "reduced"].includes(v.quality as string)) &&
     typeof v.trailIntervalMs === "number" &&
     typeof v.trailDragIntervalMs === "number" &&
     typeof v.trailLifetimeMs === "number" &&

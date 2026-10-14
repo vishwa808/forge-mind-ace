@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const viewports = [375, 390, 430, 768, 1024, 1280, 1440];
+const viewports = [320, 360, 375, 390, 430, 600, 768, 820, 1024, 1280, 1366, 1440, 1920, 2560];
 
 test.describe("UI repair responsive coverage", () => {
   for (const width of viewports) {
@@ -31,4 +31,27 @@ test.describe("UI repair responsive coverage", () => {
       }
     });
   }
+
+  test("keeps the layout usable at 200% browser zoom", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto("/");
+    await page.evaluate(() => { document.documentElement.style.zoom = "2"; });
+
+    await page.getByRole("button", { name: /Accept All/i }).click();
+    await expect(page.getByRole("complementary", { name: "Cookie preferences" })).toBeHidden();
+    await expect(page.getByTestId("site-header-logo")).toBeVisible();
+    await page.getByTestId("open-menu").click();
+    const mobileNavigation = page.getByRole("navigation", { name: "Mobile" });
+    await expect(mobileNavigation).toBeVisible();
+    await expect(mobileNavigation.getByRole("link", { name: "Execute Now", exact: true })).toBeVisible();
+  });
+
+  test("honors reduced motion without hiding primary content", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto("/");
+
+    await expect(page.locator("html")).toHaveAttribute("data-fx-quality", "reduced");
+    await expect(page.getByRole("heading", { name: /Forge the Mind/ })).toBeVisible();
+  });
 });

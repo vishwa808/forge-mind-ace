@@ -16,7 +16,7 @@ export const PageIntro = ({ eyebrow, title, description, note }: PageIntroProps)
           <p className="eyebrow">{eyebrow}</p>
         </Reveal>
         <Reveal mode="rise" delay={0.08}>
-          <h1 className="mt-5 max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.06em] sm:text-7xl lg:text-[6.6rem]">{title}</h1>
+          <h1 className="mt-5 max-w-4xl text-[clamp(3rem,8vw,6.6rem)] font-semibold leading-[0.98] tracking-[-0.06em]">{title}</h1>
         </Reveal>
       </div>
       <Reveal mode="rise" delay={0.18}>

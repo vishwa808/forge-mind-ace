@@ -5,6 +5,8 @@ import { SiteFooter } from "./SiteFooter";
 import { WhatsAppFab } from "./WhatsAppFab";
 import { CookieConsent } from "./CookieConsent";
 import { PageTransition } from "./PageTransition";
+import { InteractionFX } from "./InteractionFX";
+import { FXControlPanel } from "./fx/FXControlPanel";
 
 const LayoutInner = () => {
   const { pathname } = useLocation();
@@ -23,6 +25,8 @@ const LayoutInner = () => {
       </main>
       <SiteFooter />
       <WhatsAppFab />
+      <InteractionFX />
+      <FXControlPanel />
       <CookieConsent />
     </div>
   );
