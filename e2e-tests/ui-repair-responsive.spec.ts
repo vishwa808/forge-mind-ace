@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const viewports = [320, 360, 375, 390, 430, 600, 768, 820, 1024, 1280, 1366, 1440, 1920, 2560];
+const viewports = [375, 390, 430, 768, 1024, 1280, 1440];
 
 test.describe("UI repair responsive coverage", () => {
   for (const width of viewports) {

@@ -20,9 +20,9 @@ const Home = () => (
       path="/"
     />
 
-    <section className="hero-image hero-shell relative overflow-hidden border-b border-border/70">
+    <section className="hero-image relative min-h-[min(760px,calc(100vh-4.5rem))] overflow-hidden border-b border-border/70">
       <div className="absolute inset-0 grid-bg opacity-40" aria-hidden="true" />
-      <div className="container-page hero-copy relative flex min-h-full flex-col justify-center py-20">
+      <div className="container-page relative flex min-h-[min(760px,calc(100vh-4.5rem))] flex-col justify-center py-20">
         <div className="max-w-6xl">
           <Reveal mode="split">
             <p className="eyebrow mb-7">A Square Innovations / Chennai, India</p>
@@ -33,8 +33,8 @@ const Home = () => (
             baseDelay={0.1}
             lineDelay={0.2}
             lines={[
-              { text: "Forge the Mind.", className: "text-[clamp(2.25rem,12vw,8.5rem)] font-semibold leading-[0.92] tracking-[-0.07em] text-foreground" },
-              { text: "Rule the Machine.", className: "ml-[4vw] text-[clamp(2.25rem,12vw,8.5rem)] font-semibold leading-[0.92] tracking-[-0.07em] text-primary-glow sm:ml-[8vw]" },
+              { text: "Forge the Mind.", className: "text-6xl font-semibold leading-[0.9] tracking-[-0.07em] text-foreground sm:text-8xl lg:text-[8.5rem]" },
+              { text: "Rule the Machine.", className: "ml-[8vw] text-6xl font-semibold leading-[0.9] tracking-[-0.07em] text-primary-glow sm:text-8xl lg:text-[8.5rem]" },
             ]}
           />
           <Reveal mode="rise" delay={0.55}>

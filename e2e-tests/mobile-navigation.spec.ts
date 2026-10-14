@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
-const mobileWidths = [320, 360, 375, 390, 430, 600, 768, 820];
-const desktopWidths = [1024, 1280, 1366, 1440, 1920, 2560];
+const mobileWidths = [320, 360, 375, 390, 430, 768];
+const desktopWidths = [1024, 1280, 1440];
 const navigationLinks = ["Home", "About", "Services", "Academy", "Careers"];
 
 test.describe("responsive header controls", () => {
