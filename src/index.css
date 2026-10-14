@@ -71,31 +71,42 @@
   .eyebrow, .footer-label { @apply font-mono text-[10px] uppercase tracking-[0.25em] text-primary; }
   .gradient-text { background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .site-header { @apply sticky top-0 z-50 border-b border-transparent bg-background/80 backdrop-blur-xl transition-all duration-300; }
-  .site-header-scrolled { @apply border-border/70 shadow-[0_18px_50px_-35px_hsl(222_60%_2%_/_0.9)]; }
-  .nav-link { @apply relative py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground; }
+  .site-header-scrolled { @apply border-border/70; box-shadow: var(--shadow-elegant); }
+  .nav-link { @apply relative py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground transition-colors; }
+  .nav-link:hover { @apply text-foreground; }
   .nav-link::after { content: ''; @apply absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-300; }
-  .nav-link:hover::after, .nav-link-active::after { @apply scale-x-100; }
+  .nav-link:hover::after, .nav-link-active::after { transform: scaleX(1); }
   .nav-link-active { @apply text-foreground; }
-  .header-cta { @apply items-center gap-2 border border-primary/70 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary transition-all hover:bg-primary hover:text-primary-foreground; }
-  .menu-trigger { @apply inline-flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors hover:border-primary hover:text-primary; }
-  .mobile-nav-panel { @apply absolute inset-x-0 top-full border-b border-border/70 bg-background/98 shadow-2xl; }
-  .mobile-nav-link { @apply border-b border-border/50 py-4 text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-primary; }
+  .header-cta { @apply items-center gap-2 border border-primary/70 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary transition-all; }
+  .header-cta:hover { @apply bg-primary text-primary-foreground; }
+  .menu-trigger { @apply inline-flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors; }
+  .menu-trigger:hover { @apply border-primary text-primary; }
+  .mobile-nav-panel { @apply absolute inset-x-0 top-full border-b border-border/70 shadow-2xl; background-color: hsl(var(--background) / 0.98); }
+  .mobile-nav-link { @apply border-b border-border/50 py-4 text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground transition-colors; }
+  .mobile-nav-link:hover { @apply text-primary; }
   .site-footer { @apply border-t border-border/70 bg-surface/50; }
-  .footer-link { @apply text-muted-foreground transition-colors hover:text-foreground; }
+  .footer-link { @apply text-muted-foreground transition-colors; }
+  .footer-link:hover { @apply text-foreground; }
   .footer-contact { @apply flex items-center gap-3; }
   .page-intro { background: radial-gradient(circle at 90% 30%, hsl(var(--primary) / 0.1), transparent 32%); }
   .section-rule { @apply border-t border-border/70; }
   .glass { @apply border border-border/80 bg-surface/75; box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.035), var(--shadow-elegant); }
   .glass-strong { @apply border border-border bg-surface-elevated; box-shadow: var(--shadow-elegant); }
-  .glow-card { @apply glass relative p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/60; }
+  .glow-card { @apply glass relative p-6 transition-all duration-300; }
+  .glow-card:hover { @apply border-primary/60; transform: translateY(-0.25rem); }
   .laser-card { @apply relative border border-border/80 bg-surface/65 p-6; }
   .chip { @apply inline-flex items-center rounded-full border border-primary/30 bg-primary/5 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-primary; }
-  .lux-field { @apply block w-full border-0 border-b border-border bg-transparent px-0 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-0; }
-  .cta-gold, .cta-ghost { @apply inline-flex min-h-11 items-center justify-center gap-2 px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] transition-all active:scale-[0.98]; }
-  .cta-gold { @apply border border-primary/70 bg-primary text-primary-foreground hover:bg-primary-glow; box-shadow: 0 12px 30px -18px hsl(var(--primary)); }
-  .cta-ghost { @apply border border-border bg-transparent text-foreground hover:border-primary hover:text-primary; }
+  .lux-field { @apply block w-full border-0 border-b border-border bg-transparent px-0 py-3 text-sm text-foreground placeholder:text-muted-foreground/60; }
+  .lux-field:focus { @apply border-primary outline-none ring-0; }
+  .cta-gold, .cta-ghost { @apply inline-flex min-h-11 items-center justify-center gap-2 px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] transition-all; }
+  .cta-gold { @apply border border-primary/70 bg-primary text-primary-foreground; box-shadow: 0 12px 30px -18px hsl(var(--primary)); }
+  .cta-gold:hover { @apply bg-primary-glow; }
+  .cta-gold:active, .cta-ghost:active { transform: scale(0.98); }
+  .cta-ghost { @apply border border-border bg-transparent text-foreground; }
+  .cta-ghost:hover { @apply border-primary text-primary; }
   .gold-line { @apply h-px bg-primary/50; }
-  .link-underline { @apply underline decoration-border underline-offset-4 transition-colors hover:text-primary; }
+  .link-underline { @apply underline decoration-border underline-offset-4 transition-colors; }
+  .link-underline:hover { @apply text-primary; }
   .grid-bg { background-image: linear-gradient(hsl(var(--primary) / 0.04) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary) / 0.04) 1px, transparent 1px); background-size: 72px 72px; }
   .hero-image { background-image: linear-gradient(90deg, hsl(var(--background)) 0%, hsl(var(--background) / 0.72) 34%, hsl(var(--background) / 0.18) 70%, hsl(var(--background)) 100%), url('/asi-innovations-hero.webp'); background-position: center; background-size: cover; }
 }
