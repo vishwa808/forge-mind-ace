@@ -56,7 +56,7 @@ const Home = () => (
     </section>
 
     <section className="section-rule">
-      <div className="container-page grid gap-12 py-20 sm:py-28 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
+      <div className="container-page grid gap-10 py-16 sm:py-20 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
         <Reveal mode="split"><p className="eyebrow">01 / Company position</p></Reveal>
         <Reveal mode="rise">
           <div>
@@ -72,17 +72,17 @@ const Home = () => (
     </section>
 
     <section className="section-rule bg-surface/30">
-      <div className="container-page py-20 sm:py-28">
-        <div className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="container-page py-16 sm:py-24">
+        <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div><p className="eyebrow">02 / Services</p><h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">Three disciplines. <span className="gradient-text">One system.</span></h2></div>
           <Link to="/services" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">All capabilities <ArrowUpRight className="h-4 w-4" /></Link>
         </div>
         <div className="grid gap-px overflow-hidden border border-border/70 bg-border/70 lg:grid-cols-3">
           {services.map((service, index) => (
             <Reveal key={service.title} mode="rise" delay={index * 0.08}>
-              <article className="group flex h-full min-h-[360px] flex-col bg-background p-7 transition-colors hover:bg-surface-elevated sm:p-9">
+              <article className="group flex h-full min-h-[320px] flex-col bg-background p-7 transition-colors hover:bg-surface-elevated sm:p-9">
                 <div className="flex items-center justify-between"><service.icon className="h-7 w-7 text-primary" /><span className="font-mono text-xs text-muted-foreground">0{index + 1}</span></div>
-                <h3 className="mt-16 max-w-xs text-2xl font-semibold leading-tight tracking-[-0.04em]">{service.title}</h3>
+                <h3 className="mt-12 max-w-xs text-2xl font-semibold leading-tight tracking-[-0.04em]">{service.title}</h3>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{service.summary}</p>
                 <Link to={`/contact?inquiry=corporate&pillar=${index === 0 ? "fullstack" : index === 1 ? "cloud" : "talent"}`} className="mt-auto inline-flex items-center gap-2 pt-8 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Discuss this capability <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
               </article>
@@ -93,7 +93,7 @@ const Home = () => (
     </section>
 
     <section className="section-rule">
-      <div className="container-page grid gap-12 py-20 sm:py-28 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-24">
+      <div className="container-page grid gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-16">
         <Reveal mode="rise">
           <p className="eyebrow">03 / Technology & expertise</p>
           <h2 className="mt-5 max-w-xl text-4xl font-semibold leading-tight tracking-[-0.05em] sm:text-6xl">Built across the <span className="gradient-text">stack.</span></h2>
@@ -111,23 +111,23 @@ const Home = () => (
     </section>
 
     <section className="section-rule bg-surface/30">
-      <div className="container-page py-20 sm:py-28">
-        <div className="mb-12"><p className="eyebrow">04 / Projects & innovation</p><h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">Work that exists in the <span className="gradient-text">real world.</span></h2></div>
+      <div className="container-page py-16 sm:py-24">
+        <div className="mb-10"><p className="eyebrow">04 / Projects & innovation</p><h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">Work that exists in the <span className="gradient-text">real world.</span></h2></div>
         <div className="grid gap-5 md:grid-cols-3">
-          {projects.map((project, index) => <Reveal key={project.title} mode="rise" delay={index * 0.08}><article className="glow-card flex h-full flex-col"><div className="flex items-center justify-between"><project.icon className="h-6 w-6 text-primary" /><span className="chip">{project.tag}</span></div><h3 className="mt-12 text-xl font-semibold leading-tight">{project.title}</h3><p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{project.body}</p></article></Reveal>)}
+          {projects.map((project, index) => <Reveal key={project.title} mode="rise" delay={index * 0.08}><article className="glow-card flex h-full flex-col"><div className="flex items-center justify-between"><project.icon className="h-6 w-6 text-primary" /><span className="chip">{project.tag}</span></div><h3 className="mt-10 text-xl font-semibold leading-tight">{project.title}</h3><p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{project.body}</p></article></Reveal>)}
         </div>
       </div>
     </section>
 
     <section className="section-rule">
-      <div className="container-page grid gap-12 py-20 sm:py-28 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+      <div className="container-page grid gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_0.8fr] lg:items-end">
         <Reveal mode="rise"><p className="eyebrow">05 / Academy preview</p><h2 className="mt-5 max-w-3xl text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">Train for the work <span className="gradient-text">ahead.</span></h2><p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">{programs[1].summary} Explore the full set of training paths, internships, and the A Square Ambassador Program.</p><Link to="/academy" className="mt-8 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">Explore the academy <ArrowRight className="h-4 w-4" /></Link></Reveal>
         <Reveal mode="rise" delay={0.12}><div className="border-l border-primary/50 pl-6"><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Current pathways</p>{programs.map((program) => <div key={program.type} className="flex items-center gap-3 border-b border-border/70 py-4 text-sm"><Check className="h-4 w-4 text-primary" />{program.name}</div>)}</div></Reveal>
       </div>
     </section>
 
     <section className="section-rule">
-      <div className="container-page grid gap-10 py-20 sm:py-28 lg:grid-cols-[1fr_auto] lg:items-end"><Reveal mode="rise"><p className="eyebrow">06 / Project inquiry</p><h2 className="mt-5 max-w-3xl text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">Bring the next brief to <span className="gradient-text">A Square.</span></h2><p className="mt-5 max-w-xl text-muted-foreground">Tell us what you are building, learning, or solving. We will route the conversation to the right path.</p></Reveal><Reveal mode="rise" delay={0.1}><Link to="/contact" className="cta-gold">Open a channel <ArrowUpRight className="h-4 w-4" /></Link></Reveal></div>
+      <div className="container-page grid gap-8 py-16 sm:py-24 lg:grid-cols-[1fr_auto] lg:items-end"><Reveal mode="rise"><p className="eyebrow">06 / Project inquiry</p><h2 className="mt-5 max-w-3xl text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">Bring the next brief to <span className="gradient-text">A Square.</span></h2><p className="mt-5 max-w-xl text-muted-foreground">Tell us what you are building, learning, or solving. We will route the conversation to the right path.</p></Reveal><Reveal mode="rise" delay={0.1}><Link to="/contact" className="cta-gold">Open a channel <ArrowUpRight className="h-4 w-4" /></Link></Reveal></div>
     </section>
 
     <div className="sr-only">{site.name} — {site.tagline}</div>

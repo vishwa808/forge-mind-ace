@@ -6,14 +6,14 @@ import { site } from "@/lib/site";
 
 export const SiteFooter = () => (
   <footer className="site-footer">
-    <div className="container-page py-16 sm:py-20">
-      <div className="grid gap-12 lg:grid-cols-[1.4fr_0.7fr_0.9fr] lg:gap-20">
+    <div className="container-page py-12 sm:py-16">
+      <div className="grid gap-10 lg:grid-cols-[1.4fr_0.7fr_0.9fr] lg:gap-16">
         <div>
           <Logo size="lg" />
-          <p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-5 max-w-md text-[0.95rem] leading-7 text-muted-foreground">
             A Square Innovations integrates high-end corporate IT development with advanced placement training — delivering seamless technological execution and top-tier talent.
           </p>
-          <p className="mt-6 eyebrow">Forge the Mind. Rule the Machine.</p>
+          <p className="footer-tagline mt-5">Forge the Mind. Rule the Machine.</p>
         </div>
 
         <div>
@@ -38,7 +38,7 @@ export const SiteFooter = () => (
         </div>
       </div>
 
-      <div className="mt-16 flex flex-col gap-4 border-t border-border/70 pt-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-12 flex flex-col gap-4 border-t border-border/70 pt-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} {site.legalName}. All rights reserved.</p>
         <div className="flex flex-wrap gap-5">
           <Link to="/privacy" className="footer-link">Privacy Policy</Link>

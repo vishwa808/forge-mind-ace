@@ -17,7 +17,7 @@ const logoAsset = "/asi-approved-logo.png";
 const sizeMap: Record<LogoSize, string> = {
   sm: "h-11 w-[7rem] sm:h-12 sm:w-[8rem]",
   md: "h-14 w-[8.5rem] sm:h-16 sm:w-[10rem]",
-  lg: "h-20 w-[10rem] sm:h-24 sm:w-[12rem]",
+  lg: "h-24 w-[14rem] sm:h-28 sm:w-[17rem]",
 };
 
 const buildTransparentLogo = (image: HTMLImageElement) => {
@@ -111,11 +111,7 @@ export const Logo = ({ compact = false, size = "md", className, testId }: LogoPr
         height={900}
         decoding="async"
         loading={size === "lg" ? "lazy" : "eager"}
-        className={cn(
-          "block h-full w-full object-contain object-center transition-opacity duration-200",
-          "group-hover:scale-[1.02]",
-          presentationSrc ? "opacity-100" : "opacity-0"
-        )}
+        className="block h-full w-full object-contain object-center transition-transform duration-200 group-hover:scale-[1.02]"
         data-testid={testId}
       />
     </a>
