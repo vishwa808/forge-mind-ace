@@ -7,6 +7,7 @@ import { PageLoader } from "./components/fx/PageLoader";
 import { AuthProvider } from "./components/AuthProvider";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { ThemeProvider } from "./components/theme/ThemeContext";
+import { FXSettingsProvider } from "./components/fx/FXSettingsContext";
 
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
@@ -53,10 +54,11 @@ function App() {
   return (
     <AuthProvider>
       <ThemeProvider>
-        <HttpsRedirect />
-        <Suspense fallback={<PageLoader />}>
-          <AnimatePresence mode="wait" initial={false}>
-            <Routes location={location} key={location.pathname}>
+        <FXSettingsProvider>
+          <HttpsRedirect />
+          <Suspense fallback={<PageLoader />}>
+            <AnimatePresence mode="wait" initial={false}>
+              <Routes location={location} key={location.pathname}>
               <Route path="/login" element={<Login />} />
               <Route
                 path="/admin/*"
@@ -141,8 +143,9 @@ function App() {
                 />
               </Route>
             </Routes>
-          </AnimatePresence>
-        </Suspense>
+            </AnimatePresence>
+          </Suspense>
+        </FXSettingsProvider>
       </ThemeProvider>
     </AuthProvider>
   );

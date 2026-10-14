@@ -167,9 +167,11 @@ export function isValidFXSettings(value: unknown): boolean {
   }
 
   const v = value as Record<string, unknown>;
+  const validQuality = v.quality === undefined || ["auto", "high", "performance", "reduced"].includes(String(v.quality));
 
   return (
     typeof v.enabled === "boolean" &&
+    validQuality &&
     typeof v.trailIntervalMs === "number" &&
     typeof v.trailDragIntervalMs === "number" &&
     typeof v.trailLifetimeMs === "number" &&
