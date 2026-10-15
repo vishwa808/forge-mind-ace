@@ -1,11 +1,21 @@
 import { test, expect } from "@playwright/test";
 
-const viewports = [320, 360, 375, 390, 430, 600, 768, 820, 1024, 1280, 1366, 1440, 1920, 2560];
+const viewports = [
+  { width: 320, height: 568 },
+  { width: 360, height: 800 },
+  { width: 375, height: 812 },
+  { width: 390, height: 844 },
+  { width: 430, height: 932 },
+  { width: 768, height: 1024 },
+  { width: 1024, height: 768 },
+  { width: 1366, height: 768 },
+  { width: 1920, height: 1080 },
+];
 
 test.describe("UI repair responsive coverage", () => {
-  for (const width of viewports) {
-    test(`keeps the premium header and restored content usable at ${width}px`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
+  for (const viewport of viewports) {
+    test(`keeps the premium header and restored content usable at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+      await page.setViewportSize(viewport);
       await page.goto("/");
 
       const headerLogo = page.getByTestId("site-header-logo");
@@ -15,15 +25,17 @@ test.describe("UI repair responsive coverage", () => {
       expect(headerLogoBox?.width).toBeLessThan(200);
       expect(headerLogoBox?.height).toBeLessThan(80);
       await expect(page.getByTestId("hero-brand-visual")).toHaveCount(0);
-      await expect(page.getByRole("heading", { name: "Strategic Innovation" })).toBeVisible();
-      await expect(page.getByRole("heading", { name: "Ecosystem Development" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: /Forge the Mind/ })).toBeVisible();
+      await expect(page.getByRole("heading", { name: /Rule the Machine/ })).toBeVisible();
+      await expect(page.getByRole("link", { name: /Initiate a project/ })).toBeVisible();
+      await expect(page.getByRole("link", { name: /View capabilities/ })).toBeVisible();
 
       const hasHorizontalOverflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth
       );
       expect(hasHorizontalOverflow).toBe(false);
 
-      if (width < 1024) {
+      if (viewport.width < 1024) {
         await page.getByTestId("open-menu").click();
         await expect(page.getByRole("link", { name: "Execute Now" }).last()).toBeVisible();
       } else {

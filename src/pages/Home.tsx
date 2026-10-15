@@ -21,9 +21,10 @@ const Home = () => (
     />
 
     <section className="hero-image hero-shell relative overflow-hidden border-b border-border/70">
+      <div className="hero-art absolute inset-0" aria-hidden="true" />
       <div className="absolute inset-0 grid-bg opacity-40" aria-hidden="true" />
-      <div className="container-page relative flex hero-shell flex-col justify-center py-16 sm:py-20">
-        <div className="max-w-6xl">
+      <div className="container-page relative z-10 flex flex-col justify-center py-14 sm:py-20 lg:py-24">
+        <div className="min-w-0 max-w-6xl">
           <Reveal mode="split">
             <p className="eyebrow mb-7">A Square Innovations / Chennai, India</p>
           </Reveal>
@@ -33,18 +34,18 @@ const Home = () => (
             baseDelay={0.1}
             lineDelay={0.2}
             lines={[
-              { text: "Forge the Mind.", className: "text-[clamp(3.25rem,12vw,8.5rem)] font-semibold leading-[0.9] tracking-[-0.07em] text-foreground" },
-              { text: "Rule the Machine.", className: "ml-[clamp(1.5rem,8vw,8rem)] text-[clamp(3.25rem,12vw,8.5rem)] font-semibold leading-[0.9] tracking-[-0.07em] text-primary-glow" },
+              { text: "Forge the Mind.", className: "hero-title text-[clamp(2.45rem,11.5vw,8.5rem)] font-semibold leading-[0.94] tracking-[-0.07em] text-foreground" },
+              { text: "Rule the Machine.", className: "hero-title hero-title-accent text-[clamp(2.45rem,11.5vw,8.5rem)] font-semibold leading-[0.94] tracking-[-0.07em] text-primary-glow" },
             ]}
           />
           <Reveal mode="rise" delay={0.55}>
-            <div className="mt-12 grid max-w-4xl gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div className="mt-10 grid max-w-4xl gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
               <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                 A high-end IT services and tech training collective. We build reliable digital architecture and develop the people who make it move.
               </p>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Link to="/contact" className="cta-gold">Initiate a project <ArrowUpRight className="h-4 w-4" /></Link>
-                <Link to="/services" className="cta-ghost">View capabilities <ArrowRight className="h-4 w-4" /></Link>
+              <div className="flex min-w-0 flex-col gap-3 sm:flex-row">
+                <Link to="/contact" className="cta-gold w-full sm:w-auto">Initiate a project <ArrowUpRight className="h-4 w-4" /></Link>
+                <Link to="/services" className="cta-ghost w-full sm:w-auto">View capabilities <ArrowRight className="h-4 w-4" /></Link>
               </div>
             </div>
           </Reveal>
