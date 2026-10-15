@@ -17,9 +17,9 @@ test.describe("technical SEO metadata", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("A² Innovations");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("A Square Innovations");
 
-    const organizationSchema = page.locator('script[type="application/ld+json"]').first();
-    await expect(organizationSchema).toContainText('"Organization"');
-    await expect(organizationSchema).toContainText('"A Square Innovations"');
+    const organizationSchema = await page.locator('script[type="application/ld+json"]').first().textContent();
+    expect(organizationSchema).toContain('"Organization"');
+    expect(organizationSchema).toContain('"A Square Innovations"');
   });
 
   test("updates metadata and canonical URL for an important page", async ({ page }) => {
