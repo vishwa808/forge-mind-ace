@@ -15,8 +15,7 @@ const expertise = [
 const Home = () => (
   <>
     <SEO
-      title="Technology, Training & Innovation in Tamil Nadu"
-      description="A² Innovations delivers enterprise IT architecture, software development, and technical training in Chennai, Tamil Nadu."
+      description="A² Innovations (A Square Innovations), Chennai, India — IT services, software solutions and technology training. Forge the Mind. Rule the Machine."
       path="/"
     />
 
@@ -28,7 +27,7 @@ const Home = () => (
           <Reveal mode="split">
             <p className="eyebrow mb-7">A Square Innovations / Chennai, India</p>
           </Reveal>
-          <h1 className="sr-only">A² Innovations — Forge the Mind. Rule the Machine.</h1>
+          <h1 className="max-w-4xl text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">A² Innovations <span className="font-normal text-muted-foreground">(A Square Innovations)</span></h1>
           <CinematicHero
             className="max-w-5xl"
             baseDelay={0.1}

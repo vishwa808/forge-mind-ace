@@ -10,7 +10,7 @@ import founderImg from "@/assets/founder-vishwa.webp";
 
 const About = () => (
   <>
-    <SEO title="About" description="Learn about A² Innovations' vision, mission, operating principles, and leadership in Chennai." path="/about" />
+    <SEO title="About A² Innovations (A Square Innovations)" description="Learn about A² Innovations, also known as A Square Innovations, and its IT services, technology solutions, and training work in Chennai, Tamil Nadu." path="/about" />
     <PageIntro eyebrow="About / Company identity" title={<>A company for the <span className="gradient-text">hard problems.</span></>} description="A Square Innovations bridges digital architecture and industry-ready professionals — based in Chennai and grounded in a commitment to reliable execution." note="Verified company information only" />
 
     <section className="container-page grid gap-px overflow-hidden border-x border-border/70 bg-border/70 py-20 sm:py-28 md:grid-cols-2">

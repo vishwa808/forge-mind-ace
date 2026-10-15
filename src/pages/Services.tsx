@@ -8,7 +8,7 @@ import { services } from "@/lib/content";
 
 const Services = () => (
   <>
-    <SEO title="Technology & IT Services" description="Software engineering, cloud deployment, cybersecurity, design systems, consulting, and talent development from A² Innovations." path="/services" />
+    <SEO title="IT Services & Software Solutions" description="A² Innovations (A Square Innovations) provides software development, cloud deployment, cybersecurity, technology consulting, and talent development in Chennai." path="/services" />
     <PageIntro eyebrow="Services / Capability map" title={<>Technology with a clear <span className="gradient-text">reason.</span></>} description="From custom enterprise systems to ecosystem development, every engagement is shaped around the outcome and the actual operating context." note="Existing capabilities · Chennai, Tamil Nadu" />
 
     <section className="container-page py-20 sm:py-28">

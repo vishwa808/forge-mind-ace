@@ -13,7 +13,7 @@ const Academy = () => {
 
   return (
     <>
-      <SEO title="A² Innovations Academy" description="Placement preparation, full-stack development, live internships, and the A Square Ambassador Program in Chennai." path="/academy" />
+      <SEO title="Technology Training Academy" description="A² Innovations Academy offers full-stack development, placement preparation, live internships, and technology training in Chennai, Tamil Nadu." path="/academy" />
       <PageIntro eyebrow="Academy / Learning system" title={<>Train to <span className="gradient-text">contribute.</span></>} description="Programs built around real projects, expert mentorship, and pathways into the work — from live internships to the Full-Stack Mastery Track and Ambassador Program." note="Existing programs · Hybrid, online, and campus pathways" />
 
       <section className="container-page py-20 sm:py-28">

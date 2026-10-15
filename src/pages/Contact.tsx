@@ -92,7 +92,7 @@ const Contact = () => {
 
   return (
     <>
-      <SEO title="Contact" description="Open a project, academy, or partnership conversation with A² Innovations in Chennai." path="/contact" />
+      <SEO title="Contact A² Innovations" description="Contact A² Innovations (A Square Innovations) in Chennai, Tamil Nadu for IT services, software solutions, technology training, and partnerships." path="/contact" />
       <PageIntro eyebrow="Contact / Partnership protocol" title={<>Open a <span className="gradient-text">channel.</span></>} description="Tell us about your engagement, application, or partnership. The existing team responds within one business day." note="Your message routes through the existing secure contact workflow" />
 
       <section className="container-page grid gap-12 py-20 sm:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
